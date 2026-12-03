@@ -102,7 +102,7 @@ describe("writeVillagers", () => {
 
   it("falls back to the GitHub description, then to the overview, when there is no README", () => {
     const described = writeVillagers(rich({ readme: null, description: "Cakes & potions" }), 4, rngFromString("s"));
-    expect(described.town[0].lines[0]).toBe('Welcome to shop! They say it\'s all about "Cakes & potions"');
+    expect(described.town[0].lines[0]).toBe('shop에 오신 것을 환영해요! 이곳은 "Cakes & potions"에 관한 곳이래요.');
     expect(everyone(described).flatMap((v) => v.lines).join(" ")).not.toContain("They say this land is all about");
     const bare = writeVillagers(rich({ readme: null, description: null }), 4, rngFromString("s"));
     expect(bare.town[0].lines[0]).toBe("Welcome! This land has 4 files and 480 lines of Python.");

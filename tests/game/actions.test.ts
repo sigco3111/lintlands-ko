@@ -179,9 +179,9 @@ describe("recordDefeat", () => {
 
   it("reports level-ups with the new title", () => {
     const save = saveWith({ xp: LEVEL_XP[1] - 1 });
-    expect(recordDefeat(save, KEY, bunny).leveledUp).toEqual({ level: 2, title: "Bug Spotter" });
+    expect(recordDefeat(save, KEY, bunny).leveledUp).toEqual({ level: 2, title: "버그 감별사" });
     expect(recordDefeat(saveWith({ xp: 0 }), KEY, bunny).leveledUp).toBeNull();
-    expect(recordDefeat(saveWith({ xp: 0 }), KEY, boss).leveledUp).toEqual({ level: 2, title: "Bug Spotter" });
+    expect(recordDefeat(saveWith({ xp: 0 }), KEY, boss).leveledUp).toEqual({ level: 2, title: "버그 감별사" });
     expect(recordDefeat(saveWith({ xp: 90 }), KEY, boss).leveledUp).toEqual({ level: 3, title: "Junior Debugger" });
   });
 

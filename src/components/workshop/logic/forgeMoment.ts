@@ -120,9 +120,11 @@ export function mergeMoments(moments: readonly ForgeMoment[]): ForgeMoment {
   return merged;
 }
 
-/** "a Gremlin" / "an Echo Bat". */
+/** 몬스터 이름에 이/가 조사를 붙여요. */
 export function withArticle(name: string): string {
-  return /^[aeiou]/i.test(name) ? `An ${name}` : `A ${name}`;
+  const last = name.charCodeAt(name.length - 1);
+  const hasFinal = last >= 0xac00 && last <= 0xd7a3 && (last - 0xac00) % 28 !== 0;
+  return `${name}이(가)`.replace(/이\(가\)/, hasFinal ? "이" : "가");
 }
 
 /** The gentle line for a bug that a forge introduced (or that a revert brought back). */

@@ -138,7 +138,7 @@ describe("victory rank", () => {
 
 describe("victory parade", () => {
   it("labels groups with a count and a proper plural", () => {
-    expect(countLabel("gremlin", 1)).toBe("1 Gremlin");
+    expect(countLabel("gremlin", 1)).toBe("그렘린 1마리");
     expect(countLabel("gremlin", 3)).toBe("3 Gremlins");
     expect(countLabel("dustBunny", 2)).toBe("2 Dust Bunnies");
     expect(countLabel("keyThief", 2)).toBe("2 Key Thieves");
@@ -161,7 +161,7 @@ describe("victory parade", () => {
       purified("b.py", [makeFinding("b.py", 1, "gremlin")]),
     ]);
     const { groups, hiddenCount } = paradeGroups(analysis, 6);
-    expect(groups.map((group) => group.label)).toEqual(["1 Dust Bunny", "2 Gremlins", "1 Key Thief"]);
+    expect(groups.map((group) => group.label)).toEqual(["먼지토끼 1마리", "2 Gremlins", "1 Key Thief"]);
     expect(groups.map((group) => group.role)).toEqual(["species", "species", "boss"]);
     expect(groups[1].sampleId).toBe("a.py:2:1:F401");
     expect(hiddenCount).toBe(0);
@@ -217,7 +217,7 @@ describe("victory stats", () => {
     expect(stats.map((stat) => stat.key)).toEqual(["fixed", "sealed", "dungeons", "chests", "coins", "picks", "level"]);
     expect(statText(stats[0], stats[0].count)).toBe("1/2");
     expect(statText(stats[1], stats[1].count)).toBe("1/2");
-    expect(stats[1].label).toBe("ignored with # noqa");
+    expect(stats[1].label).toBe("# noqa로 무시함");
   });
 });
 

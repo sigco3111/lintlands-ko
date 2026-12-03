@@ -101,7 +101,7 @@ describe("champion numbers and names", () => {
   it("is named after the function it lives in, clipped", () => {
     const def = (name: string, kind: Definition["kind"], line: number, endLine: number): Definition => ({ name, kind, line, endLine, branches: 0, docstring: null });
     const outline = { ...makeFile("x.py").outline, definitions: [def("take_order", "function", 10, 30), def("Shop", "class", 40, 60), def("a".repeat(80), "function", 70, 80)] };
-    expect(championName(real("x.py", 20, "F632"), outline)).toBe("Champion Gremlin of take_order()");
+    expect(championName(real("x.py", 20, "F632"), outline)).toBe("챔피언 그렘린, take_order()의");
     expect(championName(real("x.py", 45, "F632"), outline)).toBe("Champion Gremlin of Shop");
     expect(championName(real("x.py", 2, "F401"), outline)).toBe("Champion Dust Bunny");
     expect(championName(real("x.py", 75, "F632"), outline).length).toBeLessThan(60);

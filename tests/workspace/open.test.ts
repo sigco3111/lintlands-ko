@@ -91,7 +91,7 @@ describe("openWorkspace on a GitHub repo", () => {
 
   it("refuses binary files, unknown paths and files that failed to download, with friendly messages", async () => {
     const workspace = await openShop();
-    await expect(workspace.read("data/blob.json")).rejects.toThrow("binary");
+    await expect(workspace.read("data/blob.json")).rejects.toThrow("이 파일은 바이너리 데이터 같아서 작업실에서 열 수 없어요.");
     await expect(workspace.read("nowhere.txt")).rejects.toThrow("no such file");
     await expect(workspace.read("lost.py")).rejects.toThrow("couldn't be downloaded");
     await expect(workspace.forge("lost.py", "x = 1\n")).rejects.toThrow("couldn't be downloaded");
@@ -139,7 +139,7 @@ describe("openWorkspace on a GitHub repo", () => {
     workspace.dispose();
     await Promise.resolve();
     expect(disposed).toBe(1);
-    await expect(workspace.check("app.py", "x\n")).rejects.toThrow("closed");
+    await expect(workspace.check("app.py", "x\n")).rejects.toThrow("이 세계는 닫혔어요.");
   });
 });
 
@@ -201,7 +201,7 @@ describe("openWorkspace on the demo", () => {
     const analysis = workspace.analysis.get();
     expect(analysis.demo).toBe(true);
     expect(analysis.files.every((file) => file.status === "ok")).toBe(true);
-    expect(analysis.readme).toContain("friendliest");
+    expect(analysis.readme).toContain("왕국에서 가장 친절한 빵집 겸 포션 가게로, Python 스크립트만…");
     expect(workspace.entries().filter((entry) => entry.kind === "other").map((entry) => entry.path)).toContain("README.md");
   });
 });

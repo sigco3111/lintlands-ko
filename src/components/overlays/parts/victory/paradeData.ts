@@ -46,17 +46,9 @@ export interface Parade {
 /** Species in walking order: the catalog lists minions first, then elites, then bosses. */
 const KIND_ORDER = Object.keys(MONSTERS) as MonsterKind[];
 
-/** Plurals that are not just "+ s". */
-const IRREGULAR_PLURALS: Partial<Record<MonsterKind, string>> = {
-  dustBunny: "먼지토끼",
-  keyThief: "열쇠도둑",
-};
-
-/** "1 Gremlin", "3 Gremlins", "2 Dust Bunnies". */
+/** "그렘린 1마리", "먼지토끼 3마리". */
 export function countLabel(kind: MonsterKind, count: number): string {
-  const name = MONSTERS[kind].name;
-  if (count === 1) return `1 ${name}`;
-  return `${count} ${IRREGULAR_PLURALS[kind] ?? `${name}s`}`;
+  return `${MONSTERS[kind].name} ${count}마리`;
 }
 
 /** Every monster the repo has had: findings still in the code plus the ones gone from it. */
@@ -98,7 +90,7 @@ export function paradeGroups(analysis: RepoAnalysis, maxGroups: number): Parade 
 
   const stars: ParadeGroup[] = [];
   if (champions.length > 0) {
-    const label = champions.length === 1 ? "1 Champion" : `${champions.length} Champions`;
+    const label = `챔피언 ${champions.length}마리`;
     stars.push({ key: "champions", role: "champion", kind: champions[0].monster, sampleId: champions[0].id, count: champions.length, label });
   }
   stars.push(...bosses);

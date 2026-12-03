@@ -53,7 +53,7 @@ export function EditorPane({ editorStates, hooks, onReady, covered, children, re
         ready(editor);
       })
       .catch(() => {
-        if (!cancelled) setKitError("The editor could not be downloaded. Check your connection and try again.");
+        if (!cancelled) setKitError("편집기를 내려받지 못했어요. 연결을 확인하고 다시 시도해 보세요.");
       });
     return () => {
       cancelled = true;

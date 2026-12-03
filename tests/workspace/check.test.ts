@@ -128,7 +128,7 @@ describe("format", () => {
 
   it("rejects text with a syntax error with a friendly message", async () => {
     const workspace = await openDemo();
-    await expect(workspace.format("def broken(:\n    pass\n")).rejects.toThrow("syntax error");
+    await expect(workspace.format("def broken(:\n    pass\n")).rejects.toThrow("문법 오류가 있는 동안에는 포매터가 코드를 정리할 수 없어요. 먼저…");
   });
 });
 

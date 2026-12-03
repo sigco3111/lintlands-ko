@@ -54,7 +54,7 @@ describe("gradeTips", () => {
 
   it("only suggests fixing bugs in a tiny file (its grade is flat)", () => {
     const tips = gradeTips(quality({ docCoverage: 0, hintCoverage: 0 }), outline, 2, 3);
-    expect(tips).toEqual([{ label: "Fix 2 bugs", names: [], points: 20 }]);
+    expect(tips).toEqual([{ label: "버그 2개 고치기", names: [], points: 20 }]);
   });
 
   it("caps the bug penalty like the grader", () => {

@@ -117,8 +117,8 @@ describe("fileQuotes and attributions", () => {
 
   it("attributes comments by line and docstrings by their definition", () => {
     const [top, docstring, comment] = fileQuotes(file);
-    expect(attribution(top)).toBe("# from the top of bakery/oven.py");
-    expect(attribution(docstring)).toBe("# from bake() in bakery/oven.py");
+    expect(attribution(top)).toBe("# bakery/oven.py 맨 위에서");
+    expect(attribution(docstring)).toBe("# bakery/oven.py, 12번째 줄에서");
     expect(attribution(comment)).toBe("# from bakery/oven.py, line 12");
   });
 

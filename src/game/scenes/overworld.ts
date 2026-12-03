@@ -292,7 +292,7 @@ export class OverworldScene implements Scene {
       case "claimable":
         return `${name}의 상품 받기`;
       case "done":
-        return isCleanFile(b) ? `${name}의 코드 읽기` : `Visit ${name}`;
+        return isCleanFile(b) ? `${name}의 코드 읽기` : `${name} 방문`;
     }
   }
 

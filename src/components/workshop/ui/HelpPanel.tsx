@@ -10,7 +10,7 @@ import { ShortcutKeys } from "./bits";
 
 const STEPS = [
   { title: "마음껏 입력하세요", text: "아무 파일이나 편집하세요. 입력하는 동안 몬스터가 여백에 나타나지만 세계는 아직 바뀌지 않아요." },
-  { title: "저장해야 진짜가 돼요", text: "Save stores the file and checks it again. Bugs you fixed are defeated for good; new ones just join the dungeon. A bug whose monster still stands can't be saved away: beat the monster first." },
+  { title: "저장해야 진짜가 돼요", text: "저장하면 파일이 저장되고 다시 검사해요. 고친 버그는 영원히 물리친 거예요. 새 버그는 던전에 합류할 뿐이고요. 몬스터가 아직 서 있는 버그는 저장만으로는 사라지지 않아요: 먼저 몬스터를 쓰러뜨리세요." },
   { title: "고쳐서 끝내기", text: "전투에서 쓰러뜨린 몬스터는 제압일 뿐이에요. 줄을 고치면 완전히 끝나고 보상을 줘요. 버그 카드의 자동 수정이 대신 해 줄 수도 있어요." },
   { title: "막혔나요? 무시하세요", text: "모든 버그 카드에는 이 버그 무시하기도 있어요: # noqa를 추가해 검사기가 그 줄을 건너뛰게 해요. 몬스터는 떠나지만 무시는 보상이 없어요." },
 ];

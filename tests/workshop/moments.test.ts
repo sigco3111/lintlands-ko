@@ -84,7 +84,7 @@ describe("describeForge", () => {
   });
 
   it("uses the right article and grade order", () => {
-    expect(withArticle("Echo Bat")).toBe("An Echo Bat");
+    expect(withArticle("Echo Bat")).toBe("Echo Bat가");
     expect(withArticle("Mimic")).toBe("A Mimic");
     expect(gradeImproved("C", "B")).toBe(true);
     expect(gradeImproved("S", "A")).toBe(false);
@@ -98,7 +98,7 @@ describe("explorerBadge", () => {
     const save = saveWith({ repos: { [KEY]: { defeated: [findings[1].id], cleared: [], opened: [], milestones: [] } } });
     const badge = explorerBadge(save, KEY, file);
     expect(badge).toEqual({ kind: "world", status: "cursed", bugs: 2, monster: "mimic", grade: "C" });
-    expect(badgeDescription(badge)).toBe("cursed, 2 monsters to fight, grade C");
+    expect(badgeDescription(badge)).toBe("저주받음, 싸울 몬스터 2마리, grade C");
   });
 
   it("shows a quiet file's lines left to fix", () => {
@@ -106,7 +106,7 @@ describe("explorerBadge", () => {
     const save = saveWith({ repos: { [KEY]: { defeated: findings.map((f) => f.id), cleared: [], opened: [], milestones: [] } } });
     const badge = explorerBadge(save, KEY, makeFile("x.py", { findings, grade: "B" }));
     expect(badge).toEqual({ kind: "world", status: "quiet", bugs: 2, monster: null, grade: "B" });
-    expect(badgeDescription(badge)).toBe("quiet, 2 lines to fix, grade B");
+    expect(badgeDescription(badge)).toBe("조용함, 고칠 줄 2개, grade B");
   });
 
   it("follows the building state for clean, failed and non-Python files", () => {

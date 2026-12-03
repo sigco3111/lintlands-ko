@@ -91,9 +91,9 @@ function fileSection(file: AnalyzedFile, progress: RepoProgress): string[] {
 function tally(analysis: RepoAnalysis, progress: RepoProgress): string {
   const health = repoHealth(analysis, progress);
   const dealt = health.fixed + health.sealed;
-  const how = [`코드에서 ${health.fixed}개 수정`, ...(health.sealed > 0 ? [`${health.sealed} ignored`] : [])].join(", ");
+  const how = [`코드에서 ${health.fixed}개 수정`, ...(health.sealed > 0 ? [`${health.sealed}개 무시`] : [])].join(", ");
   const waiting = health.subdued > 0 ? `· 게임에서 ${health.subdued}개 제압, 수정 대기 중` : "";
-  return `Lintlands에서 버그 **${health.total}개 중 ${dealt}개**를 처리했어요(${Math.round(health.ratio * 100)}%): ${how}${waiting}`;
+  return `린트랜드에서 버그 **${health.total}개 중 ${dealt}개**를 처리했어요(${Math.round(health.ratio * 100)}%): ${how}${waiting}`;
 }
 
 /**

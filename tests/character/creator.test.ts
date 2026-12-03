@@ -32,12 +32,12 @@ describe("sections", () => {
 
   it("show Classic first in the colour it gives the current outfit", () => {
     const [classic] = choicesFor("outfitColor2", look);
-    expect(classic).toEqual({ value: 0, name: "Classic", color: secondColor({ ...look, outfitColor2: 0 }) });
+    expect(classic).toEqual({ value: 0, name: "기본", color: secondColor({ ...look, outfitColor2: 0 }) });
   });
 
   it("call the hair colour a scarf colour for a head covering", () => {
     const hairColor = SECTIONS.flatMap((section) => section.groups).find((group) => group.field === "hairColor")!;
-    expect(groupLabel(hairColor, look)).toBe("Hair colour");
+    expect(groupLabel(hairColor, look)).toBe("머리 색");
     expect(groupLabel(hairColor, { ...look, hairStyle: HAIR_STYLES.indexOf("Hijab") })).toBe("Scarf colour");
   });
 });

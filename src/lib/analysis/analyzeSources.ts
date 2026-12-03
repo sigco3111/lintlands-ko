@@ -159,7 +159,7 @@ export function computeStats(files: readonly AnalyzedFile[]): RepoStats {
   return stats;
 }
 
-/** "1 file" / "3 files". */
+/** "파일 1개" / "파일 3개" (noun은 한국어 명사). */
 export function plural(count: number, noun: string): string {
-  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+  return `${noun} ${count}개`;
 }

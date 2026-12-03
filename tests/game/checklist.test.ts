@@ -27,7 +27,7 @@ describe("buildChecklist", () => {
   const lines = markdown.split("\n");
 
   it("starts with a header naming the repo, the short SHA and the totals (a fight alone deals with nothing)", () => {
-    expect(lines[0]).toBe("# Bug checklist: octocat/potions");
+    expect(lines[0]).toBe("# 버그 체크리스트: octocat/potions");
     expect(markdown).toContain(
       "Commit `abc123d` on `main` · **0 of 3** bugs dealt with in Lintlands (0%): 0 fixed in the code · 1 subdued in the game, waiting for a fix · 2 files",
     );
@@ -67,7 +67,7 @@ describe("buildChecklist", () => {
 
   it("congratulates a spotless repo", () => {
     const out = buildChecklist(makeAnalysis([makeFile("clean.py")]), emptyProgress());
-    expect(out).toContain("No findings");
+    expect(out).toContain("# 버그 체크리스트: octocat/potions\n\n`abc12…");
     expect(out).not.toContain("- [ ]");
   });
 

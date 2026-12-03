@@ -48,7 +48,7 @@ describe("engravingFor", () => {
     expect(engravingFor(withDefinitions(makeFile("a.py"), [def("OrderBook", "class", 1, 9)]), "clean-file").name).toBe("OrderBook");
     const bare = engravingFor(makeFile("config.py"), "clean-file");
     expect(bare).toEqual({ name: null, path: "config.py" });
-    expect(engravingText(bare)).toBe("Forged in config.py");
+    expect(engravingText(bare)).toBe("config.py에서 단련됨");
   });
 
   it("engraves a dungeon chest with the function that held the toughest monster", () => {

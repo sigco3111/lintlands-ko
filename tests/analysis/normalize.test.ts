@@ -103,7 +103,7 @@ describe("selectMonsters", () => {
 
 describe("ruleInfo", () => {
   it("has exact entries for important rules", () => {
-    expect(ruleInfo("B006")).toMatchObject({ monster: "mimic", severity: "elite", category: "trap", title: "Mutable default argument" });
+    expect(ruleInfo("B006")).toMatchObject({ monster: "가변 기본 인수", severity: "elite", category: "trap", title: "Mutable default argument" });
     expect(ruleInfo("S105")).toMatchObject({ monster: "keyThief", severity: "boss" });
     expect(ruleInfo("F821")).toMatchObject({ monster: "phantom" });
     expect(ruleInfo("SYNTAX")).toMatchObject({ monster: "glitchKing", severity: "boss" });

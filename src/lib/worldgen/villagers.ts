@@ -287,22 +287,24 @@ function maxBy(files: readonly AnalyzedFile[], score: (f: AnalyzedFile) => numbe
 /** The guide names the file of the nearest lair clipped to this length (from the left, keeping the file name). */
 const MAX_LAIR_PATH = 32;
 
-/** "a boss and 3 champions", "2 bosses", "a champion". */
+/** "보스 1마리와 챔피언 3마리", "보스 2마리", "챔피언 1마리". */
 function lairPhrase(counts: Record<LairKind, number>): string {
-  const part = (n: number, one: string, many: string) => (n === 1 ? `a ${one}` : `${n} ${many}`);
   const parts = [counts.boss > 0 ? `보스 ${counts.boss}마리` : null, counts.champion > 0 ? `챔피언 ${counts.champion}마리` : null];
-  return parts.filter((p) => p !== null).join("과 ");
+  return parts.filter((p) => p !== null).join("와 ");
 }
 
-/** "lurks" for one monster, "lurk" for more. */
-function lurkVerb(counts: Record<LairKind, number>): string {
-  return counts.boss + counts.champion === 1 ? "lurks" : "lurk";
+/** 조사: 종성이 있으면 "이", 없으면 "가". */
+function subjectParticle(phrase: string): string {
+  const last = phrase.charCodeAt(phrase.length - 1);
+  const hasFinal = last >= 0xac00 && last <= 0xd7a3 && (last - 0xac00) % 28 !== 0;
+  return hasFinal ? "이" : "가";
 }
 
 /** The village rumour about its big fights (lair counts from src/lib/game/champions.ts). */
 export function lairRumour(counts: Record<LairKind, number>): string {
   if (counts.boss + counts.champion === 0) return "이 근처에는 보스가 없어요. 다행이죠! 잡몹뿐이에요!";
-  return `소문에 따르면 던전에 ${lairPhrase(counts)}이 숨어 있대요. 으으!`;
+  const phrase = lairPhrase(counts);
+  return `소문에 따르면 던전에 ${phrase}${subjectParticle(phrase)} 숨어 있대요. 으으!`;
 }
 
 /** The nearest lair still to fight, as the guide describes it. */
@@ -325,7 +327,7 @@ export function guideLairLine(alive: Record<LairKind, number>, total: Record<Lai
   const phrase = lairPhrase(alive);
   const where = nearest.direction ? ` ${nearest.direction}쪽` : " 바로 옆";
   const path = clipPath(nearest.path, MAX_LAIR_PATH);
-  return `${phrase}이 아직 여기 숨어 있어요. 가장 가까운 ${nearest.name}은(는) ${path}${where}에 숨어 있어요. 집 옆의 빨강 금색 깃발을 찾아보세요!`;
+  return `${phrase}${subjectParticle(phrase)} 아직 여기 숨어 있어요. 가장 가까운 ${nearest.name}은(는) ${path}${where}에 숨어 있어요. 집 옆의 빨강 금색 깃발을 찾아보세요!`;
 }
 
 function plural(n: number, word: string): string {

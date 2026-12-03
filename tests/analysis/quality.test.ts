@@ -37,7 +37,7 @@ describe("gradeFile", () => {
     for (const source of ["", '"""Package marker."""\n', "from .core import run\n"]) {
       const quality = grade(source);
       expect(["B", "C"]).toContain(quality.grade);
-      expect(quality.highlights).toEqual(["Small and tidy"]);
+      expect(quality.highlights).toEqual(["작고 깔끔함"]);
     }
   });
 

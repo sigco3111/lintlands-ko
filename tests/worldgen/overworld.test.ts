@@ -45,7 +45,7 @@ describe("generateOverworld", () => {
   });
 
   it("has Town Square first and one region per top-level directory", () => {
-    expect(world.regions[0]).toMatchObject({ id: "town", name: "Town Square", dir: "" });
+    expect(world.regions[0]).toMatchObject({ id: "마을 광장", name: "Town Square", dir: "" });
     const dirs = new Set(analysis.files.filter((f) => f.path.includes("/")).map((f) => f.path.split("/")[0]));
     expect(world.regions.slice(1).map((r) => r.dir).sort()).toEqual([...dirs].sort());
     for (const r of world.regions.slice(1)) expect(r.name).toBe(`${r.dir}/`);
@@ -121,7 +121,7 @@ describe("what each file turns into", () => {
     expect(building("pkg/large.py")).toMatchObject({ kind: "manor", w: 4, h: 3 });
     expect(building("pkg/test_stuff.py")).toMatchObject({ kind: "tower", w: 2, h: 3 });
     expect(building("pkg/big_init/__init__.py")).toBeDefined();
-    expect(building("setup.py")?.regionId).toBe("town");
+    expect(building("setup.py")?.regionId).toBe("마을 광장");
   });
 
   it("turns trivial __init__.py into a lantern and failed files into a stump", () => {
@@ -173,7 +173,7 @@ describe("special repos", () => {
     const analysis = makeFakeAnalysis(8, { fileCount: 15, cursedRate: 0 });
     const world = generateOverworld(analysis);
     expect(world.buildings.every((b) => !b.corrupted)).toBe(true);
-    expect(world.npcs.flatMap((n) => n.lines).join(" ")).toContain("Not a single bug in the whole land!");
+    expect(world.npcs.flatMap((n) => n.lines).join(" ")).toContain("온 땅에 버그가 하나도 없어요!");
   });
 
   it("keeps a typical repo walkable: every door within ~20 s at 5 tiles/s", () => {

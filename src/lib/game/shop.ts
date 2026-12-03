@@ -50,7 +50,7 @@ export interface SupplyDef {
 /** 4 half-hearts → "2 hearts". */
 function heartsText(halfHearts: number): string {
   const hearts = halfHearts / 2;
-  return `${hearts} ${hearts === 1 ? "heart" : "hearts"}`;
+  return `하트 ${hearts}개`;
 }
 
 /** 0.05 → "5%". */

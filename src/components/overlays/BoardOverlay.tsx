@@ -219,7 +219,7 @@ function CursedFile({ file }: { file: AnalyzedFile }) {
       {worst && <MonsterIcon kind={worst.monster} box={SEVERITY_ICON_BOX} />}
       <p className="min-w-0 flex-1 truncate font-bold">{file.path}</p>
       <p className="shrink-0 font-bold text-berry">
-        {count} bug{count === 1 ? "" : "s"}
+        버그 {count}개
       </p>
     </div>
   );

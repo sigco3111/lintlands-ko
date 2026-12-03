@@ -152,7 +152,7 @@ describe("forging a Python file", () => {
 
   it("refuses unknown paths and text that is far too long", async () => {
     const workspace = await openDemo();
-    await expect(workspace.forge("nope.py", "x = 1\n")).rejects.toThrow("no such file");
+    await expect(workspace.forge("nope.py", "x = 1\n")).rejects.toThrow("이 저장소에는 그런 파일이 없어요.");
     await expect(workspace.forge(RECIPES, "#".repeat(600_000))).rejects.toThrow("too much text");
   });
 });
@@ -184,6 +184,6 @@ describe("forging other files", () => {
 
   it("doesn't check non-Python files", async () => {
     const workspace = await openDemo();
-    await expect(workspace.check("README.md", "# hi\n")).rejects.toThrow("Only Python files");
+    await expect(workspace.check("README.md", "# hi\n")).rejects.toThrow("Python 파일만 버그를 검사해요.");
   });
 });

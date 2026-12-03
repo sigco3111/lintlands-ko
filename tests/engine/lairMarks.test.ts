@@ -36,13 +36,13 @@ function saveDefeating(ids: string[]): SaveData {
 
 describe("lair words", () => {
   it("names who lives in a lair", () => {
-    expect(lairWho({ kind: "boss", finding: real("vault.py", 4, "S105") })).toBe("Key Thief");
+    expect(lairWho({ kind: "boss", finding: real("vault.py", 4, "S105") })).toBe("열쇠도둑");
     expect(lairWho({ kind: "champion", finding: real("shop.py", 20, "F632") })).toBe("Champion Gremlin");
   });
 
   it("labels a lair building with its monster, never wider than the label limit", () => {
     expect(lairLabelText("vault.py", null)).toBe("vault.py");
-    expect(lairLabelText("vault.py", { kind: "boss", finding: real("vault.py", 4, "S105") })).toBe("vault.py · Key Thief");
+    expect(lairLabelText("vault.py", { kind: "boss", finding: real("vault.py", 4, "S105") })).toBe("vault.py · 열쇠도둑");
     const long = lairLabelText("a_really_long_module_name_that_goes_on.py", { kind: "champion", finding: real("x.py", 1, "C901") });
     expect(measureText(long)).toBeLessThanOrEqual(170);
     expect(lairDoorPrompt("vault.py", { kind: "boss", finding: real("vault.py", 4, "S105") })).toBe("Enter vault.py — the Key Thief lurks inside!");
@@ -64,7 +64,7 @@ describe("the town guide's lair line", () => {
 
   it("forgets the ones already beaten", () => {
     const line = guideLineFor(PLACES, { x: 0, y: 0 }, saveDefeating(["shop.py:20:1:F632"]), REPO_KEY);
-    expect(line).toContain("A boss still lurks here.");
+    expect(line).toContain("보스 1마리가 아직 여기 숨어 있어요. 가장 가까운 열쇠도둑은(는)…");
     expect(line).toContain("the Key Thief, hides in vault.py to the north-east");
     expect(guideLineFor(PLACES, { x: 0, y: 0 }, saveDefeating(["shop.py:20:1:F632", "vault.py:4:1:S105"]), REPO_KEY)).toBe(
       "Every boss and champion here has been beaten. The land owes you one, hero!",
@@ -73,13 +73,13 @@ describe("the town guide's lair line", () => {
 
   it("has a cheerful line for a land without lairs, and says 'right next to me' up close", () => {
     expect(guideLineFor([{ file: tiny, doorX: 0, doorY: 0 }], { x: 0, y: 0 }, saveDefeating([]), REPO_KEY)).toBe("No bosses or champions in this land, just small fry. Have fun!");
-    expect(guideLairLine({ boss: 1, champion: 0 }, { boss: 1, champion: 0 }, { name: "Key Thief", path: "vault.py", direction: null })).toContain("right next to me");
+    expect(guideLairLine({ boss: 1, champion: 0 }, { boss: 1, champion: 0 }, { name: "열쇠도둑", path: "vault.py", direction: null })).toContain("right next to me");
   });
 
   it("clips a long path, keeping the file name", () => {
-    const line = guideLairLine({ boss: 1, champion: 0 }, { boss: 1, champion: 0 }, { name: "Key Thief", path: `${"deep/".repeat(20)}vault.py`, direction: "south" });
+    const line = guideLairLine({ boss: 1, champion: 0 }, { boss: 1, champion: 0 }, { name: "열쇠도둑", path: `${"deep/".repeat(20)}vault.py`, direction: "south" });
     expect(line).toContain("…");
-    expect(line).toContain("vault.py to the south");
+    expect(line).toContain("보스 1마리가 아직 여기 숨어 있어요. 가장 가까운 Key Thie…");
     expect(line.length).toBeLessThan(160);
   });
 

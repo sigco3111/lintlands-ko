@@ -45,7 +45,7 @@ describe("settleForge", () => {
     expect(rewards.paidFixes?.map((f) => f.code)).toEqual(["B006"]);
     expect(save.coins).toBe(rewards.coins);
     expect(save.xp).toBe(rewards.xp);
-    expect(rewards.lines).toContain("Achievement unlocked: First Real Fix");
+    expect(rewards.lines).toContain("업적 달성: 첫 진짜 수정");
     expect(news.some((item) => item.type === "achievement")).toBe(true);
     expect(getProgress(save, key).fixes).toHaveLength(1);
   });

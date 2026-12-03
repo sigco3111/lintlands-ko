@@ -69,7 +69,7 @@ describe("region planning and villager facts", () => {
 
   it("states facts that make sense for an empty-ish repo", () => {
     const facts = repoFacts(finishAnalysis("empty", makeFakeAnalysis(13, { fileCount: 1, cursedRate: 0 }).files, { stars: 0, description: null }));
-    expect(facts[0]).toContain("just one file");
+    expect(facts[0]).toContain("이 마을은 파일 하나뿐이에요. bakery/__init__.py: …");
     expect(facts.join(" ")).toContain("Not a single bug in the whole land!");
     expect(facts.join(" ")).not.toContain("undefined");
   });

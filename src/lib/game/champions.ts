@@ -110,13 +110,13 @@ function clipText(text: string, max: number): string {
 export function championTitle(finding: Pick<Finding, "monster" | "line">, outline: FileOutline): { title: string; of: string | null } {
   const definition = definitionAt(outline, finding.line);
   const of = definition ? clipText(definition.kind === "class" ? definition.name : `${definition.name}()`, MAX_CHAMPION_OF_CHARS) : null;
-  return { title: `Champion ${MONSTERS[finding.monster].name}`, of };
+  return { title: `챔피언 ${MONSTERS[finding.monster].name}`, of };
 }
 
 /** "Champion Gremlin of take_order()" (or without "of …" outside a function). */
 export function championName(finding: Pick<Finding, "monster" | "line">, outline: FileOutline): string {
   const { title, of } = championTitle(finding, outline);
-  return of ? `${title} of ${of}` : title;
+  return of ? `${title}, ${of}의` : title;
 }
 
 /** What a lair's monster is called: "Key Thief", or "Champion Gremlin of take_order()". */

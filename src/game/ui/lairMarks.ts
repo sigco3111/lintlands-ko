@@ -34,7 +34,7 @@ const RIGHT_HERE_PX = 40;
 /** What lives in a lair: "Key Thief", or "Champion Gremlin". */
 export function lairWho(lair: Pick<Lair, "kind" | "finding">): string {
   const species = MONSTERS[lair.finding.monster].name;
-  return lair.kind === "boss" ? species : `Champion ${species}`;
+  return lair.kind === "boss" ? species : `챔피언 ${species}`;
 }
 
 /** The lair a file's building shows right now (a boss or champion still to fight), or null. */

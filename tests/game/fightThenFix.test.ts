@@ -133,7 +133,7 @@ describe("the HUD's words", () => {
 
 describe("pressing E on a carved line", () => {
   it("offers to fix a subdued line and to read a healed or sealed one, nothing on a fighting one", () => {
-    expect(linePrompt("subdued", 22)).toBe("Fix line 22 in the Workshop");
+    expect(linePrompt("subdued", 22)).toBe("작업실에서 22번째 줄 고치기");
     expect(linePrompt("fixed", 22)).toBe("Read line 22");
     expect(linePrompt("sealed", 22)).toBe("Read line 22 (ignored)");
     expect(linePrompt("alive", 22)).toBeNull();

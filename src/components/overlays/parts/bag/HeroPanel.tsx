@@ -59,7 +59,7 @@ export function HeroPanel({ save }: { save: SaveData }) {
           {loadout.map((slot, index) => {
             const item = slot.id ? getItem(slot.id) : undefined;
             return (
-              <li key={index} title={item ? `${slot.label}: ${item.name}` : `No ${slot.label.toLowerCase()}`}>
+              <li key={index} title={item ? `${slot.label}: ${item.name}` : `${slot.label} 없음`}>
                 {item ? (
                   <ItemIcon item={item} scale={LOADOUT_ICON_SCALE} tight />
                 ) : (

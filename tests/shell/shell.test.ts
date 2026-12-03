@@ -107,6 +107,6 @@ describe("worldTeaser", () => {
 
   it("does not count a near-empty __init__.py as a treasure house (it is only a lantern)", () => {
     expect(markers.length).toBeGreaterThan(0);
-    expect(worldTeaser({ ...analysis, files: [...houses.slice(0, 2), ...markers] })).toContain("2 treasure houses");
+    expect(worldTeaser({ ...analysis, files: [...houses.slice(0, 2), ...markers] })).toContain("파일 16개 · 버그 0개 · 보스 0마리 · 보물집 2채");
   });
 });

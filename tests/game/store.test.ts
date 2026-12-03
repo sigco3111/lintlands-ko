@@ -82,7 +82,7 @@ describe("defaultSave", () => {
     expectValidSave(save);
     expect(save.created).toBe(false);
     expect(save.coins).toBe(0);
-    expect(save.look.name).toBe("Hero");
+    expect(save.look.name).toBe("영웅");
     expect(save.theme).toBe("meadow");
     expect(save.owned.sort()).toEqual([...STARTER_IDS].sort());
     expect(save.equipped).toEqual({ weapon: "twig", hat: null, pet: null, trail: null, charms: [] });
@@ -249,8 +249,8 @@ describe("sanitizeSave", () => {
     expect(save.theme).toBe("meadow");
   });
 
-  it("falls back to 'Hero' for a blank name", () => {
-    expect(sanitizeSave({ look: { name: "   " } }).look.name).toBe("Hero");
+  it("falls back to '영웅' for a blank name", () => {
+    expect(sanitizeSave({ look: { name: "   " } }).look.name).toBe("영웅");
   });
 
   it(`keeps only the ${MAX_SAVED_REPOS} most recent repos and ignores a __proto__ key`, () => {
