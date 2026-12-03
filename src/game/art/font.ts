@@ -17,6 +17,7 @@
 import { INK } from "./color";
 import { Pix } from "./engine";
 import { GLYPHS, MISSING_GLYPH } from "./fontGlyphs";
+import { KO_GLYPHS } from "./fontKo";
 
 /** Height of capital letters and digits, in px. */
 export const FONT_CAP_HEIGHT = 7;
@@ -64,6 +65,7 @@ function glyphTable() {
     return g;
   };
   for (const [ch, def] of Object.entries(GLYPHS)) byChar.set(ch, add(def));
+  for (const [ch, def] of Object.entries(KO_GLYPHS)) byChar.set(ch, add(def));
   const missing = add(MISSING_GLYPH);
   table = { byChar, missing, stripW: sx };
   return table;
