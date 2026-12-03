@@ -6,6 +6,32 @@ Lintlands는 GitHub 저장소를 넣으면 코드 속 버그를 몬스터로, �
 
 배포: https://lintlands-ko.vercel.app/
 
+## 스크린샷
+
+| 시작 화면 | 세계 만들기 완료 |
+|---|---|
+| ![시작 화면](docs/screenshots/01-home.png) | ![세계 준비 완료](docs/screenshots/04-town.png) |
+| 마을 광장 | 린트랜드 탐험 |
+| ![마을 광장](docs/screenshots/05-world.png) | ![탐험](docs/screenshots/06-world2.png) |
+
+(로컬에서 직접 실행해 찍은 화면이에요.)
+
+## 주요 기능
+
+- GitHub 저장소 주소를 넣으면 파일은 던전, 버그는 몬스터로 바뀌는 세계가 만들어져요.
+- 분석은 브라우저 안에서 Ruff(WebAssembly)로 돌아가요.
+- 데모 왕국으로 저장소 없이 바로 체험할 수 있어요.
+- 영웅 편집, 작업실, 도감, 보물집 등 게임 화면이 모두 한국어예요.
+
+## 기술
+
+Next.js, TypeScript, Ruff WASM, 캔버스 픽셀 렌더링, Vitest.
+
+## 크레딧
+
+- 원작: [agongster/project3](https://github.com/agongster/project3)
+- 한글 픽셀 폰트: [갈무리7](https://github.com/quiple/galmuri) (SIL OFL 1.1)
+
 ## 실행
 
 ```bash
