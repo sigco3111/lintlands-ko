@@ -189,25 +189,25 @@ function titleOf(spec: QuestSpec, check: QuestCheck): string {
   const where = clipPath(spec.path, TITLE_PATH_CHARS);
   switch (spec.kind) {
     case "fix": {
-      const action = Object.hasOwn(PLAIN_FIXES, spec.code) ? PLAIN_FIXES[spec.code] : `Fix "${spec.rule}"`;
-      return `${action} at line ${check.target.line ?? spec.line} of ${where}`;
+      const action = Object.hasOwn(PLAIN_FIXES, spec.code) ? PLAIN_FIXES[spec.code] : `"${spec.rule}" 수정`;
+      return `${where} ${check.target.line ?? spec.line}번째 줄: ${action}`;
     }
     case "document":
-      return spec.defKind === "class" ? `Document class ${spec.name} in ${where}` : `Document ${spec.name}() in ${where}`;
+      return spec.defKind === "class" ? `${where}의 클래스 ${spec.name}에 문서화하기` : `${where}의 ${spec.name}()에 문서화하기`;
     case "grade":
-      return `Raise ${where} from ${spec.from} to ${spec.to}`;
+      return `${where}을(를) ${spec.from}에서 ${spec.to}로 올리기`;
     case "purify":
-      return `Purify ${where} by hand`;
+      return `${where} 손수 정화하기`;
     case "tidy":
       switch (spec.task) {
         case "fixAny":
-          return counted(spec.goal, "Fix any bug for real", "Fix any # bugs for real");
+          return counted(spec.goal, "아무 버그나 진짜로 수정하기", "아무 버그 #개를 진짜로 수정하기");
         case "documentAny":
-          return counted(spec.goal, "Give any function a docstring", "Give any # functions a docstring");
+          return counted(spec.goal, "아무 함수에 독스트링 달기", "아무 함수 #개에 독스트링 달기");
         case "squash":
-          return counted(spec.goal, "Subdue a monster", "Subdue # monsters");
+          return counted(spec.goal, "몬스터 한 마리 제압하기", "몬스터 #마리 제압하기");
         case "comment":
-          return `Leave a note in ${where}`;
+          return `${where}에 메모 남기기`;
       }
   }
 }
@@ -217,25 +217,25 @@ function descriptionOf(spec: QuestSpec, check: QuestCheck): string {
     case "fix":
       return spec.message;
     case "document":
-      return "Give it a docstring and its dungeon room lights up.";
+      return "독스트링을 달면 던전 방에 불이 켜져요.";
     case "grade": {
       const goal = minScoreFor(spec.to);
       return check.score === undefined
-        ? `Reach a score of ${goal}.`
-        : `Reach a score of ${goal} (now ${check.score}): docstrings, type hints and fewer bugs all help.`;
+        ? `${goal}점에 도달하세요.`
+        : `${goal}점에 도달하세요(현재 ${check.score}점): 독스트링, 타입 힌트, 버그 줄이기가 모두 도움이 돼요.`;
     }
     case "purify":
-      return spec.bugs === 1 ? "Fix its last bug in the editor (ignoring it won't do)." : `Fix all ${spec.bugs} of its bugs in the editor (ignoring them won't do).`;
+      return spec.bugs === 1 ? "에디터에서 마지막 버그를 고치세요(무시하기는 안 돼요)." : `에디터에서 버그 ${spec.bugs}개를 모두 고치세요(무시하기는 안 돼요).`;
     case "tidy":
       switch (spec.task) {
         case "fixAny":
-          return "Any file will do: edit a bug away and save.";
+          return "어느 파일이든 좋아요: 버그를 고치고 저장하세요.";
         case "documentAny":
-          return "Anywhere in the repo. Every docstring lights a lantern.";
+          return "저장소 어디든 좋아요. 독스트링 하나마다 등불이 켜져요.";
         case "squash":
-          return "Fights count here! Any dungeon will do.";
+          return "전투도 인정돼요! 어느 던전이든 좋아요.";
         case "comment":
-          return "Add a helpful # comment on a line of its own, then save.";
+          return "한 줄을 따로 써서 도움이 되는 # 주석을 달고 저장하세요.";
       }
   }
 }

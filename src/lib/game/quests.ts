@@ -44,11 +44,11 @@ export const QUEST_REWARDS: Readonly<Record<QuestKind, QuestReward>> = {
 
 /** The name of each kind, shown on the quest card. */
 export const QUEST_KIND_LABELS: Readonly<Record<QuestKind, string>> = {
-  fix: "Fix it for real",
-  document: "Light the lantern",
-  grade: "Raise the grade",
-  purify: "Purify by hand",
-  tidy: "Tidy up",
+  fix: "진짜로 고치기",
+  document: "등불 밝히기",
+  grade: "등급 올리기",
+  purify: "손수 정화하기",
+  tidy: "정리하기",
 };
 
 /** "Purify by hand" is only offered for small jobs: files with at most this many findings. */

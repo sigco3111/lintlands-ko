@@ -34,20 +34,20 @@ export const DEMO_REPO: RepoRef = {
   sha: "d3c0de5ca1ab1ec0ffee0ba5eba11c0de5d3e0aa",
 };
 
-export const DEMO_DESCRIPTION = "The Crumbleton Bakery & Potion Shop — a tiny kingdom to practise on.";
+export const DEMO_DESCRIPTION = "크럼블턴 베이커리 & 포션 상점. 연습 삼아 돌아다니기 좋은 작은 왕국이에요.";
 
 /**
  * The demo's own made-up README, written like a real one (title, badges,
  * an image, links, a code block) so the town's welcome shows how
  * readmeBlurb boils a README down to its first real sentences.
  */
-export const DEMO_README = `# Crumbleton Bakery & Potion Shop
+export const DEMO_README = `# 크럼블턴 베이커리 & 포션 상점
 
 [![build](https://img.shields.io/badge/build-crumbly-orange.svg)](https://example.com/ci) ![license](https://img.shields.io/badge/license-MIT-blue.svg)
 
 <p align="center"><img src="docs/storefront.png" width="320"></p>
 
-The **friendliest** bakery-and-potion shop in the kingdom, run entirely by [Python](https://www.python.org) scripts. We bake at dawn and brew at dusk. Please do not feed the cauldron.
+왕국에서 **가장 친절한** 빵집 겸 포션 가게로, [Python](https://www.python.org) 스크립트만으로 운영돼요. 새벽에는 빵을 굽고 해 질 녘에는 포션을 끓여요. 가마솥에는 먹이를 주지 말아 주세요.
 
 ## Getting started
 
@@ -457,7 +457,7 @@ export const DEMO_OTHER_FILES: readonly { path: string; text: string }[] = [
   { path: "README.md", text: DEMO_README },
   {
     path: "requirements.txt",
-    text: `# Everything the shop needs to open its doors.
+    text: `# 가게 문을 여는 데 필요한 모든 것.
 rich>=13.0
 `,
   },
@@ -466,7 +466,7 @@ rich>=13.0
     text: `[project]
 name = "crumbleton-bakery"
 version = "0.3.1"
-description = "The friendliest bakery-and-potion shop in the kingdom."
+description = "왕국에서 가장 친절한 빵집 겸 포션 가게."
 requires-python = ">=3.11"
 dependencies = ["rich>=13.0"]
 
@@ -476,16 +476,16 @@ line-length = 100
   },
   {
     path: "shop.yaml",
-    text: `# Opening hours and house rules of the Crumbleton Bakery & Potion Shop.
+    text: `# 크럼블턴 베이커리 & 포션 상점의 영업시간과 가게 규칙.
 shop:
-  name: Crumbleton Bakery & Potion Shop
+  name: 크럼블턴 베이커리 & 포션 상점
   opens: "07:00"
   closes: "19:00"
 oven:
   temperature_celsius: 180
 cauldron:
   stir_clockwise: true
-  # Never leave it unattended after dusk.
+  # 해 진 뒤에는 절대 방치하지 말 것.
   max_bubbles: 99
 `,
   },

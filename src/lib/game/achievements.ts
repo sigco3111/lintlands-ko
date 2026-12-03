@@ -74,22 +74,22 @@ export interface Achievement {
 
 /** Every achievement, in the order the gallery shows them: editing first, then the rest of the game. */
 export const ACHIEVEMENTS: readonly Achievement[] = [
-  { id: "first-fix", title: "First Real Fix", how: "Fix a bug by editing its code.", icon: { type: "item", id: "greenCheck" } },
-  { id: "many-fixes", title: "Bug Whisperer", how: `Fix ${ACHIEVEMENT_GOALS.manyFixes} bugs for real.`, icon: { type: "item", id: "rubberDuck" } },
-  { id: "hand-purified", title: "Purified by Hand", how: "Fix a file's last bug in the Workshop.", icon: { type: "item", id: "halo" } },
-  { id: "boss-mended", title: "Boss Mender", how: "Fix a boss's code before fighting it (ignoring it won't do).", icon: { type: "monster", kind: "glitchKing" } },
-  { id: "top-marks", title: "Top Marks", how: "Raise a file to grade S by editing it.", icon: { type: "item", id: "crown" } },
-  { id: "short-streak", title: "On a Roll", how: `Save ${ACHIEVEMENT_GOALS.shortStreak} clean fixes in a row.`, icon: { type: "item", id: "refactorHammer" } },
-  { id: "long-streak", title: "Steady Hands", how: `Save ${ACHIEVEMENT_GOALS.longStreak} clean fixes in a row.`, icon: { type: "item", id: "goldenDuck" } },
-  { id: "first-quest", title: "Quest Taker", how: "Complete your first quest.", icon: { type: "ui", name: "star" } },
-  { id: "board-cleared", title: "Board Cleared", how: `Complete ${ACHIEVEMENT_GOALS.boardQuests} quests in one repo.`, icon: { type: "ui", name: "chestOpen" } },
-  { id: "lamplighter", title: "Lamplighter", how: `Complete ${ACHIEVEMENT_GOALS.lanterns} "Light the lantern" quests.`, icon: { type: "item", id: "docScarf" } },
-  { id: "restored", title: "Kingdom Restored", how: "Bring a repo to 100% health, at least half of it fixed by hand (not ignored).", icon: { type: "item", id: "rainbowTrail" } },
-  { id: "first-squash", title: "First Squash", how: "Subdue your first monster in a fight.", icon: { type: "monster", kind: "dustBunny" } },
-  { id: "monster-hunter", title: "Monster Hunter", how: `Subdue ${ACHIEVEMENT_GOALS.monsters} monsters in fights.`, icon: { type: "item", id: "bugNet" } },
-  { id: "first-dungeon", title: "Dungeon Delver", how: "Quiet a dungeon: subdue every monster in it.", icon: { type: "ui", name: "chestClosed" } },
-  { id: "sharp-eye", title: "Sharp Eye", how: `Pick the right fix ${ACHIEVEMENT_GOALS.fixesPicked} times.`, icon: { type: "item", id: "typeBow" } },
-  { id: "well-wisher", title: "Well Wisher", how: `Make ${ACHIEVEMENT_GOALS.wishes} wishes at the Wishing Well.`, icon: { type: "ui", name: "coinBig" } },
+  { id: "first-fix", title: "첫 진짜 수정", how: "코드를 직접 고쳐 버그를 수정한다.", icon: { type: "item", id: "greenCheck" } },
+  { id: "many-fixes", title: "버그 조련사", how: `버그 ${ACHIEVEMENT_GOALS.manyFixes}개를 진짜로 수정한다.`, icon: { type: "item", id: "rubberDuck" } },
+  { id: "hand-purified", title: "손수 정화", how: "작업실에서 파일의 마지막 버그를 고친다.", icon: { type: "item", id: "halo" } },
+  { id: "boss-mended", title: "보스 치료사", how: "싸우기 전에 보스의 코드를 고친다(무시하기로는 안 됨).", icon: { type: "monster", kind: "glitchKing" } },
+  { id: "top-marks", title: "최고 성적", how: "파일을 직접 고쳐 S 등급으로 올린다.", icon: { type: "item", id: "crown" } },
+  { id: "short-streak", title: "연승 행진", how: `깔끔한 수정을 연속 ${ACHIEVEMENT_GOALS.shortStreak}회 저장한다.`, icon: { type: "item", id: "refactorHammer" } },
+  { id: "long-streak", title: "흔들림 없는 손", how: `깔끔한 수정을 연속 ${ACHIEVEMENT_GOALS.longStreak}회 저장한다.`, icon: { type: "item", id: "goldenDuck" } },
+  { id: "first-quest", title: "퀘스트 수행자", how: "첫 퀘스트를 완료한다.", icon: { type: "ui", name: "star" } },
+  { id: "board-cleared", title: "게시판 정리", how: `한 저장소에서 퀘스트 ${ACHIEVEMENT_GOALS.boardQuests}개를 완료한다.`, icon: { type: "ui", name: "chestOpen" } },
+  { id: "lamplighter", title: "등불지기", how: `'등불 밝히기' 퀘스트 ${ACHIEVEMENT_GOALS.lanterns}개를 완료한다.`, icon: { type: "item", id: "docScarf" } },
+  { id: "restored", title: "왕국 복원", how: "저장소 건강도를 100%로 만들고, 절반 이상을 직접 고친다(무시하기 제외).", icon: { type: "item", id: "rainbowTrail" } },
+  { id: "first-squash", title: "첫 박멸", how: "전투에서 첫 몬스터를 제압한다.", icon: { type: "monster", kind: "dustBunny" } },
+  { id: "monster-hunter", title: "몬스터 헌터", how: `전투에서 몬스터 ${ACHIEVEMENT_GOALS.monsters}마리를 제압한다.`, icon: { type: "item", id: "bugNet" } },
+  { id: "first-dungeon", title: "던전 탐험가", how: "던전을 조용하게 만든다: 안의 몬스터를 모두 제압한다.", icon: { type: "ui", name: "chestClosed" } },
+  { id: "sharp-eye", title: "매서운 눈", how: `올바른 수정을 ${ACHIEVEMENT_GOALS.fixesPicked}회 골라낸다.`, icon: { type: "item", id: "typeBow" } },
+  { id: "well-wisher", title: "소원 우물 단골", how: `소원 우물에서 ${ACHIEVEMENT_GOALS.wishes}번 소원을 빈다.`, icon: { type: "ui", name: "coinBig" } },
 ];
 
 /** Everything the achievement rules look at, gathered from the save and the repo being played. */

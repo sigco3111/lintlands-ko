@@ -24,34 +24,34 @@ import { compareText, isTrivialInit, planRegions, type RegionPlan } from "./regi
 import { bubbleText, codeNames, definitionLabel, fileQuotes, isQuotable, quoteLine, tidyComment, type CodeName, type Quote } from "./repoWords";
 
 export const VILLAGER_NAMES: readonly string[] = [
-  "Pip",
-  "Mochi",
-  "Bramble",
-  "Tilly",
-  "Juniper",
-  "Biscuit",
-  "Clover",
-  "Pebble",
-  "Hazel",
-  "Sprout",
-  "Nutmeg",
-  "Wren",
-  "Maple",
-  "Poppy",
-  "Figgy",
-  "Dottie",
-  "Basil",
-  "Marzipan",
+  "핍",
+  "모찌",
+  "브램블",
+  "틸리",
+  "주니퍼",
+  "비스킷",
+  "클로버",
+  "페블",
+  "헤이즐",
+  "스프라우트",
+  "너트메그",
+  "렌",
+  "메이플",
+  "포피",
+  "피기",
+  "도티",
+  "바질",
+  "마지팬",
 ];
 
 export const GAMEPLAY_TIPS: readonly string[] = [
-  "Press Space to swing, Shift to dash!",
-  "Toss coins in the Wishing Well for a surprise.",
-  "Whack bushes — sometimes coins fall out!",
-  "Fancy a new look? The wardrobe on the plaza has you covered.",
-  "The notice board by the fountain keeps score for the whole land.",
-  "Cursed houses lead down into dungeons. Beat a monster and it waits on its glowing line: press E there to fix it!",
-  "A beaten monster is only subdued. Fix its line in the Workshop (F) and it is gone for good!",
+  "스페이스로 공격, 쉬프트로 대시!",
+  "소원 우물에 코인을 던지면 깜짝 선물이 있어요.",
+  "덤불을 때려 보세요. 가끔 코인이 떨어져요!",
+  "새 모습이 갖고 싶나요? 광장의 옷장을 이용해 보세요.",
+  "분수 옆 게시판에 온 마을의 기록이 적혀 있어요.",
+  "저주받은 집은 지하 던전으로 이어져요. 몬스터를 잡으면 빛나는 줄에서 기다려요. 거기서 E를 눌러 고쳐 주세요!",
+  "잡은 몬스터는 제압된 것뿐이에요. 작업실(F)에서 해당 줄을 고치면 완전히 사라져요!",
 ];
 
 /** A village never has more villagers than this (validate.ts checks the same 3–6 range). */
@@ -116,7 +116,7 @@ export function writeVillagers(analysis: RepoAnalysis, count: number, rng: Rng):
   const guide: VillagerScript = {
     name: nameFor(townCode[0]),
     lines: welcome ? [welcome.text, overview, tipFor(0)] : [overview, ...facts.slice(0, 1), tipFor(0)],
-    bubbles: sayings([], `Welcome to ${repoName(analysis)}!`),
+    bubbles: sayings([], `${repoName(analysis)}에 오신 것을 환영해요!`),
   };
 
   // The other facts are dealt like cards to everyone else (town folk first), at most two each.
@@ -135,11 +135,11 @@ export function writeVillagers(analysis: RepoAnalysis, count: number, rng: Rng):
 
   // Town folk share the root files' quotes between them, so no two say the same thing.
   const townQuotes = dealQuotes(regionQuotes(townPlan.files, rng), townFolkCount);
-  const townFolk = townQuotes.map((quotes, i) => villager(townCode[i + 1], quotes, hands[i], tipFor(i + 1), "Welcome to Town Square!"));
+  const townFolk = townQuotes.map((quotes, i) => villager(townCode[i + 1], quotes, hands[i], tipFor(i + 1), "마을 광장에 오신 것을 환영해요!"));
 
   const regional = chosenRegions.map((plan, i) => {
     const k = townFolkCount + i;
-    return { regionId: plan.id, script: villager(regionCode[i], regionQuotes(plan.files, rng), hands[k], tipFor(k + 1), `Welcome to ${plan.name}!`) };
+    return { regionId: plan.id, script: villager(regionCode[i], regionQuotes(plan.files, rng), hands[k], tipFor(k + 1), `${plan.name}에 오신 것을 환영해요!`) };
   });
 
   return { town: [guide, ...merchants, ...townFolk], regional };
@@ -166,10 +166,10 @@ function repoName(analysis: RepoAnalysis): string {
 function welcomeLine(analysis: RepoAnalysis): { text: string; usesDescription: boolean } | null {
   const name = repoName(analysis);
   const readme = oneLine(analysis.readme ?? "");
-  if (readme !== "") return { text: `Welcome to ${name}! ${clipWords(readme, MAX_WELCOME_README)}`, usesDescription: false };
+  if (readme !== "") return { text: `${name}에 오신 것을 환영해요! ${clipWords(readme, MAX_WELCOME_README)}`, usesDescription: false };
   const description = oneLine(analysis.description ?? "");
   if (description === "") return null;
-  return { text: `Welcome to ${name}! They say it's all about "${clipWords(description, MAX_WELCOME_DESCRIPTION)}"`, usesDescription: true };
+  return { text: `${name}에 오신 것을 환영해요! 이곳은 "${clipWords(description, MAX_WELCOME_DESCRIPTION)}"에 관한 곳이래요.`, usesDescription: true };
 }
 
 /**
@@ -236,22 +236,22 @@ export function repoFacts(analysis: RepoAnalysis, withDescription = true): strin
 
   facts.push(
     files.length === 1
-      ? `This whole land is just one file, ${files[0].path}: ${formatNumber(totalLines)} ${plural(totalLines, "line")} of Python. Cozy!`
+      ? `이 마을은 파일 하나뿐이에요. ${files[0].path}: Python ${formatNumber(totalLines)}줄. 아담하죠!`
       : `Welcome! This land has ${formatNumber(files.length)} files and ${formatNumber(totalLines)} lines of Python.`,
   );
 
   if (totalFindings === 0) {
-    facts.push("Not a single bug in the whole land! Enjoy the peace and quiet.");
+    facts.push("온 마을에 버그가 하나도 없어요! 이 평화로움을 즐기세요.");
   } else {
     const cursed = maxBy(files, (f) => f.findings.length + f.overflow);
     if (cursed) {
       const n = cursed.findings.length + cursed.overflow;
-      facts.push(`Stay away from ${cursed.path}... ${n === 1 ? "a monster lurks" : `${n} monsters lurk`} inside!`);
+      facts.push(`${cursed.path}에는 가까이 가지 마세요... 안에 몬스터 ${n === 1 ? "한 마리" : `${n}마리`}가 숨어 있어요!`);
     }
     facts.push(lairRumour(lairCounts(analysis)));
     const buggy = files.filter((f) => f.findings.length > 0).length;
     const clean = okFiles.length - buggy;
-    facts.push(`${clean} ${clean === 1 ? "house is" : "houses are"} spotless and ${buggy} ${buggy === 1 ? "is" : "are"} cursed. Help us out?`);
+    facts.push(`집 ${clean}채는 반짝반짝하고 ${buggy}채는 저주받았어요. 도와주실 거죠?`);
   }
 
   const tidiest = maxBy(
@@ -262,14 +262,14 @@ export function repoFacts(analysis: RepoAnalysis, withDescription = true): strin
 
   const longest = maxBy(okFiles, (f) => f.lineCount);
   if (longest && files.length > 1) {
-    facts.push(`The longest scroll around is ${longest.path}: ${formatNumber(longest.lineCount)} ${plural(longest.lineCount, "line")}!`);
+    facts.push(`가장 긴 두루마리는 ${longest.path}: ${formatNumber(longest.lineCount)}줄이에요!`);
   }
 
   if (analysis.stars > 0) {
-    facts.push(`${formatNumber(analysis.stars)} ${plural(analysis.stars, "traveller")} ${analysis.stars === 1 ? "has" : "have"} starred this land!`);
+    facts.push(`여행자 ${formatNumber(analysis.stars)}명이 이 마을에 별표를 남겼어요!`);
   }
   const description = withDescription ? oneLine(analysis.description ?? "") : "";
-  if (description) facts.push(`They say this land is all about "${clipWords(description, 80)}"`);
+  if (description) facts.push(`이 마을은 "${clipWords(description, 80)}"에 관한 곳이래요.`);
   return facts;
 }
 
@@ -290,8 +290,8 @@ const MAX_LAIR_PATH = 32;
 /** "a boss and 3 champions", "2 bosses", "a champion". */
 function lairPhrase(counts: Record<LairKind, number>): string {
   const part = (n: number, one: string, many: string) => (n === 1 ? `a ${one}` : `${n} ${many}`);
-  const parts = [counts.boss > 0 ? part(counts.boss, "boss", "bosses") : null, counts.champion > 0 ? part(counts.champion, "champion", "champions") : null];
-  return parts.filter((p) => p !== null).join(" and ");
+  const parts = [counts.boss > 0 ? `보스 ${counts.boss}마리` : null, counts.champion > 0 ? `챔피언 ${counts.champion}마리` : null];
+  return parts.filter((p) => p !== null).join("과 ");
 }
 
 /** "lurks" for one monster, "lurk" for more. */
@@ -301,8 +301,8 @@ function lurkVerb(counts: Record<LairKind, number>): string {
 
 /** The village rumour about its big fights (lair counts from src/lib/game/champions.ts). */
 export function lairRumour(counts: Record<LairKind, number>): string {
-  if (counts.boss + counts.champion === 0) return "No bosses around here, thank goodness. Just small fry!";
-  return `Rumour has it ${lairPhrase(counts)} ${lurkVerb(counts)} in the dungeons. Brrr!`;
+  if (counts.boss + counts.champion === 0) return "이 근처에는 보스가 없어요. 다행이죠! 잡몹뿐이에요!";
+  return `소문에 따르면 던전에 ${lairPhrase(counts)}이 숨어 있대요. 으으!`;
 }
 
 /** The nearest lair still to fight, as the guide describes it. */
@@ -320,12 +320,12 @@ export interface GuideLair {
  * bosses and champions are still to fight, and where the nearest one is.
  */
 export function guideLairLine(alive: Record<LairKind, number>, total: Record<LairKind, number>, nearest: GuideLair | null): string {
-  if (total.boss + total.champion === 0) return "No bosses or champions in this land, just small fry. Have fun!";
-  if (alive.boss + alive.champion === 0 || !nearest) return "Every boss and champion here has been beaten. The land owes you one, hero!";
+  if (total.boss + total.champion === 0) return "이 마을에는 보스도 챔피언도 없어요. 잡몹뿐이니 즐겁게!";
+  if (alive.boss + alive.champion === 0 || !nearest) return "이 마을의 보스와 챔피언을 모두 물리쳤어요. 마을이 영웅에게 빚졌네요!";
   const phrase = lairPhrase(alive);
-  const where = nearest.direction ? `to the ${nearest.direction}` : "right next to me";
+  const where = nearest.direction ? ` ${nearest.direction}쪽` : " 바로 옆";
   const path = clipPath(nearest.path, MAX_LAIR_PATH);
-  return `${phrase[0].toUpperCase()}${phrase.slice(1)} still ${lurkVerb(alive)} here. The nearest, the ${nearest.name}, hides in ${path} ${where}. Look for the red and gold banners by the houses!`;
+  return `${phrase}이 아직 여기 숨어 있어요. 가장 가까운 ${nearest.name}은(는) ${path}${where}에 숨어 있어요. 집 옆의 빨강 금색 깃발을 찾아보세요!`;
 }
 
 function plural(n: number, word: string): string {
