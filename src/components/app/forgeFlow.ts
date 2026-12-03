@@ -181,20 +181,16 @@ export function addToTally(tally: VisitTally, report: ForgeReport, outcome: Pick
 /** A real fix is the headline; a visit that only ignored bugs says so plainly. */
 function titleFor(tally: VisitTally): string {
   if (tally.introduced > 0) return tally.fixed + tally.sealed === 0 ? "새 몬스터 출현!" : "코드가 바뀌었어요!";
-  return tally.fixed > 0 ? "진짜로 고쳤어요!" : "IGNORED";
-}
-
-function plural(count: number, one: string, many: string): string {
-  return `${count} ${count === 1 ? one : many}`;
+  return tally.fixed > 0 ? "진짜로 고쳤어요!" : "무시했어요";
 }
 
 /** The HUD banner when the Workshop closes, or null when the visit changed no monster. */
 export function returnBanner(tally: VisitTally): { title: string; subtitle: string } | null {
   const parts: string[] = [];
   if (tally.fixed > 0) parts.push(`버그 ${tally.fixed}개를 진짜로 수정`);
-  if (tally.sealed > 0) parts.push(`${plural(tally.sealed, "bug", "bugs")} ignored`);
-  if (tally.introduced > 0) parts.push(`${plural(tally.introduced, "새 몬스터", "새 몬스터")}`);
-  if (tally.purified.length > 0) parts.push(`${plural(tally.purified.length, "dungeon", "dungeons")} purified`);
+  if (tally.sealed > 0) parts.push(`버그 ${tally.sealed}개 무시`);
+  if (tally.introduced > 0) parts.push(`새 몬스터 ${tally.introduced}마리`);
+  if (tally.purified.length > 0) parts.push(`던전 ${tally.purified.length}곳 정화`);
   if (parts.length === 0) return null;
   const title = titleFor(tally);
   return { title, subtitle: parts.join(" · ") };

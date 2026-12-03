@@ -1,4 +1,4 @@
-"Lintlands: 화면을 그리다가 오류가 났어요.";
+"use client";
 
 /**
  * Shown instead of a blank page if a screen throws while it is being drawn

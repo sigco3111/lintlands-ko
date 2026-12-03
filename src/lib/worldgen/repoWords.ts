@@ -10,6 +10,7 @@
  * Everything here is pure and deterministic, and treats the outline as
  * untrusted text: any of it may be empty, enormous or odd.
  */
+import { KO_GLYPHS } from "@/game/art/fontKo";
 import { asciiOrNull, clipPath, clipWords, letterCount, oneLine, wordCount } from "@/lib/analysis/repoText";
 import type { AnalyzedFile, Definition } from "@/lib/types";
 
@@ -130,7 +131,11 @@ export function quoteLine(quote: Quote): string {
 /** The quote as a speech bubble, or null when it is too long or holds characters the bitmap font lacks. */
 export function bubbleText(text: string): string | null {
   const ascii = asciiOrNull(text);
-  return ascii !== null && ascii.length > 0 && ascii.length <= MAX_BUBBLE_LENGTH ? ascii : null;
+  if (ascii !== null) return ascii.length > 0 && ascii.length <= MAX_BUBBLE_LENGTH ? ascii : null;
+  // The pixel font also has the Korean syllables the translated UI uses.
+  const plain = oneLine(text);
+  const drawable = [...plain].every((ch) => ch === " " || (ch >= "!" && ch <= "~") || Object.hasOwn(KO_GLYPHS, ch));
+  return drawable && plain.length > 0 && plain.length <= MAX_BUBBLE_LENGTH ? plain : null;
 }
 
 // ───────────────────────── Names from code ─────────────────────────

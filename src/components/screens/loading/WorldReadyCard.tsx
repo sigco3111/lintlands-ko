@@ -11,9 +11,9 @@ import { lairCounts } from "@/lib/game/champions";
 import type { RepoAnalysis } from "@/lib/types";
 import { isTrivialInit } from "@/lib/worldgen/regions";
 
-/** "1 boss" / "3 bosses": English plurals that are not just "+s". */
-function count(n: number, singular: string, pluralForm = `${singular}s`): string {
-  return `${n} ${n === 1 ? singular : pluralForm}`;
+/** "파일 3개": a count with its Korean counter word. */
+function count(n: number, noun: string, counter = "개"): string {
+  return `${noun} ${n}${counter}`;
 }
 
 /** The one-line teaser, e.g. "42 files · 17 bugs · 3 bosses · 2 champions · 12 treasure houses" (champions only when there are any). */
@@ -23,11 +23,11 @@ export function worldTeaser(analysis: RepoAnalysis): string {
   const treasureHouses = analysis.files.filter((file) => file.status === "ok" && file.findings.length === 0 && !isTrivialInit(file)).length;
   const champions = lairCounts(analysis).champion;
   return [
-    count(stats.fileCount, "file"),
-    count(stats.findingCount, "bug"),
-    count(stats.bySeverity.boss, "boss", "bosses"),
-    ...(champions > 0 ? [count(champions, "champion")] : []),
-    count(treasureHouses, "보물집"),
+    count(stats.fileCount, "파일"),
+    count(stats.findingCount, "버그"),
+    count(stats.bySeverity.boss, "보스", "마리"),
+    ...(champions > 0 ? [count(champions, "챔피언", "마리")] : []),
+    count(treasureHouses, "보물집", "채"),
   ].join(" · ");
 }
 

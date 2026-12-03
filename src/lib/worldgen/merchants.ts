@@ -33,7 +33,7 @@ function merchantScript(name: string, importers: readonly string[], houses: numb
   return {
     name: `${name} 상인`,
     lines: [`신선한 ${name}, 여기 있어요! ${share} — ${best}이(가) 제 최고의 단골이에요.`, `미안해요, 모험가: ${name}은(는) 코드에게만 팔아요. 소원 우물을 써 보세요!`],
-    bubbles: [`신선한 ${name}, 여기 있어요!`, `${buyers} ${buyers === 1 ? "house buys" : "houses buy"} my ${name}!`]
+    bubbles: [`신선한 ${name}, 여기 있어요!`, `${buyers}채가 제 ${name}을(를) 사요!`]
       .map(bubbleText)
       .filter((text): text is string => text !== null),
   };

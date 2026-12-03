@@ -122,13 +122,8 @@ export function worstSeverity(file: AnalyzedFile): Severity {
   );
 }
 
-/** "an epic", "a legendary", ... */
-function withArticle(word: string): string {
-  return `${/^[aeiou]/i.test(word) ? "An" : "A"} ${word}`;
-}
-
 function rewardPhrase(item: ItemDef | null): string {
-  return item ? `${withArticle(RARITY_INFO[item.rarity].label.toLowerCase())} reward` : "코인 주머니";
+  return item ? `${RARITY_INFO[item.rarity].label} 보상` : "코인 주머니";
 }
 
 function dungeonReasons(file: AnalyzedFile): string[] {

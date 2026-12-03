@@ -35,9 +35,6 @@ export interface GradeTip {
 /** Tips worth less than this many points are not shown. */
 const MIN_TIP_POINTS = 1;
 
-function plural(count: number, noun: string): string {
-  return `${count} ${noun}${count === 1 ? "" : "s"}`;
-}
 
 /** Non-blank lines, counted like the grader does (to spot "tiny" files). */
 export function countCodeLines(source: string): number {
@@ -54,7 +51,7 @@ export function countCodeLines(source: string): number {
 export function gradeTips(quality: FileQuality, outline: FileOutline, bugCount: number, codeLines: number): GradeTip[] {
   const tips: GradeTip[] = [];
   const bugPoints = Math.min(bugCount * MONSTER_PENALTY, MAX_MONSTER_PENALTY);
-  if (bugCount > 0) tips.push({ label: `Fix ${plural(bugCount, "bug")}`, names: [], points: bugPoints });
+  if (bugCount > 0) tips.push({ label: `버그 ${bugCount}개 고치기`, names: [], points: bugPoints });
 
   if (codeLines < TINY_FILE_LINES) return tips;
   const { metrics } = quality;
@@ -88,7 +85,7 @@ export function gradeTips(quality: FileQuality, outline: FileOutline, bugCount: 
 /** "Write 2 docstrings", "Give the file a docstring at the top", or both. */
 function docstringTip(undocumented: number, moduleMissing: boolean): string {
   if (undocumented === 0) return moduleMissing ? "파일 맨 위에 독스트링을 달아 보세요" : "독스트링을 쓰세요";
-  return `Write ${plural(undocumented, "docstring")}${moduleMissing ? ", 그리고 파일 맨 위에도 하나" : ""}`;
+  return `독스트링 ${undocumented}개 쓰기${moduleMissing ? ", 그리고 파일 맨 위에도 하나" : ""}`;
 }
 
 /** The next better grade and how many points it needs, or null at S. */

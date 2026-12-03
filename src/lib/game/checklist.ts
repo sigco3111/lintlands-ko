@@ -71,10 +71,6 @@ export function codeSpan(text: string): string {
   return `${fence}${pad}${oneLine}${pad}${fence}`;
 }
 
-function plural(count: number, word: string): string {
-  return `${count} ${word}${count === 1 ? "" : "s"}`;
-}
-
 function findingLine(finding: Finding, state: FindingState): string {
   const done = state === "fixed" || state === "sealed";
   const where = codeSpan(`${finding.path}:${finding.line}`);
