@@ -30,12 +30,12 @@ export function drinkPotionOnKey(ctx: SceneContext): void {
   const aboveHead = player.y - player.height;
   if (supplyCount(ctx.save.get(), "potion") === 0) {
     ctx.audio.sfx("error");
-    ctx.floatText(player.x, aboveHead, "No potions", "info");
+    ctx.floatText(player.x, aboveHead, "물약 없음", "info");
     return;
   }
   // Full health: the potion stays in the bag.
   if (player.hp >= player.maxHp) {
-    ctx.floatText(player.x, aboveHead, "Full health", "info");
+    ctx.floatText(player.x, aboveHead, "체력 가득", "info");
     return;
   }
   const after = drinkPotion(ctx.save.get());
@@ -43,7 +43,7 @@ export function drinkPotionOnKey(ctx: SceneContext): void {
   ctx.save.set(after);
   player.heal(SHOP.potionHeals);
   ctx.audio.sfx("heart", { pitch: 0.8 });
-  ctx.floatText(player.x, aboveHead, `+${SHOP.potionHeals / 2} hearts`, "heal");
+  ctx.floatText(player.x, aboveHead, `하트 +${SHOP.potionHeals / 2}개`, "heal");
   ctx.juice.flash("#ff7b93", 0.25, 0.35, "vignette");
   for (let i = 0; i < POTION_HEARTS; i++) {
     ctx.particles.emit({ x: player.x + (Math.random() - 0.5) * 14, y: player.y, z: 4 + Math.random() * 10, vz: 22 + Math.random() * 14, life: 0.8, sprite: uiSprite("heartTiny"), delay: i * 0.05 });
@@ -67,11 +67,11 @@ export function reviveWithFeather(ctx: SceneContext): boolean {
   ctx.audio.sfx("revealEpic", { pitch: 1.2 });
   ctx.juice.flash("#ffb23f", 0.5, 0.6);
   ctx.shake(0.4);
-  ctx.floatText(player.x, player.y - player.height, "Revived!", "good");
+  ctx.floatText(player.x, player.y - player.height, "부활!", "good");
   for (let i = 0; i < FEATHER_EMBERS; i++) {
     const angle = (i / FEATHER_EMBERS) * Math.PI * 2;
     ctx.particles.emit({ x: player.x, y: player.y, z: 8, vx: Math.cos(angle) * 40, vy: Math.sin(angle) * 22, vz: 30 + Math.random() * 30, gravity: 60, life: 0.9, color: EMBER_COLORS[i % EMBER_COLORS.length], size: 2, shrink: true });
   }
-  ctx.emit({ type: "toast", text: "Your Phoenix Feather burned up and saved you!", tone: "good" });
+  ctx.emit({ type: "toast", text: "불사조 깃털이 타 버리며 당신을 구했어요!", tone: "good" });
   return true;
 }

@@ -127,13 +127,13 @@ export function withArticle(name: string): string {
 
 /** The gentle line for a bug that a forge introduced (or that a revert brought back). */
 export function creptInText(monster: MomentMonster, reverted = false): string {
-  const how = reverted ? "is back" : "crept in";
-  return `${withArticle(monster.name)} ${how} at line ${monster.line} — no harm done`;
+  const how = reverted ? "다시 나타났어요" : "숨어들었어요";
+  return `${monster.name}이(가) ${monster.line}번째 줄에 ${how}: 피해 없음`;
 }
 
 /** The plain line for a bug that was sealed instead of fixed: no fanfare, no coins. */
 export function sealedText(monster: MomentMonster): string {
-  return `${monster.name} ignored at line ${monster.line} — skipped with # noqa, no reward`;
+  return `${monster.line}번째 줄의 ${monster.name} 무시됨: # noqa로 건너뜀, 보상 없음`;
 }
 
 /** Grade letters from worst to best, to tell an improvement from a drop. */

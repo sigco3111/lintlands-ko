@@ -76,7 +76,7 @@ function baseExtensions(): Extension[] {
     highlightSelectionMatches(),
     search({ top: true }),
     keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, ...foldKeymap, ...completionKeymap, indentWithTab]),
-    EditorView.contentAttributes.of({ "aria-label": "Code editor" }),
+    EditorView.contentAttributes.of({ "aria-label": "코드 에디터" }),
     workshopTheme,
     workshopHighlight,
   ];

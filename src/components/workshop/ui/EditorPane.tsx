@@ -78,7 +78,7 @@ export function EditorPane({ editorStates, hooks, onReady, covered, children, re
               setAttempt((n) => n + 1);
             }}
           >
-            Retry
+            다시 시도
           </PixelButton>
         </div>
       )}

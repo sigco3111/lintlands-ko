@@ -179,7 +179,7 @@ function signature(d: Definition): string {
 
 function labelFor(definitions: readonly Definition[], part: { part: number; parts: number }): string {
   let label = definitions.length === 0 ? "module" : signature(definitions[0]);
-  if (definitions.length > 1) label += ` +${definitions.length - 1} more`;
+  if (definitions.length > 1) label += `외 ${definitions.length - 1}개`;
   if (part.parts > 1) label += ` · ${part.part}/${part.parts}`;
   return clipText(label, MAX_LABEL_CHARS);
 }
@@ -195,17 +195,17 @@ function plaqueText(group: Group, label: string, file: PlanInput): string {
   const { definitions } = group;
   if (definitions.length === 0) {
     const doc = file.outline.moduleDocstring;
-    return doc ? `${file.path} — "${doc}"` : `${file.path} — No module docstring. What is this file for?`;
+    return doc ? `${file.path} — "${doc}"` : `${file.path} — 모듈 독스트링이 없어요. 이 파일은 무엇을 위한 걸까요?`;
   }
   if (definitions.length === 1) {
     const d = definitions[0];
     if (d.docstring) return `${label} — "${d.docstring}"`;
-    return `${label} — No docstring. What does this ${d.kind === "class" ? "class" : "function"} do?`;
+    return `${label} — 독스트링이 없어요. 이 ${d.kind === "class" ? "클래스" : "함수"}는 무엇을 할까요?`;
   }
   const shown = definitions.slice(0, MAX_PLAQUE_NAMES).map(signature).join(", ");
-  const more = definitions.length > MAX_PLAQUE_NAMES ? ` and ${definitions.length - MAX_PLAQUE_NAMES} more` : "";
+  const more = definitions.length > MAX_PLAQUE_NAMES ? `외 ${definitions.length - MAX_PLAQUE_NAMES}개` : "";
   const documented = definitions.filter((d) => d.docstring !== null).length;
-  return `${shown}${more} — ${definitions.length} small functions share this room. ${documented} of them have a docstring.`;
+  return `${shown}${more} — 이 방에는 작은 함수 ${definitions.length}개가 있어요. 그중 ${documented}개에 독스트링이 있어요.`;
 }
 
 function describe(group: Group, part: { part: number; parts: number }, file: PlanInput): PlannedRoom {

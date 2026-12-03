@@ -18,7 +18,7 @@
 /** A newer request for the same file replaced this one; its answer would be out of date. */
 export class SupersededError extends Error {
   constructor() {
-    super("A newer check of this file replaced this one.");
+    super("이 파일의 더 새로운 검사가 이 검사를 대체했어요.");
     this.name = "SupersededError";
   }
 }

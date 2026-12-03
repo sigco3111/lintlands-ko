@@ -42,9 +42,9 @@ export function guardRefusal(leaving: readonly GuardFinding[], progress: Pick<Re
   if (guarded.length === 0) return null;
   if (guarded.length === 1) {
     const [only] = guarded;
-    return `Not saved: the ${MONSTERS[only.monster].name} on line ${only.line} still guards its bug. Beat it in the dungeon first, then fix its line.`;
+    return `저장 안 됨: ${MONSTERS[only.monster].name}이(가) ${only.line}번째 줄의 버그를 아직 지키고 있어요. 먼저 던전에서 물리친 뒤 그 줄을 고치세요.`;
   }
   const lines = [...new Set(guarded.map((finding) => finding.line))].sort((a, b) => a - b);
   const listed = lines.slice(0, MAX_LINES_LISTED).join(", ") + (lines.length > MAX_LINES_LISTED ? ", …" : "");
-  return `Not saved: ${guarded.length} bugs are still guarded by their monsters (lines ${listed}). Beat them in the dungeon first, then fix their lines.`;
+  return `저장 안 됨: 버그 ${guarded.length}개를 몬스터들이 아직 지키고 있어요(${listed}번째 줄). 먼저 던전에서 물리친 뒤 그 줄들을 고치세요.`;
 }

@@ -48,7 +48,7 @@ export interface Quote {
 }
 
 /** The `owner` of a module docstring: it is quoted "from the top of" its file. */
-const MODULE_TOP = "the top";
+const MODULE_TOP = "맨 위";
 
 // ───────────────────────── Is it worth quoting? ─────────────────────────
 
@@ -118,8 +118,8 @@ export function fileQuotes(file: AnalyzedFile): Quote[] {
 /** "# from bakery/oven.py, line 12", "# from describe() in bakery/oven.py" or "# from the top of bakery/oven.py". */
 export function attribution(quote: Quote): string {
   const path = clipPath(quote.path, MAX_ATTRIBUTION_PATH);
-  if (quote.line !== null) return `# from ${path}, line ${quote.line}`;
-  return quote.owner === MODULE_TOP ? `# from the top of ${path}` : `# from ${quote.owner} in ${path}`;
+  if (quote.line !== null) return `# ${path}, ${quote.line}번째 줄에서`;
+  return quote.owner === MODULE_TOP ? `# ${path} 맨 위에서` : `# ${path}의 ${quote.owner}에서`;
 }
 
 /** A dialog line: the quote in curly quotes, then the attribution after ATTRIBUTION_SEPARATOR. */

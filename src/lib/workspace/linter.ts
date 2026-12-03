@@ -11,7 +11,7 @@ import { LinterDiedError, type LintClient } from "@/lib/analysis/lintClient";
 import type { RawDiagnostic } from "@/lib/analysis/normalize";
 
 /** Shown when no worker can be started (or every one dies) for a request. */
-export const LINTER_UNAVAILABLE_MESSAGE = "The bug detector stopped working. Reload the page to wake it up.";
+export const LINTER_UNAVAILABLE_MESSAGE = "버그 탐지기가 멈췄어요. 페이지를 새로고침해 깨우세요.";
 
 /** No Ruff worker could be had for a request (as opposed to Ruff rejecting one text). */
 export class LinterUnavailableError extends Error {
@@ -54,13 +54,13 @@ export function superviseLinter(first: LintClient, restart: () => Promise<LintCl
 
   async function withClient<T>(task: (client: LintClient) => Promise<T>): Promise<T> {
     for (let attempt = 1; ; attempt++) {
-      if (disposed) throw new Error("This world was closed.");
+      if (disposed) throw new Error("이 세계는 닫혔어요.");
       const pending = client();
       let worker: LintClient;
       try {
         worker = await pending;
       } catch (error) {
-        console.error("Lintlands: the Ruff lint worker could not be restarted", error);
+        console.error("Lintlands: Ruff 린트 작업자를 다시 시작하지 못했어요", error);
         throw new LinterUnavailableError();
       }
       try {

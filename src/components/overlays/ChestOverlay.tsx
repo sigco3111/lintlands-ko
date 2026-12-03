@@ -110,10 +110,10 @@ function ChestReveal({ loot, request, ctx }: ChestRevealProps) {
   const swapNote = loot.item?.slot === "charm" && !equipped ? charmSwapText(wornCharms, loot.item.id) : null;
 
   return (
-    <Modal label="Treasure chest" onClose={ctx.close} className={PANEL_MEDIUM}>
+    <Modal label="보물 상자" onClose={ctx.close} className={PANEL_MEDIUM}>
       <header className="flex items-center gap-4">
         <div className="min-w-0 flex-1">
-          <h2 className="font-title text-pixel-sm leading-snug">{clean ? "You found well-kept code!" : "Dungeon purified!"}</h2>
+          <h2 className="font-title text-pixel-sm leading-snug">{clean ? "잘 관리된 코드를 찾았어요!" : "던전 정화 완료!"}</h2>
           {/* Once open, clean files explain the reward here ("Grade S code! An epic reward for …"). */}
           <p className="truncate font-bold opacity-75">{stage === "loot" && clean ? loot.headline : request.path}</p>
         </div>
@@ -133,11 +133,11 @@ function ChestReveal({ loot, request, ctx }: ChestRevealProps) {
           {swapNote && <p className="mr-auto max-w-sm text-sm">{swapNote}</p>}
           {canEquip && (
             <PixelButton tone="sky" onClick={equipNow} disabled={equipped}>
-              {equipped ? "Equipped!" : "Equip now"}
+              {equipped ? "장착됨!" : "지금 장착"}
             </PixelButton>
           )}
           <PixelButton tone="gold" onClick={ctx.close}>
-            Awesome! <KeyCap>Space</KeyCap>
+            멋져요! <KeyCap>스페이스</KeyCap>
           </PixelButton>
         </footer>
       )}
@@ -154,12 +154,12 @@ function ChestNote({ opened, onClose }: { opened: boolean; onClose: () => void }
     }
   });
   return (
-    <Modal label="Treasure chest" onClose={onClose} className="flex max-w-md flex-col items-center gap-4 p-6 text-center">
-      <h2 className="font-title text-pixel-sm leading-relaxed">{opened ? "Already looted!" : "Hmm… nothing here."}</h2>
+    <Modal label="보물 상자" onClose={onClose} className="flex max-w-md flex-col items-center gap-4 p-6 text-center">
+      <h2 className="font-title text-pixel-sm leading-relaxed">{opened ? "이미 털었어요!" : "음… 아무것도 없네요."}</h2>
       <p>
         {opened
-          ? "You already opened this chest. Every file has exactly one, so go find another!"
-          : "This chest seems to have wandered off. Try another building!"}
+          ? "이 상자는 이미 열었어요. 파일마다 하나씩이니 다른 걸 찾아보세요!"
+          : "이 상자는 어딘가로 사라진 것 같아요. 다른 건물을 찾아보세요!"}
       </p>
       <PixelButton tone="gold" onClick={onClose}>
         OK

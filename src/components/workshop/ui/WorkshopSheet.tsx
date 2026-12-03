@@ -46,7 +46,7 @@ export const WorkshopSheet = memo(function WorkshopSheet(props: WorkshopSheetPro
   const bugs = hasFile ? (
     <BugsTab python={python} findings={findings} status={status} dirty={props.dirty} onJump={(item: LiveFinding) => actions.onJump(item.finding.line, item.finding.col)} />
   ) : (
-    <p className="ws-sheet-note">Open a file to see its monsters.</p>
+    <p className="ws-sheet-note">파일을 열어 몬스터를 확인하세요.</p>
   );
   const grade = hasFile ? (
     <GradeTab
@@ -58,7 +58,7 @@ export const WorkshopSheet = memo(function WorkshopSheet(props: WorkshopSheetPro
       onJump={(line) => actions.onJump(line)}
     />
   ) : (
-    <p className="ws-sheet-note">Open a Python file to see its grade.</p>
+    <p className="ws-sheet-note">Python 파일을 열어 등급을 확인하세요.</p>
   );
   const changes = (
     <ChangesTab

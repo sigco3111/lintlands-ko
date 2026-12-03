@@ -29,6 +29,76 @@ import {
 } from "@/lib/game/catalog";
 import type { CharacterLook } from "@/lib/types";
 
+export const OPTION_NAMES_KO: Readonly<Record<string, string>> = {
+  "Short": "짧은 머리",
+  "Bob": "단발",
+  "Long": "긴 머리",
+  "Ponytail": "포니테일",
+  "Spiky": "뾰족 머리",
+  "Curly": "곱슬",
+  "Buns": "똥머리",
+  "Bald": "민머리",
+  "Pixie": "픽시컷",
+  "Undercut": "언더컷",
+  "Buzz": "삭발",
+  "Mohawk": "모히칸",
+  "Afro": "아프로",
+  "Puffs": "퐁퐁 머리",
+  "Braids": "땋은 머리",
+  "Locs": "로크스",
+  "Wavy": "웨이브",
+  "Twintails": "양갈래",
+  "Hijab": "히잡",
+  "Tee": "티셔츠",
+  "Hoodie": "후드티",
+  "Overalls": "멜빵바지",
+  "Dress": "원피스",
+  "Robe": "로브",
+  "Jacket": "재킷",
+  "Sweater": "스웨터",
+  "Apron": "앞치마",
+  "Armor": "갑옷",
+  "Cloak": "망토",
+  "Sporty": "스포티",
+  "Kimono": "기모노",
+  "Tunic": "튜닉",
+  "Dot": "점눈",
+  "Sparkle": "반짝눈",
+  "Sleepy": "졸린 눈",
+  "Happy": "웃는 눈",
+  "Wide": "동그란 눈",
+  "Wink": "윙크",
+  "Lashes": "속눈썹",
+  "Fierce": "매서운 눈",
+  "Smile": "미소",
+  "Grin": "활짝",
+  "Open": "벌린 입",
+  "Smirk": "히죽",
+  "Tongue": "메롱",
+  "Flat": "무표정",
+  "None": "없음",
+  "Blush": "볼터치",
+  "Freckles": "주근깨",
+  "Beauty mark": "점",
+  "Scar": "흉터",
+  "Face paint": "페이스 페인트",
+  "Bandage": "반창고",
+  "Glasses": "안경",
+  "Round specs": "동그란 안경",
+  "Shades": "선글라스",
+  "Eye patch": "안대",
+  "Monocle": "모노클",
+  "Mustache": "콧수염",
+  "Goatee": "염소수염",
+  "Short beard": "짧은 수염",
+  "Beard": "수염",
+  "Cape": "망토",
+  "Backpack": "배낭",
+  "Wings": "날개",
+  "Quiver": "화살통",
+  "Tail": "꼬리"
+};
+
 /** A look field that holds an option index (every field but the name). */
 export type LookField = Exclude<keyof CharacterLook, "name">;
 
@@ -61,45 +131,45 @@ export interface SectionSpec {
 export const SECTIONS: readonly SectionSpec[] = [
   {
     id: "body",
-    label: "Body",
+    label: "몸",
     groups: [
-      { field: "skin", label: "Skin tone", swatch: "chip" },
-      { field: "faceDetail", label: "Skin details", swatch: "face" },
+      { field: "skin", label: "피부색", swatch: "chip" },
+      { field: "faceDetail", label: "피부 디테일", swatch: "face" },
     ],
   },
   {
     id: "hair",
-    label: "Hair",
+    label: "머리",
     groups: [
-      { field: "hairStyle", label: "Hair style", swatch: "head" },
-      { field: "hairColor", label: "Hair colour", swatch: "chip" },
-      { field: "facialHair", label: "Facial hair", swatch: "face" },
+      { field: "hairStyle", label: "머리 모양", swatch: "head" },
+      { field: "hairColor", label: "머리 색", swatch: "chip" },
+      { field: "facialHair", label: "수염", swatch: "face" },
     ],
   },
   {
     id: "face",
-    label: "Face",
+    label: "얼굴",
     groups: [
-      { field: "eyes", label: "Eyes", swatch: "face" },
-      { field: "eyeColor", label: "Eye colour", swatch: "chip" },
-      { field: "mouth", label: "Mouth", swatch: "face" },
+      { field: "eyes", label: "눈", swatch: "face" },
+      { field: "eyeColor", label: "눈 색", swatch: "chip" },
+      { field: "mouth", label: "입", swatch: "face" },
     ],
   },
   {
     id: "outfit",
-    label: "Outfit",
+    label: "옷",
     groups: [
-      { field: "outfit", label: "Outfit", swatch: "body" },
-      { field: "outfitColor", label: "Main colour", swatch: "chip" },
-      { field: "outfitColor2", label: "Second colour", swatch: "chip" },
+      { field: "outfit", label: "옷", swatch: "body" },
+      { field: "outfitColor", label: "주 색상", swatch: "chip" },
+      { field: "outfitColor2", label: "보조 색상", swatch: "chip" },
     ],
   },
   {
     id: "extras",
-    label: "Extras",
+    label: "소품",
     groups: [
-      { field: "eyewear", label: "Eyewear", swatch: "face" },
-      { field: "backItem", label: "On your back", swatch: "body", facing: "left" },
+      { field: "eyewear", label: "안경류", swatch: "face" },
+      { field: "backItem", label: "등에 메기", swatch: "body", facing: "left" },
     ],
     hats: true,
   },
@@ -115,7 +185,7 @@ function ordered(length: number, order?: readonly number[]): readonly number[] {
 }
 
 function named(names: readonly string[], order?: readonly number[]): Choice[] {
-  return ordered(names.length, order).map((value) => ({ value, name: names[value] }));
+  return ordered(names.length, order).map((value) => ({ value, name: OPTION_NAMES_KO[names[value]] ?? names[value] }));
 }
 
 function colored(colors: readonly ColorOption[], order?: readonly number[]): Choice[] {
@@ -140,7 +210,7 @@ export function choicesFor(field: LookField, look: CharacterLook): Choice[] {
     case "outfitColor":
       return colored(OUTFIT_COLORS, OUTFIT_COLOR_ORDER);
     case "outfitColor2": {
-      const classic: Choice = { value: 0, name: "Classic", color: secondColor({ ...look, outfitColor2: 0 }) };
+      const classic: Choice = { value: 0, name: "기본", color: secondColor({ ...look, outfitColor2: 0 }) };
       return [classic, ...colored(OUTFIT_COLORS, OUTFIT_COLOR_ORDER).map((choice) => ({ ...choice, value: choice.value + 1 }))];
     }
     case "eyes":
@@ -163,7 +233,7 @@ export function choicesFor(field: LookField, look: CharacterLook): Choice[] {
 /** A group's heading; the hair colour is the scarf's colour when the "hair" is a head covering. */
 export function groupLabel(group: GroupSpec, look: CharacterLook): string {
   const covered = COVERING_HAIR_STYLES.includes(HAIR_STYLES[look.hairStyle] ?? "");
-  return group.field === "hairColor" && covered ? "Scarf colour" : group.label;
+  return group.field === "hairColor" && covered ? "스카프 색" : group.label;
 }
 
 /** The look fields a section edits. */

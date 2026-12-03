@@ -75,7 +75,7 @@ export function Logo({ look, hatId }: Props) {
         <div className="hidden md:block" aria-hidden>
           <CharacterPreview look={look} hatId={hatId} scale={3} facing="right" />
         </div>
-        <h1 className="whitespace-nowrap font-title leading-none tracking-normal" style={LETTERS_STYLE} aria-label="Lintlands">
+        <h1 className="whitespace-nowrap font-title leading-none tracking-normal" style={LETTERS_STYLE} aria-label="린트랜드">
           <Letters text={WORD_GREEN} color="var(--color-leaf)" firstIndex={0} />
           <Letters text={WORD_GOLD} color="var(--color-gold)" firstIndex={WORD_GREEN.length} />
         </h1>
@@ -84,7 +84,7 @@ export function Logo({ look, hatId }: Props) {
         </div>
       </div>
       <p className="bg-night/80 px-4 py-1 text-center text-[16px] font-semibold text-cream" style={{ boxShadow: TAGLINE_SHADOW }}>
-        Turn a Python repo into a pixel world. Squash its bugs. Loot its clean code.
+        파이썬 저장소를 픽셀 세계로. 버그를 잡고, 깨끗한 코드를 약탈하세요.
       </p>
     </div>
   );

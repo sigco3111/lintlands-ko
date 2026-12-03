@@ -30,10 +30,10 @@ export const COMMIT_CACHE_SEC = 86_400;
 const UNKNOWN_RATE_LIMIT_WAIT_SEC = 60;
 
 export const MESSAGES = {
-  notFound: "Couldn't find that repo. Lintlands only works with public repos.",
-  noPython: "No Python found here. Try a Python repo!",
-  emptyRepo: "That repo is empty — there's nothing to explore yet.",
-  unreachable: "Couldn't reach GitHub. Try again in a moment.",
+  notFound: "그 저장소를 찾을 수 없어요. 린트랜드는 공개 저장소만 지원해요.",
+  noPython: "여기에는 Python이 없어요. 파이썬 저장소를 써 보세요!",
+  emptyRepo: "그 저장소는 비어 있어요. 아직 탐험할 게 없어요.",
+  unreachable: "GitHub에 연결할 수 없어요. 잠시 후 다시 해 보세요.",
 } as const;
 
 /** What to look up. `ref` is a branch, tag or commit; the default branch if omitted. */
@@ -76,7 +76,7 @@ export async function fetchRepoListing(target: RepoTarget, options: GitHubOption
   const ref = target.ref ?? info.default_branch;
   const repoPath = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
 
-  const sha = await github.commitSha(`${repoPath}/commits/${encodeRef(ref)}`, `Couldn't find a branch or tag called “${ref}” in ${owner}/${repo}.`);
+  const sha = await github.commitSha(`${repoPath}/commits/${encodeRef(ref)}`, `${owner}/${repo}에서 “${ref}”라는 브랜치나 태그를 찾을 수 없어요.`);
   const tree = await github.json<TreeResponse>(`${repoPath}/git/trees/${sha}?recursive=1`, MESSAGES.notFound, COMMIT_CACHE_SEC);
 
   const { files, skipped, otherFiles } = filterFiles(tree.tree ?? []);
@@ -134,7 +134,7 @@ class GitHubCalls {
     try {
       return (await response.json()) as T;
     } catch {
-      throw new RepoLookupError("upstream", "GitHub sent back something unexpected. Try again in a moment.");
+      throw new RepoLookupError("upstream", "GitHub가 예상치 못한 응답을 보냈어요. 잠시 후 다시 해 보세요.");
     }
   }
 
@@ -142,7 +142,7 @@ class GitHubCalls {
   async commitSha(path: string, notFoundMessage: string): Promise<string> {
     const response = await this.get(path, "application/vnd.github.sha", notFoundMessage, BRANCH_CACHE_SEC);
     const sha = (await response.text()).trim();
-    if (!/^[0-9a-f]{40}$/.test(sha)) throw new RepoLookupError("upstream", "GitHub sent back something unexpected. Try again in a moment.");
+    if (!/^[0-9a-f]{40}$/.test(sha)) throw new RepoLookupError("upstream", "GitHub가 예상치 못한 응답을 보냈어요. 잠시 후 다시 해 보세요.");
     return sha;
   }
 
@@ -174,13 +174,13 @@ class GitHubCalls {
     const retryAfterSec = this.rateLimitWait(response);
     if (retryAfterSec !== null) {
       const minutes = Math.max(1, Math.ceil(retryAfterSec / 60));
-      return new RepoLookupError("rate_limited", `GitHub needs a breather — try again in ${minutes} minute${minutes === 1 ? "" : "s"}.`, retryAfterSec);
+      return new RepoLookupError("rate_limited", `GitHub가 숨 돌릴 시간이 필요해요. ${minutes}분 후에 다시 해 보세요.`, retryAfterSec);
     }
     // 422 = "No commit found for SHA" when a branch doesn't exist.
     if (response.status === 404 || response.status === 422) return new RepoLookupError("not_found", notFoundMessage);
     // 409 = "Git Repository is empty."
     if (response.status === 409) return new RepoLookupError("no_python", MESSAGES.emptyRepo);
-    return new RepoLookupError("upstream", `GitHub had a hiccup (HTTP ${response.status}). Try again in a moment.`);
+    return new RepoLookupError("upstream", `GitHub에 문제가 생겼어요(HTTP ${response.status}). 잠시 후 다시 해 보세요.`);
   }
 
   /**

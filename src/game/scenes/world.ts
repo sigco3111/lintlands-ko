@@ -134,7 +134,7 @@ export class FaintSequence {
   private timer = -1;
 
   /** `message` is the kind toast shown once the hero is back on their feet. */
-  constructor(private readonly message = "You fainted… but you're back on your feet!") {}
+  constructor(private readonly message = "기절했지만… 다시 일어났어요!") {}
 
   get active(): boolean {
     return this.timer >= 0;

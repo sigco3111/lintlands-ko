@@ -19,12 +19,12 @@ export function VariantShelf({ kind, met }: { kind: MonsterKind; met: ReadonlySe
   return (
     <div className="mt-1">
       <p className="text-xs font-bold">
-        Variants met: {met.size} / {families.length}
+        만난 변종: {met.size} / {families.length}
       </p>
       <ul className="flex flex-wrap gap-1">
         {families.map((_, family) => {
           const seen = met.has(family);
-          const name = seen ? familyName(kind, family) : "Not met yet";
+          const name = seen ? familyName(kind, family) : "아직 못 만남";
           return (
             <li key={family} title={name} aria-label={name} className={cx("relative bg-cream/70", !seen && "opacity-60")}>
               <MonsterIcon kind={kind} box={SHELF_ICON_BOX} look={{ ...PLAIN_LOOK, family }} dim={!seen} />

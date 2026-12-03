@@ -40,7 +40,7 @@ function LevelRow({ save }: { save: Store<SaveData> }) {
         <span className="font-bold" style={{ fontSize: HUD_SMALL_FONT_SIZE, textShadow: TEXT_OUTLINE }}>
           {level.title}
         </span>
-        <HudBar value={level.ratio} color="var(--color-grape)" width={BAR_WIDTH - 18} height={3} label="Experience" />
+        <HudBar value={level.ratio} color="var(--color-grape)" width={BAR_WIDTH - 18} height={3} label="경험치" />
       </div>
     </div>
   );
@@ -53,7 +53,7 @@ function HealthRow({ health }: { health: RepoHealth }) {
     // The rest of the HUD lets the mouse through; this row takes it, so its tooltip can show.
     <div className="pointer-events-auto flex flex-col" title={tooltip} style={{ gap: ap(1) }}>
       <span className="flex justify-between font-bold" style={{ fontSize: HUD_SMALL_FONT_SIZE, gap: ap(3), textShadow: TEXT_OUTLINE }}>
-        <span>Repo Health</span>
+        <span>저장소 건강도</span>
         <span style={{ color: healthColor(health.ratio) }}>{percent}%</span>
       </span>
       <HudBar value={health.ratio} color={healthColor(health.ratio)} after={{ value: health.subduedRatio, color: SUBDUED_COLOR }} width={BAR_WIDTH} height={4} label={tooltip} />

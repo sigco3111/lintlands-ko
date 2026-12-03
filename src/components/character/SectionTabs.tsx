@@ -38,7 +38,7 @@ export function SectionTabs({ value, onChange, idPrefix }: Props) {
   };
 
   return (
-    <div role="tablist" aria-label="Hero sections" className="flex flex-wrap gap-1.5" onKeyDown={onKeyDown}>
+    <div role="tablist" aria-label="영웅 구역" className="flex flex-wrap gap-1.5" onKeyDown={onKeyDown}>
       {SECTIONS.map((section) => {
         const active = section.id === value;
         return (

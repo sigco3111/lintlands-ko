@@ -74,26 +74,26 @@ export function WorkshopPopups(props: WorkshopPopupsProps) {
     }
     case "revert":
       return (
-        <Popup label="Revert file" onClose={onClose} className="ws-confirm">
-          <h2 className="font-title ws-confirm-title">Revert this file?</h2>
+        <Popup label="파일 되돌리기" onClose={onClose} className="ws-confirm">
+          <h2 className="font-title ws-confirm-title">이 파일을 되돌릴까요?</h2>
           <p>
-            <code>{clip(popup.path, 80)}</code> goes back to the text in the repo. Your saved edits to it, and any unsaved typing, are thrown away.
+            <code>{clip(popup.path, 80)}</code> 은(는) 저장소의 원래 텍스트로 돌아가요. 저장한 편집과 저장하지 않은 입력은 사라져요.
           </p>
-          <p className="ws-faint-ink">Its bugs come back as monsters (no penalty).</p>
+          <p className="ws-faint-ink">버그가 몬스터로 다시 돌아와요(불이익 없음).</p>
           <div className="ws-confirm-actions">
             <PixelButton tone="cream" small onClick={onClose} data-autofocus>
-              Keep my edits
+              편집 유지
             </PixelButton>
             <PixelButton tone="berry" small onClick={() => props.onRevert(popup.path)}>
-              Revert
+              되돌리기
             </PixelButton>
           </div>
         </Popup>
       );
     case "help":
       return (
-        <Popup label="How the Workshop works" onClose={onClose} className="ws-help-popup">
-          <HelpPanel onDismiss={props.onDismissHelp} dismissLabel="Back to the code" />
+        <Popup label="작업실 사용법" onClose={onClose} className="ws-help-popup">
+          <HelpPanel onDismiss={props.onDismissHelp} dismissLabel="코드로 돌아가기" />
         </Popup>
       );
   }

@@ -36,11 +36,11 @@ export function linePrompt(state: FindingState, line: number): string | null {
     case "alive":
       return null;
     case "subdued":
-      return `Fix line ${line} in the Workshop`;
+      return `작업실에서 ${line}번째 줄 고치기`;
     case "fixed":
-      return `Read line ${line}`;
+      return `${line}번째 줄 읽기`;
     case "sealed":
-      return `Read line ${line} (ignored)`;
+      return `${line}번째 줄 읽기(무시됨)`;
   }
 }
 

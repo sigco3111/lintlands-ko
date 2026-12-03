@@ -42,7 +42,7 @@ export function EditorTabs({ tabs, active, dirty, onSelect, onClose }: EditorTab
   }
 
   return (
-    <div className="ws-tabs" role="tablist" aria-label="Open files" onKeyDown={onKeyDown}>
+    <div className="ws-tabs" role="tablist" aria-label="열린 파일" onKeyDown={onKeyDown}>
       {tabs.map((path) => {
         const selected = path === active;
         const unsaved = dirty.has(path);
@@ -58,7 +58,7 @@ export function EditorTabs({ tabs, active, dirty, onSelect, onClose }: EditorTab
               onClick={(event) => onSelect(path, event.detail === 0)}
             >
               {clip(fileName(path), MAX_TAB_LABEL)}
-              {unsaved && <span className="ws-dirty-dot" aria-label="unsaved typing" />}
+              {unsaved && <span className="ws-dirty-dot" aria-label="저장 안 된 입력" />}
             </button>
             <button type="button" className="ws-tab-close" tabIndex={-1} aria-label={`Close ${fileName(path)}`} onClick={() => onClose(path)}>
               ×

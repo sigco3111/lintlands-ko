@@ -42,7 +42,7 @@ export function BuyButton({ price, refusal, blockedLabel, label, prefix, shaking
     <PixelButton
       tone="gold"
       small
-      aria-label={`${label} for ${price} coins`}
+      aria-label={`${label}, 가격 ${price}코인`}
       className={cx("inline-flex shrink-0 items-center gap-1", refusal === "poor" && "opacity-60", shaking && "anim-shake")}
       onAnimationEnd={onShakeEnd}
       onClick={onBuy}

@@ -50,7 +50,7 @@ export function WorkshopLayer({ workspace, save, repoKey, audio, target, news, o
   const latestNews = useStore(news, (items) => items);
   // The same array on every render: a new one would redraw the Workshop's side sheet.
   const extraTabs = useMemo<WorkshopExtraTab[]>(
-    () => [{ id: "quests", label: "Quests", render: (context) => <QuestsTab workspace={workspace} save={save} repoKey={repoKey} context={context} /> }],
+    () => [{ id: "quests", label: "퀘스트", render: (context) => <QuestsTab workspace={workspace} save={save} repoKey={repoKey} context={context} /> }],
     [workspace, save, repoKey],
   );
   const initial = target.path === null ? undefined : { path: target.path, line: target.line };

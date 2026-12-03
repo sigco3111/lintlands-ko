@@ -62,7 +62,7 @@ export function engravingFor(file: AnalyzedFile, source: ChestSource): Engraving
 
 /** The words shown under an item: "Forged in get_batch() · data/prepare.py", or "Forged in data/prepare.py". */
 export function engravingText(engraving: Engraving): string {
-  return engraving.name ? `Forged in ${engraving.name} · ${engraving.path}` : `Forged in ${engraving.path}`;
+  return engraving.name ? `${engraving.name}에서 단련됨 · ${engraving.path}` : `${engraving.path}에서 단련됨`;
 }
 
 /** Cleans one engraving from anywhere (a save, a roll): plain one-line text, bounded length. Null if unusable. */

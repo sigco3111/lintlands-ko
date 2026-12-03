@@ -10,10 +10,10 @@ import type { Grade } from "@/lib/types";
 
 /** Colour and one-word meaning of each grade. */
 export const GRADE_INFO: Readonly<Record<Grade, { color: string; word: string }>> = {
-  S: { color: "var(--color-legendary)", word: "Superb" },
-  A: { color: "var(--color-epic)", word: "Great" },
-  B: { color: "var(--color-rare)", word: "Good" },
-  C: { color: "var(--color-common)", word: "Okay" },
+  S: { color: "var(--color-legendary)", word: "최고" },
+  A: { color: "var(--color-epic)", word: "훌륭" },
+  B: { color: "var(--color-rare)", word: "좋음" },
+  C: { color: "var(--color-common)", word: "보통" },
 };
 
 /** Box and letter size; the letters use the pixel font's crisp sizes (see the type scale in globals.css). */
@@ -31,7 +31,7 @@ export function GradeBadge({ grade, size = "lg", withWord, className }: GradeBad
   const info = GRADE_INFO[grade];
   const box = BOX_SIZE[size];
   return (
-    <span className={cx("inline-flex flex-col items-center gap-1", className)} title={`Grade ${grade}: ${info.word}`}>
+    <span className={cx("inline-flex flex-col items-center gap-1", className)} title={`등급 ${grade}: ${info.word}`}>
       <span
         className={cx("font-title inline-flex items-center justify-center text-ink", box)}
         style={{

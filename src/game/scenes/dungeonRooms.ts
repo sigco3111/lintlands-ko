@@ -36,9 +36,9 @@ export function plaqueInteractable(ctx: SceneContext, game: GameServices, dungeo
   const info = dungeon.roomInfo[index];
   if (!base || !info || !prop.text) return base;
   const text = prop.text;
-  const label = info.kind === "module" ? "Edit this file" : "Edit this function";
+  const label = info.kind === "module" ? "이 파일 편집" : "이 함수 편집";
   const target = { path: dungeon.path, line: info.line };
-  return { ...base, activate: () => game.emitPausing({ type: "dialog", speaker: "Plaque", lines: [text], edit: { label, target } }) };
+  return { ...base, activate: () => game.emitPausing({ type: "dialog", speaker: "명판", lines: [text], edit: { label, target } }) };
 }
 
 /** First line of the code of the room at tile (tx, ty), or null outside every room (a corridor). */

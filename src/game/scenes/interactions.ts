@@ -41,10 +41,10 @@ function frontOf(prop: Prop): { x: number; y: number } {
 
 /** Readable props (signs, lanterns, stumps, plaques) open a dialog. */
 const READABLE: Record<string, { speaker: string; lines: (text: string) => string[]; prompt: string }> = {
-  sign: { speaker: "Sign", lines: (t) => [t], prompt: "Read the sign" },
-  lantern: { speaker: "Lantern", lines: (t) => [t, "An empty __init__.py. It just keeps the lights on for its package."], prompt: "Look at the lantern" },
-  stump: { speaker: "Old Stump", lines: (t) => [t, "This file couldn't be fetched, so only a stump remains."], prompt: "Look at the stump" },
-  plaque: { speaker: "Plaque", lines: (t) => [t], prompt: "Read the plaque" },
+  sign: { speaker: "표지판", lines: (t) => [t], prompt: "표지판 읽기" },
+  lantern: { speaker: "등불", lines: (t) => [t, "빈 __init__.py. 패키지를 위해 불만 켜 두고 있어요."], prompt: "등불 보기" },
+  stump: { speaker: "오래된 그루터기", lines: (t) => [t, "이 파일을 가져오지 못해서 그루터기만 남았어요."], prompt: "그루터기 보기" },
+  plaque: { speaker: "명판", lines: (t) => [t], prompt: "명판 읽기" },
 };
 
 /**
@@ -57,13 +57,13 @@ export function propInteractable(ctx: SceneContext, prop: Prop): Interactable | 
   const make = (prompt: string, activate: () => void, radius = 12): Interactable => ({ ...spot, radius, prompt: () => prompt, activate });
   switch (prop.kind) {
     case "well":
-      return make("Make a wish at the Wishing Well", () => game.emitPausing({ type: "gacha" }));
+      return make("소원 우물에서 소원 빌기", () => game.emitPausing({ type: "gacha" }));
     case "wardrobe":
-      return make("Change your look at the wardrobe", () => game.emitPausing({ type: "wardrobe" }));
+      return make("옷장에서 모습 바꾸기", () => game.emitPausing({ type: "wardrobe" }));
     case "stall":
-      return make("Shop at the market stall", () => game.emitPausing({ type: "shop" }));
+      return make("장터 가판대에서 쇼핑", () => game.emitPausing({ type: "shop" }));
     case "board":
-      return make("Read the notice board", () => game.emitPausing({ type: "board" }));
+      return make("게시판 읽기", () => game.emitPausing({ type: "board" }));
     default: {
       const readable = READABLE[prop.kind];
       if (!readable || !prop.text) return null;

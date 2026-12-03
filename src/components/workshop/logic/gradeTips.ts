@@ -68,18 +68,18 @@ export function gradeTips(quality: FileQuality, outline: FileOutline, bugCount: 
   const hintPoints = HINT_POINTS * (1 - metrics.hintCoverage);
   if (functionCount > 0 && hintPoints >= MIN_TIP_POINTS) {
     const missing = Math.max(1, Math.round((1 - metrics.hintCoverage) * functionCount));
-    tips.push({ label: `Add type hints to ${plural(missing, "function")}`, names: [], points: hintPoints });
+    tips.push({ label: `함수 ${missing}개에 타입 힌트를 달아 보세요`, names: [], points: hintPoints });
   }
 
   if (metrics.commentRatio < MIN_COMMENT_RATIO) {
-    tips.push({ label: "Explain the tricky parts with a few # comments", names: [], points: COMMENT_POINTS });
+    tips.push({ label: "까다로운 부분을 # 주석 몇 개로 설명하세요", names: [], points: COMMENT_POINTS });
   } else if (metrics.commentRatio > MAX_COMMENT_RATIO) {
-    tips.push({ label: "Trim the comments (commented-out code?)", names: [], points: COMMENT_POINTS });
+    tips.push({ label: "주석을 정리하세요(주석 처리된 코드?)", names: [], points: COMMENT_POINTS });
   }
 
   const tidyPoints = Math.min(TIDY_POINTS, metrics.probeHits * TIDY_PENALTY_PER_HIT);
   if (tidyPoints >= MIN_TIP_POINTS) {
-    tips.push({ label: `Tidy ${plural(metrics.probeHits, "style nit")} (long lines, a; b, odd names)`, names: [], points: tidyPoints });
+    tips.push({ label: `사소한 스타일 문제 ${metrics.probeHits}개를 정리하세요(긴 줄, a; b, 이상한 이름)`, names: [], points: tidyPoints });
   }
 
   return tips.map((tip) => ({ ...tip, points: Math.round(tip.points) })).sort((a, b) => b.points - a.points);
@@ -87,8 +87,8 @@ export function gradeTips(quality: FileQuality, outline: FileOutline, bugCount: 
 
 /** "Write 2 docstrings", "Give the file a docstring at the top", or both. */
 function docstringTip(undocumented: number, moduleMissing: boolean): string {
-  if (undocumented === 0) return moduleMissing ? "Give the file a docstring at the top" : "Write docstrings";
-  return `Write ${plural(undocumented, "docstring")}${moduleMissing ? ", and one at the top of the file" : ""}`;
+  if (undocumented === 0) return moduleMissing ? "파일 맨 위에 독스트링을 달아 보세요" : "독스트링을 쓰세요";
+  return `Write ${plural(undocumented, "docstring")}${moduleMissing ? ", 그리고 파일 맨 위에도 하나" : ""}`;
 }
 
 /** The next better grade and how many points it needs, or null at S. */

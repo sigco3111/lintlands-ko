@@ -44,9 +44,9 @@ export function QuestPanel({ analysis, save, repoKey, onOpenFile }: QuestPanelPr
   return (
     <PixelPanel tone="wood" className="qst-board">
       <header className="qst-head">
-        <h2 className="font-title">Quest Board</h2>
+        <h2 className="font-title">퀘스트 게시판</h2>
         <span className="qst-head-count">
-          {board.active.length} posted · {doneHere} done here
+          {board.active.length} 게시됨 · {doneHere} 여기서 완료
         </span>
       </header>
 
@@ -54,7 +54,7 @@ export function QuestPanel({ analysis, save, repoKey, onOpenFile }: QuestPanelPr
 
       {board.active.length === 0 ? (
         <p className="qst-desc" style={{ color: "var(--color-cream)" }}>
-          No quests to post: this repo has no Python file the board can read.
+          게시할 퀘스트가 없어요: 이 저장소에는 게시판이 읽을 수 있는 Python 파일이 없어요.
         </p>
       ) : (
         <ul className="qst-list">
@@ -66,7 +66,7 @@ export function QuestPanel({ analysis, save, repoKey, onOpenFile }: QuestPanelPr
 
       {latest && (
         <>
-          <span className="qst-label">Completed</span>
+          <span className="qst-label">완료</span>
           <ul className="qst-list">
             {/* Keyed, so a newly completed quest gets a fresh card and its stamp thumps down again. */}
             <QuestCard key={latest.id} quest={latest} onOpenFile={onOpenFile} />

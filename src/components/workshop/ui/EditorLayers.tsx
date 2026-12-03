@@ -31,9 +31,9 @@ export function EditorLayers({ active, loaded, loadError, onRetry, moment, onMom
       {active === null && (
         <div className="ws-editor-state ws-editor-empty">
           {helpSeen ? (
-            <p>Pick a file in the village on the left, or press Ctrl/Cmd+P to open one by name.</p>
+            <p>왼쪽 마을에서 파일을 고르거나 Ctrl/Cmd+P로 이름을 입력해 여세요.</p>
           ) : (
-            <HelpPanel onDismiss={markHelpSeen} dismissLabel="Got it" />
+            <HelpPanel onDismiss={markHelpSeen} dismissLabel="알겠어요" />
           )}
         </div>
       )}
@@ -43,11 +43,11 @@ export function EditorLayers({ active, loaded, loadError, onRetry, moment, onMom
             <>
               <p className="ws-load-error">{loadError}</p>
               <button type="button" className="px-btn gold small" onClick={() => onRetry(active)}>
-                Retry
+                다시 시도
               </button>
             </>
           ) : (
-            <p className="ws-faint">Unrolling the scroll…</p>
+            <p className="ws-faint">두루마리를 펼치는 중…</p>
           )}
         </div>
       )}

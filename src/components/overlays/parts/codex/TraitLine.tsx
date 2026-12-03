@@ -26,7 +26,7 @@ export function TraitLine({ finding, className }: TraitLineProps) {
   const pieces = line.split("`");
   return (
     <section className={cx("bg-grape/15 p-2", className)}>
-      <h4 className="text-xs font-bold uppercase opacity-70">How it fights</h4>
+      <h4 className="text-xs font-bold uppercase opacity-70">싸우는 방식</h4>
       <p>
         {pieces.map((piece, i) =>
           i % 2 === 1 ? (

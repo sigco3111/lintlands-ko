@@ -121,7 +121,7 @@ export class PrizeChest {
       x: chest.x * 16 + 8,
       y: chest.y * 16 + 24,
       radius: 14,
-      prompt: () => (this.opened() ? "The chest is empty — great job!" : "Open the dungeon's treasure chest"),
+      prompt: () => (this.opened() ? "상자가 비었어요. 잘했어요!" : "던전의 보물 상자 열기"),
       activate: () => {
         if (this.shown && !this.opened()) open();
       },

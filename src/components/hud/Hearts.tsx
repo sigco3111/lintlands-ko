@@ -48,7 +48,7 @@ export function Hearts({ hud }: { hud: Store<HudState> }) {
       className={`flex flex-wrap ${change ? HUD_FX[change.kind] : ""}`}
       style={{ gap: ap(1), maxWidth: ap(90) }}
       role="img"
-      aria-label={`${hp / HALVES_PER_HEART} of ${maxHp / HALVES_PER_HEART} hearts`}
+      aria-label={`하트 ${maxHp / HALVES_PER_HEART}개 중 ${hp / HALVES_PER_HEART}개`}
     >
       {heartStates(hp, maxHp).map((state, i) => (
         <ArtSprite key={i} sprite={uiSprite(state)} />

@@ -27,7 +27,7 @@ export async function handleRepoRequest(params: URLSearchParams, options: GitHub
   // An explicit ?ref= wins over a /tree/<branch> inside a pasted URL.
   const refParam = params.get("ref")?.trim() || undefined;
   if (refParam !== undefined && !isValidRef(refParam)) {
-    return errorResponse(new RepoLookupError("bad_input", "That branch name doesn't look right."));
+    return errorResponse(new RepoLookupError("bad_input", "브랜치 이름이 올바르지 않은 것 같아요."));
   }
 
   try {
@@ -36,7 +36,7 @@ export async function handleRepoRequest(params: URLSearchParams, options: GitHub
   } catch (error) {
     if (error instanceof RepoLookupError) return errorResponse(error);
     console.error("/api/repo: unexpected error", error);
-    return errorResponse(new RepoLookupError("upstream", "Something went wrong while reading the repo. Try again in a moment."));
+    return errorResponse(new RepoLookupError("upstream", "저장소를 읽는 중에 문제가 생겼어요. 잠시 후 다시 해 보세요."));
   }
 }
 

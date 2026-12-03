@@ -54,7 +54,7 @@ export function useFileLoader(workspace: Workspace, active: string | null) {
       .read(path)
       .then((file) => session.store.set((s) => loadBuffer(s, path, file)))
       .catch((error: unknown) => {
-        const message = error instanceof Error ? error.message : "This file could not be opened.";
+        const message = error instanceof Error ? error.message : "이 파일을 열 수 없어요.";
         setErrors((previous) => new Map(previous).set(path, clip(message, MAX_LOAD_ERROR_LENGTH)));
       })
       .finally(() => reading.current.delete(path));

@@ -67,7 +67,7 @@ export default function LoadingGame(props: LoadingGameProps) {
         ref={canvasRef}
         width={GAME_W}
         height={GAME_H}
-        aria-label="Bug Catch mini-game: move with the arrow keys, A and D, or the mouse"
+        aria-label="버그 잡기 미니게임: 방향키, A와 D, 또는 마우스로 움직이세요"
         style={{
           position: "absolute",
           left: "50%",

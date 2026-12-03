@@ -42,9 +42,9 @@ import type { HeroSituation } from "./workshopTarget";
 /** How dark the night theme gets away from lights (0–1). */
 const NIGHT_DARKNESS = 0.58;
 /** Name shown in the HUD when the hero is between regions. */
-const WILDS_NAME = "Countryside";
+const WILDS_NAME = "시골";
 /** Shown once when the repo has no findings at all (no dungeons, so no victory screen either). */
-const ALREADY_PURE_TEXT = "Ruff found no bugs here: this land is already pure! Go open its treasure chests.";
+const ALREADY_PURE_TEXT = "Ruff가 버그를 찾지 못했어요: 이 땅은 이미 정화됐어요! 보물 상자를 열러 가세요.";
 
 export class OverworldScene implements Scene {
   readonly kind = "overworld";
@@ -281,18 +281,18 @@ export class OverworldScene implements Scene {
       case "cursed": {
         if (b.lair) return lairDoorPrompt(name, b.lair);
         const n = b.file ? monstersLeft(this.ctx.save.get(), this.ctx.repoKey, b.file) : 0;
-        return `Enter ${name} — ${n} ${n === 1 ? "bug" : "bugs"} lurking`;
+        return `${name} 들어가기: 버그 ${n}개가 숨어 있어요`;
       }
       case "quiet": {
         const n = b.file ? linesToFix(b.file) : 0;
-        return `Enter ${name} — quiet, ${n} ${n === 1 ? "line" : "lines"} to fix`;
+        return `${name} 들어가기: 조용함, 고칠 줄 ${n}개`;
       }
       case "treasure":
-        return `Open the treasure of ${name} (grade ${grade})`;
+        return `${name}의 보물 열기(등급 ${grade})`;
       case "claimable":
-        return `Claim the prize of ${name}`;
+        return `${name}의 상품 받기`;
       case "done":
-        return isCleanFile(b) ? `Read the code of ${name}` : `Visit ${name}`;
+        return isCleanFile(b) ? `${name}의 코드 읽기` : `Visit ${name}`;
     }
   }
 
@@ -311,7 +311,7 @@ export class OverworldScene implements Scene {
       case "done":
         // A clean file's treasure is claimed: what is left is good code to read, in the Workshop.
         if (isCleanFile(b)) game.openWorkshop({ path: b.path });
-        else game.emit({ type: "toast", text: `${b.path} — purified, treasure claimed ✓`, tone: "good" });
+        else game.emit({ type: "toast", text: `${b.path}: 정화됨, 보물 수령 ✓`, tone: "good" });
         return;
     }
   }
@@ -326,7 +326,7 @@ export class OverworldScene implements Scene {
         return v.y + 4;
       },
       radius: 20,
-      prompt: () => `Talk to ${v.spawn.name}`,
+      prompt: () => `${v.spawn.name}와(과) 대화`,
       activate: () => {
         v.faceToward(game.player.x, game.player.y);
         game.emitPausing({ type: "dialog", speaker: v.spawn.name, lines: this.linesOf(v) });

@@ -39,7 +39,7 @@ export function finisherSpot(ctx: SceneContext, m: Monster): Interactable {
     x: m.x,
     y: m.y,
     radius: finishReach(m),
-    prompt: () => `Finish the ${m.def.name} with a fix!`,
+    prompt: () => `${m.def.name}을(를) 수정으로 끝내세요!`,
     activate: () => {
       if (!m.dazed || m.finisherOpened) return;
       m.finisherOpened = true;

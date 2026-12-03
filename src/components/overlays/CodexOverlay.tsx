@@ -78,9 +78,9 @@ export default function CodexOverlay({ request, ctx }: OverlayProps<"codex">) {
 
   const { owner, repo } = analysis.repo;
   return (
-    <Modal label="Bug codex" onClose={ctx.close} className={PANEL_LARGE}>
+    <Modal label="버그 도감" onClose={ctx.close} className={PANEL_LARGE}>
       <PanelHeader
-        title="Bug Codex"
+        title="버그 도감"
         subtitle={`${owner}/${repo}`}
         onClose={ctx.close}
         actions={<CopyChecklistButton analysis={analysis} progress={progress} small onCopied={() => audio.sfx("uiSelect")} />}
@@ -88,15 +88,15 @@ export default function CodexOverlay({ request, ctx }: OverlayProps<"codex">) {
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <Tabs
-          label="Codex sections"
+          label="도감 구역"
           active={tab}
           onChange={changeTab}
           tabs={[
-            { id: "bugs", label: `Bugs (${health.total})` },
-            { id: "bestiary", label: "Bestiary" },
+            { id: "bugs", label: `버그 (${health.total})` },
+            { id: "bestiary", label: "도감" },
           ]}
         />
-        <PixelBar value={health.ratio} label="Repo health" className="min-w-24 flex-1" />
+        <PixelBar value={health.ratio} label="저장소 건강도" className="min-w-24 flex-1" />
         <p className="shrink-0 text-sm font-bold">{healthSummary(health)}</p>
       </div>
 
@@ -121,7 +121,7 @@ export default function CodexOverlay({ request, ctx }: OverlayProps<"codex">) {
                 onFix={() => ctx.openWorkshop({ path: selected.path, line: selected.line })}
               />
             ) : (
-              <p className="p-4 text-center opacity-70">Pick a bug on the left to see its details.</p>
+              <p className="p-4 text-center opacity-70">왼쪽에서 버그를 골라 자세히 보세요.</p>
             )}
           </div>
         </div>

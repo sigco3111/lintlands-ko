@@ -49,7 +49,7 @@ export function useBountyPayouts(save: Store<SaveData>, repoKey: string, board: 
     if (paid.length > 0) audio.sfx("coin");
     for (const bounty of paid) {
       feed.toast({
-        text: `Wanted monster captured: line ${bounty.line} in ${bounty.folder || "Town Square"}!`,
+        text: `수배 몬스터 포획: ${bounty.folder || "마을 광장"} ${bounty.line}번째 줄!`,
         detail: bounty.code,
         tone: "good",
         icon: { type: "monster", kind: bounty.monster },

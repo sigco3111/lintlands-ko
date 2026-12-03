@@ -49,17 +49,17 @@ export function explorerBadge(save: SaveData, repoKey: string, file: AnalyzedFil
 /** A short spoken description for screen readers and tooltips. */
 export function badgeDescription(badge: ExplorerBadge): string {
   if (badge.kind === "plain") return "";
-  if (badge.kind === "ruin") return "could not be analyzed";
+  if (badge.kind === "ruin") return "분석할 수 없어요";
   const grade = `grade ${badge.grade}`;
   switch (badge.status) {
     case "cursed":
-      return `cursed, ${badge.bugs} ${badge.bugs === 1 ? "monster" : "monsters"} to fight, ${grade}`;
+      return `저주받음, 싸울 몬스터 ${badge.bugs}마리, ${grade}`;
     case "quiet":
-      return `quiet, ${badge.bugs} ${badge.bugs === 1 ? "line" : "lines"} to fix, ${grade}`;
+      return `조용함, 고칠 줄 ${badge.bugs}개, ${grade}`;
     case "treasure":
       return `treasure, ${grade}`;
     case "claimable":
-      return `purified, prize waiting, ${grade}`;
+      return `정화됨, 상품이 기다려요, ${grade}`;
     case "done":
       return `done, ${grade}`;
   }

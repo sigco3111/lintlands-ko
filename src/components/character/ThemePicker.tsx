@@ -81,7 +81,7 @@ export function ThemePicker({ value, onChange, audio, previewScale = 2, columns 
   };
 
   return (
-    <div role="radiogroup" aria-label="Scenery" className={cx("grid gap-2.5", GRID_COLUMNS[columns], className)} onKeyDown={onKeyDown}>
+    <div role="radiogroup" aria-label="배경" className={cx("grid gap-2.5", GRID_COLUMNS[columns], className)} onKeyDown={onKeyDown}>
       {THEMES.map((theme) => {
         const selected = theme.id === value;
         return (

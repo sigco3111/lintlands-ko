@@ -90,7 +90,7 @@ export class EchoTrait implements Trait {
     }
     const first = this.pair.firstDownAt;
     if (first === null || world.time - first > ECHO_WINDOW_SEC) return 1;
-    world.fx.floatText(m.x, midY - 14, "ECHO BROKEN!", "crit");
+    world.fx.floatText(m.x, midY - 14, "메아리 깨짐!", "crit");
     world.fx.bits(m.x, midY, 14, BROKEN_COLORS);
     world.fx.ring(m.x, midY);
     world.fx.sfx("revealEpic", { pitch: 1.4, volume: 0.6 });

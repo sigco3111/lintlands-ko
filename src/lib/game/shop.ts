@@ -61,15 +61,15 @@ function percentText(fraction: number): string {
 export const SUPPLIES: readonly SupplyDef[] = [
   {
     id: "potion",
-    name: "Health Potion",
-    blurb: `Press Q to drink: +${heartsText(SHOP.potionHeals)}`,
+    name: "체력 물약",
+    blurb: `Q로 마시기: +${heartsText(SHOP.potionHeals)}`,
     cost: SHOP.potionCost,
     carryLimit: SHOP.potionCarryLimit,
   },
   {
     id: "feather",
-    name: "Phoenix Feather",
-    blurb: `Revives you once with ${heartsText(SHOP.featherRevivesWith)}`,
+    name: "불사조 깃털",
+    blurb: `한 번 ${heartsText(SHOP.featherRevivesWith)}로 부활시켜 줘요`,
     cost: SHOP.featherCost,
     carryLimit: SHOP.featherCarryLimit,
   },
@@ -83,9 +83,9 @@ export interface TrainingDef {
 }
 
 export const TRAININGS: readonly TrainingDef[] = [
-  { id: "vitality", name: "Vitality", perTier: `+${heartsText(SHOP.vitalityHealthPerTier)} of health` },
-  { id: "keenEye", name: "Keen Eye", perTier: `+${percentText(SHOP.keenEyeCritPerTier)} critical hits` },
-  { id: "quickFeet", name: "Quick Feet", perTier: `Dash ready ${percentText(SHOP.quickFeetCooldownCutPerTier)} sooner` },
+  { id: "vitality", name: "활력", perTier: `체력 +${heartsText(SHOP.vitalityHealthPerTier)}` },
+  { id: "keenEye", name: "예리한 눈", perTier: `크리티컬 +${percentText(SHOP.keenEyeCritPerTier)}` },
+  { id: "quickFeet", name: "빠른 발", perTier: `대시 ${percentText(SHOP.quickFeetCooldownCutPerTier)} 더 빨리 준비` },
 ];
 
 /** How many tiers every training has (one price per tier in the config). */

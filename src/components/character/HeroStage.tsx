@@ -78,8 +78,8 @@ export function HeroStage({ look, hatId, theme, audio, scale = 4, showTurnButton
       </div>
       {showTurnButtons && (
         <div className="flex items-center gap-1">
-          <PixelButton tone="cream" small onClick={() => turn(-1)} aria-label="Turn left">
-            ↺ Turn
+          <PixelButton tone="cream" small onClick={() => turn(-1)} aria-label="왼쪽으로 돌기">
+            ↺ 돌기
           </PixelButton>
           <PixelButton
             tone={facing === null ? "sky" : "cream"}
@@ -89,10 +89,10 @@ export function HeroStage({ look, hatId, theme, audio, scale = 4, showTurnButton
               setFacing(null);
             }}
           >
-            Spin
+            회전
           </PixelButton>
-          <PixelButton tone="cream" small onClick={() => turn(1)} aria-label="Turn right">
-            Turn ↻
+          <PixelButton tone="cream" small onClick={() => turn(1)} aria-label="오른쪽으로 돌기">
+            돌기 ↻
           </PixelButton>
         </div>
       )}

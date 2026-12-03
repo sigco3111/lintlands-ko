@@ -21,16 +21,16 @@ const ROW_ICON_BOX = 32;
 
 /** The tag at the end of a row, by state (alive bugs get none). */
 const STATE_TAG: Readonly<Record<Exclude<BugStatus, "alive">, { label: string; background: string }>> = {
-  subdued: { label: "Subdued", background: "#2a6f8a" },
-  fixed: { label: "Fixed", background: "var(--color-leaf-deep)" },
-  sealed: { label: "Ignored", background: "#6f6a7d" },
+  subdued: { label: "제압함", background: "#2a6f8a" },
+  fixed: { label: "수정함", background: "var(--color-leaf-deep)" },
+  sealed: { label: "무시함", background: "#6f6a7d" },
 };
 
 /** The badge on a file's header, by its dungeon's state. */
 const DUNGEON_BADGE: Readonly<Record<DungeonState, { label: string; background: string }>> = {
-  cursed: { label: "Cursed", background: "var(--color-berry)" },
-  quiet: { label: "Quiet", background: "#2a6f8a" },
-  purified: { label: "Purified", background: "var(--color-leaf-deep)" },
+  cursed: { label: "저주받음", background: "var(--color-berry)" },
+  quiet: { label: "조용함", background: "#2a6f8a" },
+  purified: { label: "정화됨", background: "var(--color-leaf-deep)" },
 };
 
 interface BugListProps {
@@ -56,7 +56,7 @@ export function BugList({ groups, statusOf, openPaths, selectedId, onToggle, onS
   }
 
   if (groups.length === 0) {
-    return <p className="p-4 text-center">Not a single bug in this repo. Spotless!</p>;
+    return <p className="p-4 text-center">이 저장소에는 버그가 하나도 없어요. 깔끔해요!</p>;
   }
 
   return (
@@ -79,7 +79,7 @@ export function BugList({ groups, statusOf, openPaths, selectedId, onToggle, onS
                   </li>
                 ))}
                 {group.file.overflow > 0 && (
-                  <li className="px-2 text-sm opacity-70">+{group.file.overflow} smaller findings not shown as monsters</li>
+                  <li className="px-2 text-sm opacity-70">+{group.file.overflow} 개의 작은 발견은 몬스터로 표시되지 않아요</li>
                 )}
               </ul>
             )}

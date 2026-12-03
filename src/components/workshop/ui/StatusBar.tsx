@@ -11,10 +11,10 @@ import type { CheckStatus } from "../hooks/useLiveCheck";
 import type { Tick } from "../hooks/useForging";
 
 const CHECK_LABELS: Readonly<Record<CheckStatus, string>> = {
-  off: "No monsters in this file type",
-  checking: "Looking for monsters…",
-  ready: "Live check on",
-  failed: "Live check unavailable",
+  off: "이 파일 형식에는 몬스터가 없어요",
+  checking: "몬스터를 찾는 중…",
+  ready: "실시간 검사 켜짐",
+  failed: "실시간 검사 사용 불가",
 };
 
 interface StatusBarProps {
@@ -53,14 +53,14 @@ export function StatusBar({ hasFile, checkStatus, forgeText, tick, cursor, langu
         )}
       </span>
       {dirtyCount > 0 && (
-        <span className="ws-kept-note" title="Unsaved typing is kept for your next visit; Save to make it part of the world">
-          {dirtyCount === 1 ? "1 unsaved file" : `${dirtyCount} unsaved files`}, kept if you leave
+        <span className="ws-kept-note" title="저장하지 않은 입력은 다음 방문까지 유지돼요. 저장하면 세계에 반영돼요">
+          {dirtyCount === 1 ? "1 unsaved file" : `저장 안 된 파일 ${dirtyCount}개`}, 나가도 유지돼요
         </span>
       )}
       {hasFile && (
         <>
           <span>
-            Ln {line}, Col {col}
+            줄 {line}, 열 {col}
           </span>
           <span>{language}</span>
         </>

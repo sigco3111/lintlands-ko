@@ -29,11 +29,11 @@ export function writeMerchants(files: readonly AnalyzedFile[]): VillagerScript[]
 function merchantScript(name: string, importers: readonly string[], houses: number): VillagerScript {
   const buyers = Math.min(importers.length, Math.max(houses, 1));
   const best = clipPath(importers[0] ?? "", MAX_CUSTOMER_PATH);
-  const share = buyers >= houses ? `Every house here buys from me` : `${buyers} of the ${houses} houses here buy from me`;
+  const share = buyers >= houses ? `이곳 모든 집이 저한테서 사요` : `이곳 집 ${houses}채 중 ${buyers}채가 저한테서 사요`;
   return {
-    name: `the ${name} merchant`,
-    lines: [`Fresh ${name}, right here! ${share} — ${best} is my best customer.`, `Sorry, adventurer: ${name} is only for code. Try the Wishing Well!`],
-    bubbles: [`Fresh ${name} here!`, `${buyers} ${buyers === 1 ? "house buys" : "houses buy"} my ${name}!`]
+    name: `${name} 상인`,
+    lines: [`신선한 ${name}, 여기 있어요! ${share} — ${best}이(가) 제 최고의 단골이에요.`, `미안해요, 모험가: ${name}은(는) 코드에게만 팔아요. 소원 우물을 써 보세요!`],
+    bubbles: [`신선한 ${name}, 여기 있어요!`, `${buyers} ${buyers === 1 ? "house buys" : "houses buy"} my ${name}!`]
       .map(bubbleText)
       .filter((text): text is string => text !== null),
   };

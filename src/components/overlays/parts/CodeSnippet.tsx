@@ -18,7 +18,7 @@ interface CodeSnippetProps {
 
 export function CodeSnippet({ lines, className }: CodeSnippetProps) {
   if (lines.length === 0) {
-    return <p className={cx("text-sm text-ink-soft", className)}>No preview of the code is available.</p>;
+    return <p className={cx("text-sm text-ink-soft", className)}>코드 미리보기를 볼 수 없어요.</p>;
   }
   // Width of the widest line number, so the gutter lines up.
   const gutterCh = String(lines[lines.length - 1].n).length + 1;

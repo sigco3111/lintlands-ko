@@ -59,15 +59,15 @@ export interface NewsFeedState {
 export function toastFor(item: QuestNewsItem): Omit<NewsToast, "id" | "leaving"> | null {
   switch (item.type) {
     case "quest":
-      return { tone: "quest", head: "Quest complete!", text: item.quest.title, icon: questIcon(item.quest), reward: item.quest.reward };
+      return { tone: "quest", head: "퀘스트 완료!", text: item.quest.title, icon: questIcon(item.quest), reward: item.quest.reward };
     case "streak":
       if (item.streak < MIN_STREAK_TO_ANNOUNCE) return null;
-      return { tone: "streak", head: `Clean save ×${item.streak}`, text: "Fixed, and not one new bug. Keep it up!", icon: STREAK_ICON, reward: item.reward };
+      return { tone: "streak", head: `깔끔한 저장 ×${item.streak}`, text: "고쳤고 새 버그도 하나도 없어요. 계속 이렇게!", icon: STREAK_ICON, reward: item.reward };
     case "streakLost":
       if (item.streak < MIN_STREAK_TO_ANNOUNCE) return null;
-      return { tone: "calm", head: `Streak ×${item.streak} reset`, text: "A new bug slipped in. No harm done: it is just a new monster.", icon: STREAK_ICON };
+      return { tone: "calm", head: `연속 ×${item.streak} 초기화`, text: "새 버그가 끼어들었어요. 괜찮아요: 새 몬스터가 생겼을 뿐이에요.", icon: STREAK_ICON };
     case "levelUp":
-      return { tone: "level", head: "Level up!", text: `Level ${item.level}: ${item.title}`, icon: LEVEL_ICON };
+      return { tone: "level", head: "레벨 업!", text: `${item.level}레벨: ${item.title}`, icon: LEVEL_ICON };
     case "achievement":
       return null;
   }

@@ -11,10 +11,10 @@ import { claimMilestones, type RepoHealth } from "@/lib/game";
 import type { SaveData, Store } from "@/lib/types";
 
 const MILESTONE_TEXT: Record<number, string> = {
-  25: "A quarter of the land is purified!",
-  50: "Half the land is purified!",
-  75: "Three quarters of the land is purified!",
-  100: "The whole land is purified!",
+  25: "땅의 4분의 1이 정화됐어요!",
+  50: "땅의 절반이 정화됐어요!",
+  75: "땅의 4분의 3이 정화됐어요!",
+  100: "온 땅이 정화됐어요!",
 };
 
 /**
@@ -32,7 +32,7 @@ export function useMilestones(save: Store<SaveData>, repoKey: string, health: Re
     audio.sfx("coin");
     for (const reward of rewards) {
       feed.toast({
-        text: MILESTONE_TEXT[reward.milestone] ?? `${reward.milestone}% purified!`,
+        text: MILESTONE_TEXT[reward.milestone] ?? `${reward.milestone}% 정화!`,
         tone: "good",
         icon: { type: "star" },
         coins: reward.coins,

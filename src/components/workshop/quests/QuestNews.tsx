@@ -59,7 +59,7 @@ function Banner({ banner }: { banner: NewsBanner }) {
       <div key={banner.id} className="qst-banner qst-banner-in">
         <ArtIcon icon={banner.achievement.icon} box={48} className="qst-shine" />
         <span className="min-w-0">
-          <span className="qst-banner-head">Achievement unlocked</span>
+          <span className="qst-banner-head">업적 달성</span>
           <span className="qst-banner-title font-title">{banner.achievement.title}</span>
           <span className="qst-banner-how">{banner.achievement.how}</span>
           <RewardChip reward={banner.reward} />

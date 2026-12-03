@@ -67,17 +67,17 @@ export function CreatorScreen({ services, next, onDone, onBack }: Props) {
       <div className={cx("my-auto flex w-full flex-col", roomy ? "max-w-[1240px]" : "max-w-[1040px]")}>
         <header className="flex w-full items-center gap-4">
           <PixelButton tone="cream" small onClick={back}>
-            ◀ Back
+            ◀ 뒤로
           </PixelButton>
-          <h1 className="font-title text-pixel-md leading-loose text-gold">{firstTime ? "Create your hero" : "Edit your hero"}</h1>
-          {next && <span className="ml-auto text-cream/70">Next stop: {targetLabel(next)}</span>}
+          <h1 className="font-title text-pixel-md leading-loose text-gold">{firstTime ? "영웅 만들기" : "영웅 편집"}</h1>
+          {next && <span className="ml-auto text-cream/70">다음 목적지: {targetLabel(next)}</span>}
         </header>
 
         <div className="grid w-full grid-cols-1 items-start gap-4 py-1.5 md:grid-cols-[auto_1fr]">
           <PixelPanel tone="wood" className="flex flex-col items-center gap-3 p-4">
             <HeroStage look={draft.look} hatId={draft.hatId} theme={theme} audio={audio} scale={roomy ? 4 : 3} />
             <div className="w-full">
-              <h2 className="mb-3 font-bold text-cream">Scenery</h2>
+              <h2 className="mb-3 font-bold text-cream">배경</h2>
               <ThemePicker value={theme} onChange={(id) => save.set((s) => setTheme(s, id))} audio={audio} previewScale={roomy ? 2 : 1} columns={3} className="justify-center" />
             </div>
           </PixelPanel>
@@ -92,7 +92,7 @@ export function CreatorScreen({ services, next, onDone, onBack }: Props) {
               onHatChange={(hatId) => setDraft((d) => ({ ...d, hatId }))}
               footer={
                 <PixelButton tone="gold" className="text-[20px]" onClick={confirm}>
-                  {next ? "Start adventure ▶" : "Save hero ✓"}
+                  {next ? "모험 시작 ▶" : "영웅 저장 ✓"}
                 </PixelButton>
               }
             />

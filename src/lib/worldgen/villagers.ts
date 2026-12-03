@@ -159,7 +159,7 @@ function takeSpareName(spare: readonly string[], taken: Set<string>): string {
 }
 
 function repoName(analysis: RepoAnalysis): string {
-  return clipWords(oneLine(analysis.repo.repo), MAX_REPO_NAME) || "this land";
+  return clipWords(oneLine(analysis.repo.repo), MAX_REPO_NAME) || "이 땅";
 }
 
 /** The guide's first words: the README blurb, else the GitHub description, else nothing (the overview then opens). */
@@ -237,7 +237,7 @@ export function repoFacts(analysis: RepoAnalysis, withDescription = true): strin
   facts.push(
     files.length === 1
       ? `이 마을은 파일 하나뿐이에요. ${files[0].path}: Python ${formatNumber(totalLines)}줄. 아담하죠!`
-      : `Welcome! This land has ${formatNumber(files.length)} files and ${formatNumber(totalLines)} lines of Python.`,
+      : `어서 와요! 이 땅에는 파일 ${formatNumber(files.length)}개, Python ${formatNumber(totalLines)}줄이 있어요.`,
   );
 
   if (totalFindings === 0) {
@@ -258,7 +258,7 @@ export function repoFacts(analysis: RepoAnalysis, withDescription = true): strin
     okFiles.filter((f) => f.findings.length === 0 && !isTrivialInit(f)),
     (f) => f.quality.score,
   );
-  if (tidiest) facts.push(`The folks at ${tidiest.path} keep everything SO tidy — grade ${tidiest.quality.grade}!`);
+  if (tidiest) facts.push(`${tidiest.path}의 사람들은 뭐든 정말 깔끔하게 해요 — 등급 ${tidiest.quality.grade}!`);
 
   const longest = maxBy(okFiles, (f) => f.lineCount);
   if (longest && files.length > 1) {

@@ -94,7 +94,7 @@ export default function Workshop(props: WorkshopProps) {
     editor,
     audio,
     onForged,
-    initialTick: welcomeBack > 0 ? `Welcome back: your unsaved typing in ${welcomeBack} ${welcomeBack === 1 ? "file" : "files"} is still here` : null,
+    initialTick: welcomeBack > 0 ? `다시 오셨네요: 파일 ${welcomeBack}개에 저장하지 않은 입력이 그대로 남아 있어요` : null,
   });
   const liveFindings = check.live?.check.findings ?? null;
 
@@ -207,10 +207,10 @@ export default function Workshop(props: WorkshopProps) {
       if (editor.shownPath() !== active || editor.textOf(active) !== before) return;
       editor.replaceText(formatted);
       audio.sfx(formatted === before ? "uiMove" : "equip");
-      forging.say(formatted === before ? "Already polished ✓" : "Polished ✓ (undo with Ctrl/Cmd+Z)");
+      forging.say(formatted === before ? "이미 다듬어졌어요 ✓" : "다듬었어요 ✓ (Ctrl/Cmd+Z로 되돌리기)");
     } catch (error) {
       audio.sfx("error");
-      forging.say(error instanceof Error ? error.message : "Polish could not tidy this code.", "warn");
+      forging.say(error instanceof Error ? error.message : "다듬기로 이 코드를 정리하지 못했어요.", "warn");
     }
   }
 
@@ -252,7 +252,7 @@ export default function Workshop(props: WorkshopProps) {
       case "bugCard": {
         const line = cursor.get().line;
         const ids = editor?.findingIdsAt(line) ?? [];
-        return ids.length > 0 ? openCardAt(line, ids) : forging.say("No monster on this line", "warn");
+        return ids.length > 0 ? openCardAt(line, ids) : forging.say("이 줄에는 몬스터가 없어요", "warn");
       }
       case "nextBug":
         return jumpToBug(1);
@@ -311,7 +311,7 @@ export default function Workshop(props: WorkshopProps) {
     buffer === undefined
       ? null
       : guardedGone > 0
-        ? `Can't save yet: ${guardedGone} ${guardedGone === 1 ? "bug is" : "bugs are"} still guarded (beat the monster first)`
+        ? `아직 저장할 수 없어요: 버그 ${guardedGone}개가 아직 지켜지고 있어요(몬스터를 먼저 잡으세요)`
         : forgePreviewText(savePreview, isDirty(buffer));
   const covered = active === null || !loaded || shownPath !== active;
 
@@ -322,7 +322,7 @@ export default function Workshop(props: WorkshopProps) {
       className="ws-root"
       role="dialog"
       aria-modal="true"
-      aria-label="Workshop: the code editor"
+      aria-label="작업실: 코드 에디터"
       onKeyDown={onKeyDown}
       onKeyUp={(event) => event.stopPropagation()}
       onBlur={(event) => {
@@ -358,7 +358,7 @@ export default function Workshop(props: WorkshopProps) {
             onOpen={openFromExplorer}
           />
         </div>
-        <section className="ws-center" aria-label="Editor">
+        <section className="ws-center" aria-label="에디터">
           <EditorTabs
             tabs={state.tabs}
             active={active}

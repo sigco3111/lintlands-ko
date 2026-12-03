@@ -113,7 +113,7 @@ export function effectsForEvent(fx: Effects, event: SimEvent): void {
       if (event.first) burst(fx, event.x, event.y, 3, "dust", POP_COLORS, 18);
       break;
     case "bonus":
-      if (event.bonus === "coinShower") showBanner(fx, "COIN SHOWER!", TEXT_COLORS.golden);
+      if (event.bonus === "coinShower") showBanner(fx, "코인 샤워!", TEXT_COLORS.golden);
       break;
     case "go":
       break;
@@ -130,7 +130,7 @@ function catchFlourish(fx: Effects, e: CatchEvent): void {
     burst(fx, e.x, e.y, 6, "pixel", COIN_COLORS, 50);
   } else if (e.kind === "heart") {
     burst(fx, e.x, e.y, 6, "heart", POP_COLORS, 45);
-    showBanner(fx, "BIG NET!", TEXT_COLORS.bonus);
+    showBanner(fx, "대형 그물!", TEXT_COLORS.bonus);
   } else {
     burst(fx, e.x, e.y, 10, "pixel", POP_COLORS, 60);
   }

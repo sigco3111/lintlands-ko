@@ -46,17 +46,17 @@ export function workshopForEvent(event: GameEvent): WorkshopTarget | null {
 }
 
 /** The banner when the last fighting monster of a dungeon is subdued. */
-export const QUIET_BANNER = { title: "THE DUNGEON IS QUIET", subtitle: "now fix its lines" };
+export const QUIET_BANNER = { title: "던전이 조용해졌어요", subtitle: "이제 해당 줄을 고치세요" };
 
 /**
  * The lesson the first time a monster is subdued in a save: the loop in a
  * banner and two toasts (fight → stand on the glowing line → E → fix → Forge).
  */
 export const SUBDUED_LESSON = {
-  banner: { title: "SUBDUED!", subtitle: "its bug is still in the code" },
+  banner: { title: "제압!", subtitle: "버그는 아직 코드에 남아 있어요" },
   toasts: [
-    { text: "Stand on its glowing line, press E", detail: "the Workshop opens right on that line" },
-    { text: "Fix the line, then Save (Ctrl/Cmd+S)", detail: "that defeats the monster for good" },
+    { text: "빛나는 줄 위에 서서 E를 누르세요", detail: "그 줄에서 작업실이 열려요" },
+    { text: "줄을 고친 뒤 저장하세요(Ctrl/Cmd+S)", detail: "그래야 몬스터가 완전히 사라져요" },
   ],
 } as const;
 
@@ -77,7 +77,7 @@ export function announceEvent(event: GameEvent, feed: Feed, audio: AudioApi): vo
     case "squashed":
       feed.toast({
         text: `${event.finding.title} subdued!`,
-        detail: `${event.finding.code} · fix line ${event.finding.line} to finish it`,
+        detail: `${event.finding.code} · ${event.finding.line}번째 줄을 고치면 끝나요`,
         tone: "good",
         icon: { type: "monster", kind: event.finding.monster },
         coins: event.coins,
@@ -88,11 +88,11 @@ export function announceEvent(event: GameEvent, feed: Feed, audio: AudioApi): vo
       break;
     case "purified":
       audio.sfx("purify");
-      feed.banner({ title: "DUNGEON PURIFIED!", subtitle: baseName(event.path), tone: "purify" });
+      feed.banner({ title: "던전 정화 완료!", subtitle: baseName(event.path), tone: "purify" });
       break;
     case "levelUp":
       audio.sfx("levelUp");
-      feed.banner({ title: "LEVEL UP!", subtitle: `Level ${event.level} — ${event.title}`, tone: "level" });
+      feed.banner({ title: "레벨 업!", subtitle: `${event.level}레벨 · ${event.title}`, tone: "level" });
       break;
     case "toast":
       feed.toast({ text: event.text, tone: event.tone });

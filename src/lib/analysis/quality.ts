@@ -111,7 +111,7 @@ export function gradeFile(source: string, probeHits: readonly ProbeHit[], monste
 
   if (facts.codeLines < TINY_FILE_LINES) {
     const score = Math.max(0, TINY_FILE_SCORE - bugPenalty);
-    return { score, grade: gradeFor(score), highlights: [monsterCount === 0 ? "Small and tidy" : "Room to grow"], metrics };
+    return { score, grade: gradeFor(score), highlights: [monsterCount === 0 ? "작고 깔끔함" : "성장 여지 있음"], metrics };
   }
 
   const linesPerFunction = facts.functionLines.length === 0 ? null : facts.codeLines / facts.functionLines.length;
@@ -179,19 +179,19 @@ function pickHighlights(metrics: FileQuality["metrics"], facts: SourceFacts, lin
   const hasFunctions = facts.functionLines.length > 0;
   const highlights: string[] = [];
 
-  if (hasFunctions && metrics.docCoverage === 1) highlights.push("Every function has a docstring");
-  else if (metrics.definitions > 0 && metrics.docCoverage >= 0.75) highlights.push("Well documented");
+  if (hasFunctions && metrics.docCoverage === 1) highlights.push("모든 함수에 독스트링 있음");
+  else if (metrics.definitions > 0 && metrics.docCoverage >= 0.75) highlights.push("문서화 잘 됨");
 
-  if (hasFunctions && metrics.hintCoverage === 1) highlights.push("Fully type-hinted");
-  else if (hasFunctions && metrics.hintCoverage >= 0.75) highlights.push("Mostly type-hinted");
+  if (hasFunctions && metrics.hintCoverage === 1) highlights.push("타입 힌트 완비");
+  else if (hasFunctions && metrics.hintCoverage >= 0.75) highlights.push("대체로 타입 힌트 있음");
 
   if (facts.functionLines.length >= 2 && linesPerFunction !== null && linesPerFunction <= SHORT_FUNCTION_LINES) {
-    highlights.push("Short, focused functions");
+    highlights.push("짧고 집중된 함수");
   }
-  if (commentPoints(metrics.commentRatio) > 0) highlights.push("Helpful comments");
-  if (metrics.probeHits === 0 && monsterCount === 0) highlights.push("Neat and tidy");
+  if (commentPoints(metrics.commentRatio) > 0) highlights.push("도움이 되는 주석");
+  if (metrics.probeHits === 0 && monsterCount === 0) highlights.push("깔끔하고 정돈됨");
 
-  if (highlights.length === 0) highlights.push(monsterCount === 0 ? "No bugs spotted" : "Room to grow");
+  if (highlights.length === 0) highlights.push(monsterCount === 0 ? "발견된 버그 없음" : "성장 여지 있음");
   return highlights.slice(0, MAX_HIGHLIGHTS);
 }
 

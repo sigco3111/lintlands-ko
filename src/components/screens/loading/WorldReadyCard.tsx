@@ -27,7 +27,7 @@ export function worldTeaser(analysis: RepoAnalysis): string {
     count(stats.findingCount, "bug"),
     count(stats.bySeverity.boss, "boss", "bosses"),
     ...(champions > 0 ? [count(champions, "champion")] : []),
-    count(treasureHouses, "treasure house"),
+    count(treasureHouses, "보물집"),
   ].join(" · ");
 }
 
@@ -56,10 +56,10 @@ export function WorldReadyCard({ analysis, bonusCoins, onEnter }: Props) {
   return (
     <PixelPanel className="anim-pop flex w-full max-w-[960px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3">
       <div className="min-w-0 flex-1">
-        <h2 className="font-title text-pixel-md leading-tight text-leaf-deep">Your world is ready!</h2>
+        <h2 className="font-title text-pixel-md leading-tight text-leaf-deep">세계가 준비됐어요!</h2>
         <p className="mt-2 font-semibold">{worldTeaser(analysis)}</p>
         <p className="text-ink-soft">
-          {bonusCoins > 0 ? `+${bonusCoins} bonus coins from Bug Catch` : "Keep catching bugs for bonus coins, or dive right in."}
+          {bonusCoins > 0 ? `버그 잡기에서 보너스 코인 +${bonusCoins}` : "버그를 더 잡아 보너스 코인을 모으거나, 바로 뛰어드세요."}
           {analysis.warnings.length > 0 && ` · ${analysis.warnings.join(" · ")}`}
         </p>
       </div>
@@ -67,11 +67,11 @@ export function WorldReadyCard({ analysis, bonusCoins, onEnter }: Props) {
         {/* The bob lives on a wrapper so the button keeps its own hover / press movement. */}
         <div className="anim-bob">
           <PixelButton tone="gold" className="text-[22px]" onClick={onEnter}>
-            Enter the Lintlands ▶
+            린트랜드로 들어가기 ▶
           </PixelButton>
         </div>
         <p className="text-sm text-ink-soft">
-          or press <KeyCap>Enter</KeyCap>
+          또는 <KeyCap>엔터</KeyCap>
         </p>
       </div>
     </PixelPanel>

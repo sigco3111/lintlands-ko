@@ -28,13 +28,13 @@ interface BugsTabProps {
 }
 
 export function BugsTab({ python, findings, status, dirty, onJump }: BugsTabProps) {
-  if (!python) return <p className="ws-sheet-note">Only Python files have monsters. This one is just for reading and editing.</p>;
-  if (findings === null) return <p className="ws-sheet-note">{status === "failed" ? "The bug detector is not available right now." : "Looking for monsters…"}</p>;
+  if (!python) return <p className="ws-sheet-note">Python 파일에만 몬스터가 있어요. 이 파일은 읽고 편집하기만 할 수 있어요.</p>;
+  if (findings === null) return <p className="ws-sheet-note">{status === "failed" ? "지금은 버그 탐지기를 쓸 수 없어요." : "몬스터를 찾는 중…"}</p>;
   if (findings.length === 0) {
     return (
       <div className="ws-sheet-note ws-all-clear">
-        <p className="font-title">All clear!</p>
-        <p>{dirty ? "No monsters in this code. Save it to make it real." : "No monsters in this file."}</p>
+        <p className="font-title">모두 깨끗해요!</p>
+        <p>{dirty ? "이 코드에는 몬스터가 없어요. 저장하면 진짜가 돼요." : "이 파일에는 몬스터가 없어요."}</p>
       </div>
     );
   }
@@ -43,7 +43,7 @@ export function BugsTab({ python, findings, status, dirty, onJump }: BugsTabProp
   return (
     <div>
       <p className="ws-sheet-note">
-        {findings.length} {findings.length === 1 ? "monster" : "monsters"} in the live code. <ShortcutKeys command="nextBug" /> next, <ShortcutKeys command="bugCard" /> card
+        {findings.length} {findings.length === 1 ? "monster" : "monsters"} 실시간 코드에 있어요. <ShortcutKeys command="nextBug" /> next, <ShortcutKeys command="bugCard" /> card
       </p>
       <ul className="ws-bug-list">
         {shown.map((live) => {
@@ -61,7 +61,7 @@ export function BugsTab({ python, findings, status, dirty, onJump }: BugsTabProp
                 <span className="ws-bug-row-line">
                   L{finding.line}
                   {live.quickFix && (
-                    <span className="ws-scroll-mark" title="Auto-fix available">
+                    <span className="ws-scroll-mark" title="자동 수정 가능">
                       ✦
                     </span>
                   )}

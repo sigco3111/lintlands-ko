@@ -44,5 +44,5 @@ export const DEMO_TARGET: WorldTarget = { kind: "demo" };
 
 /** Human label for a target: "Demo Kingdom" or "owner/repo". */
 export function targetLabel(target: WorldTarget): string {
-  return target.kind === "demo" ? "Demo Kingdom" : `${target.owner}/${target.repo}`;
+  return target.kind === "demo" ? "데모 왕국" : `${target.owner}/${target.repo}`;
 }

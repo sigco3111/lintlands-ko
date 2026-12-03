@@ -19,9 +19,9 @@ interface Props {
   onWorkshop: () => void;
 }
 
-const BAG = { label: "Bag", hint: "I", request: { kind: "bag" } } as const;
-const CODEX = { label: "Codex", hint: "C", request: { kind: "codex" } } as const;
-const MENU = { label: "Menu", hint: "Esc", request: { kind: "pause" } } as const;
+const BAG = { label: "가방", hint: "I", request: { kind: "bag" } } as const;
+const CODEX = { label: "도감", hint: "C", request: { kind: "codex" } } as const;
+const MENU = { label: "메뉴", hint: "Esc", request: { kind: "pause" } } as const;
 
 /** The Workshop's key, shown on its button (GameScreen's shortcut handler listens for it). */
 const WORKSHOP_HINT = "F";
@@ -55,7 +55,7 @@ export function HudButtons({ onOpen, onWorkshop }: Props) {
       {[BAG, CODEX].map((button) => (
         <HudButton key={button.label} label={button.label} hint={button.hint} onClick={() => onOpen(button.request)} />
       ))}
-      <HudButton label="Workshop" hint={WORKSHOP_HINT} onClick={onWorkshop} onPointerEnter={preloadWorkshop} />
+      <HudButton label="작업실" hint={WORKSHOP_HINT} onClick={onWorkshop} onPointerEnter={preloadWorkshop} />
       <HudButton label={MENU.label} hint={MENU.hint} onClick={() => onOpen(MENU.request)} />
     </div>
   );

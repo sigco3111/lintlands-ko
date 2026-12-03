@@ -37,14 +37,14 @@ export function ItemIcon({ item, scale = 3, found = true, equipped, tight, class
 
   return (
     <span data-rarity={item.rarity} className={cx("rarity-ring relative inline-flex shrink-0 items-center justify-center", className)} style={tileStyle}>
-      <PixelSprite sprite={itemSprite(item.id)} scale={scale} silhouette={!found} label={found ? item.name : "Not found yet"} />
+      <PixelSprite sprite={itemSprite(item.id)} scale={scale} silhouette={!found} label={found ? item.name : "아직 못 찾음"} />
       {!found && (
         <span aria-hidden="true" className="font-title absolute inset-0 flex items-center justify-center text-pixel-sm text-cream/80">
           ?
         </span>
       )}
       {equipped && (
-        <span className="absolute -right-2 -top-2 bg-gold px-1 text-xs font-bold leading-4 text-ink shadow-[0_0_0_2px_var(--color-ink)]" title="Equipped">
+        <span className="absolute -right-2 -top-2 bg-gold px-1 text-xs font-bold leading-4 text-ink shadow-[0_0_0_2px_var(--color-ink)]" title="장착 중">
           E
         </span>
       )}

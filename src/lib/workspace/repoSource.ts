@@ -46,9 +46,9 @@ export async function repoSource(target: RepoTarget, onProgress: ProgressCallbac
   const python = await downloadFiles(listing, fetchImpl, onProgress, signal);
   const failedDownloads = python.filter((file) => file.source === null).length;
   if (failedDownloads === python.length) {
-    throw new AnalyzeError("network", "Couldn't download any files from GitHub. Check your connection and try again.");
+    throw new AnalyzeError("network", "GitHub에서 파일을 하나도 내려받지 못했어요. 연결을 확인하고 다시 해 보세요.");
   }
-  if (failedDownloads > 0) warnings.push(`${plural(failedDownloads, "file")} couldn't be downloaded and appear as ruins.`);
+  if (failedDownloads > 0) warnings.push(`파일 ${failedDownloads}개를 내려받지 못해서 폐허로 표시돼요.`);
 
   return {
     meta: { repo: listing.repo, description: listing.description, stars: listing.stars, demo: false, warnings },
@@ -76,7 +76,7 @@ async function fetchListing(input: RepoTarget, fetchImpl: typeof fetch, signal?:
       : await fetchImpl(`/api/repo?${params}`, { signal });
   } catch {
     throwIfAborted(signal);
-    throw new AnalyzeError("network", "Couldn't reach the Lintlands server. Check your connection and try again.");
+    throw new AnalyzeError("network", "린트랜드 서버에 연결할 수 없어요. 연결을 확인하고 다시 해 보세요.");
   }
 
   // A crashed server may answer with an HTML error page instead of JSON.
@@ -91,14 +91,14 @@ function errorFromApiBody(body: unknown): AnalyzeError {
   if (error && API_ERROR_CODES.includes(error.code) && typeof error.message === "string") {
     return new AnalyzeError(error.code, error.message, error.retryAfterSec);
   }
-  return new AnalyzeError("upstream", "Something went wrong while reading the repo. Try again in a moment.");
+  return new AnalyzeError("upstream", "저장소를 읽는 중에 문제가 생겼어요. 잠시 후 다시 해 보세요.");
 }
 
 function listingWarnings(listing: RepoListing): string[] {
   const warnings: string[] = [];
-  if (listing.truncated) warnings.push("This repo is so big that GitHub only listed part of it.");
+  if (listing.truncated) warnings.push("이 저장소는 너무 커서 GitHub가 일부만 보여 줬어요.");
   if (listing.skipped.overCap > 0) {
-    warnings.push(`Showing the first ${listing.files.length} Python files (${listing.skipped.overCap} more were left out).`);
+    warnings.push(`Python 파일 처음 ${listing.files.length}개를 보여 드려요(${listing.skipped.overCap}개는 제외됐어요).`);
   }
   return warnings;
 }
@@ -147,7 +147,7 @@ async function downloadText(url: string, fetchImpl: typeof fetch, signal?: Abort
 /** One non-Python file's text, for the Workshop. Rejects with a message the player can read. */
 export async function downloadOtherFile(listing: Pick<RepoListing, "repo">, path: string, fetchImpl: typeof fetch): Promise<string> {
   const text = await downloadText(rawFileUrl(listing, path), fetchImpl);
-  if (text === null) throw new Error(`Couldn't download ${path} from GitHub. Check your connection and try again.`);
+  if (text === null) throw new Error(`GitHub에서 ${path}을(를) 내려받지 못했어요. 연결을 확인하고 다시 해 보세요.`);
   return text;
 }
 

@@ -135,7 +135,7 @@ async function lintEditedTexts(
     try {
       diagnosticsBySource.set(saved, await linter.lint(saved));
     } catch (error) {
-      console.warn(`Lintlands: Ruff could not lint the edited ${file.path}`, error);
+      console.warn(`Lintlands: Ruff가 편집한 ${file.path}을(를) 린트하지 못했어요`, error);
     }
   }
 }
@@ -144,7 +144,7 @@ async function lintEditedTexts(
 function lookUpDiagnostics(diagnosticsBySource: ReadonlyMap<string, RawDiagnostic[]>): LintFunction {
   return (source) => {
     const diagnostics = diagnosticsBySource.get(source);
-    if (diagnostics === undefined) throw new Error("This file could not be linted.");
+    if (diagnostics === undefined) throw new Error("이 파일을 린트하지 못했어요.");
     return diagnostics;
   };
 }

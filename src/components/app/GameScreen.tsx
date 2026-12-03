@@ -155,7 +155,7 @@ export function GameScreen({ loaded, services, onExit }: Props) {
     if (event.type === "purified") {
       const before = save.get();
       save.set(freeRestock);
-      if (save.get() !== before) feed.toast({ text: "The market stall has new stock!", tone: "info", icon: { type: "star" } });
+      if (save.get() !== before) feed.toast({ text: "장터에 새 물건이 들어왔어요!", tone: "info", icon: { type: "star" } });
     }
   }
 

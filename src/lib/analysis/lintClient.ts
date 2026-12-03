@@ -80,7 +80,7 @@ export async function createLintClient(): Promise<LintClient> {
 /** Sends the Ruff options and waits for "ready", "init-error", a load error or the timeout. */
 function waitUntilReady(worker: Worker): Promise<void> {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => finish(new Error("The bug detector took too long to load.")), LINT_INIT_TIMEOUT_MS);
+    const timer = setTimeout(() => finish(new Error("버그 탐지기를 불러오는 데 너무 오래 걸렸어요.")), LINT_INIT_TIMEOUT_MS);
 
     function finish(error?: Error) {
       clearTimeout(timer);
@@ -92,12 +92,12 @@ function waitUntilReady(worker: Worker): Promise<void> {
 
     worker.onmessage = (event: MessageEvent<WorkerReply>) => {
       if (event.data.type === "ready") finish();
-      else if (event.data.type === "init-error") finish(new Error(`The bug detector failed to start: ${event.data.message}`));
+      else if (event.data.type === "init-error") finish(new Error(`버그 탐지기를 시작하지 못했어요: ${event.data.message}`));
     };
     // Fires when the worker script (or its Ruff import) can't be loaded at all.
     worker.onerror = (event: ErrorEvent) => {
       event.preventDefault();
-      finish(new Error(`The bug detector failed to load${event.message ? `: ${event.message}` : "."}`));
+      finish(new Error(`버그 탐지기를 불러오지 못했어요${event.message ? `: ${event.message}` : "."}`));
     };
     worker.postMessage({ type: "init", options: RUFF_OPTIONS });
   });
@@ -134,14 +134,14 @@ function connect(worker: Worker): LintClient {
   };
   worker.onerror = (event: ErrorEvent) => {
     event.preventDefault();
-    die(new LinterDiedError("The bug detector crashed."));
+    die(new LinterDiedError("버그 탐지기가 멈췄어요."));
   };
 
   function request(type: "lint" | "format", source: string): Promise<unknown> {
     if (death) return Promise.reject(death);
     const id = nextId++;
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => die(new LinterDiedError("The bug detector stopped answering.")), LINT_REQUEST_TIMEOUT_MS);
+      const timer = setTimeout(() => die(new LinterDiedError("버그 탐지기가 응답하지 않아요.")), LINT_REQUEST_TIMEOUT_MS);
       pending.set(id, { resolve, reject, timer });
       worker.postMessage({ type, id, source });
     });
@@ -154,11 +154,11 @@ function connect(worker: Worker): LintClient {
     },
     async format(source) {
       const value = await request("format", source);
-      if (typeof value !== "string") throw new Error("The formatter returned no text.");
+      if (typeof value !== "string") throw new Error("포매터가 텍스트를 돌려주지 않았어요.");
       return value;
     },
     dispose() {
-      die(new LinterDiedError("The bug detector was shut down."));
+      die(new LinterDiedError("버그 탐지기가 종료됐어요."));
     },
   };
 }
@@ -170,8 +170,8 @@ export async function startedLinter(linterPromise: Promise<LintClient>): Promise
   try {
     return await linterPromise;
   } catch (error) {
-    console.error("Lintlands: the Ruff lint worker failed to start", error);
-    throw new AnalyzeError("linter_failed", "Couldn't start the bug detector. Try reloading the page.");
+    console.error("Lintlands: Ruff 린트 작업자를 시작하지 못했어요", error);
+    throw new AnalyzeError("linter_failed", "버그 탐지기를 시작하지 못했어요. 페이지를 새로고침해 보세요.");
   }
 }
 
@@ -204,7 +204,7 @@ export async function lintFiles(
       try {
         diagnosticsBySource.set(source, await linter.lint(source));
       } catch (error) {
-        console.warn(`Lintlands: Ruff could not lint ${files[i].path}`, error);
+        console.warn(`Lintlands: Ruff가 ${files[i].path}을(를) 린트하지 못했어요`, error);
       }
     }
     await afterEach?.();

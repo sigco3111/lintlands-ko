@@ -48,7 +48,7 @@ export function ShelfRow({ icon, name, detail, status, children }: ShelfRowProps
 /** One square per tier of a training: filled for the tiers bought. */
 export function TierPips({ tier }: { tier: number }) {
   return (
-    <span className="inline-flex items-center gap-1" role="img" aria-label={`Tier ${tier} of ${TRAINING_TIERS}`}>
+    <span className="inline-flex items-center gap-1" role="img" aria-label={`${tier}단계 / ${TRAINING_TIERS}`}>
       {Array.from({ length: TRAINING_TIERS }, (_, index) => (
         <span key={index} className={index < tier ? "bg-leaf-deep" : "bg-ink/20"} style={{ width: 10, height: 10, boxShadow: "0 0 0 2px var(--color-ink)" }} />
       ))}

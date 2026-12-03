@@ -52,7 +52,7 @@ export default function VictoryOverlay({ ctx }: OverlayProps<"victory">) {
   const health = repoHealth(analysis, progress);
   const stats = victoryStats(health, save, levelForXp(save.xp));
   const rank = victoryRank(health, save.stats.fixesPicked, finisherCount(analysis));
-  const subtitle = `Every bug in ${analysis.repo.owner}/${analysis.repo.repo} has been ${howDealtWith(health)}. Hooray!`;
+  const subtitle = `${analysis.repo.owner}/${analysis.repo.repo}의 모든 버그를 ${howDealtWith(health)}. 만세!`;
 
   const reducedMotion = useMediaQuery(REDUCED_MOTION);
   const small = useMediaQuery(SMALL_GAME_AREA);
@@ -125,9 +125,9 @@ export default function VictoryOverlay({ ctx }: OverlayProps<"victory">) {
 
       {/* The skip layer: while the sequence plays it covers everything, so a click anywhere skips. */}
       {inSequence && (
-        <button type="button" aria-label="Skip to the results" onClick={skip} className="absolute inset-0 z-50 cursor-pointer">
+        <button type="button" aria-label="결과로 건너뛰기" onClick={skip} className="absolute inset-0 z-50 cursor-pointer">
           <span className="absolute bottom-2 right-2 bg-[#120d24]/80 px-2 py-1 text-xs font-bold text-cream">
-            <KeyCap>Space</KeyCap> or click to skip
+            <KeyCap>스페이스</KeyCap> 또는 클릭해서 건너뛰기
           </span>
         </button>
       )}

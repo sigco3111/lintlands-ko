@@ -31,7 +31,7 @@ export function HeroCard({ save, audio, onEdit }: Props) {
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="truncate font-title text-pixel-sm leading-relaxed">{look.name}</p>
         <p className="text-[15px] font-semibold text-ink-soft">
-          {created ? `Lv ${level.level} · ${level.title}` : "A brand-new adventurer"}
+          {created ? `Lv ${level.level} · ${level.title}` : "새내기 모험가"}
         </p>
         <p className="flex items-center gap-1.5 text-[15px] font-semibold text-wood-deep">
           <SpriteView sprite={uiSprite("coin")} scale={2} />
@@ -46,7 +46,7 @@ export function HeroCard({ save, audio, onEdit }: Props) {
               onEdit();
             }}
           >
-            ✎ Edit hero
+            ✎ 영웅 편집
           </PixelButton>
         </div>
       </div>

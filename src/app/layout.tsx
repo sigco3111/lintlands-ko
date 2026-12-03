@@ -12,8 +12,8 @@ const nunito = Nunito({ subsets: ["latin"], variable: "--font-body" });
 const pressStart = Press_Start_2P({ subsets: ["latin"], weight: "400", variable: "--font-title" });
 
 export const metadata: Metadata = {
-  title: "Lintlands — turn a GitHub repo into a pixel-art world",
-  description: "Paste a Python repo. Explore it as a cozy pixel world, squash its bugs in dungeons, and collect treasure from clean code.",
+  title: "린트랜드: GitHub 저장소를 픽셀 아트 세계로",
+  description: "파이썬 저장소를 붙여 넣으세요. 아늑한 픽셀 세계를 탐험하고, 던전에서 버그를 잡고, 깨끗한 코드에서 보물을 모으세요.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

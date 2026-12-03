@@ -208,7 +208,7 @@ export class ChampionBrain implements Brain {
     m.alert = 0.8;
     world.fx.sfx("bossRoar", { pitch: now === "enraged" ? 1.15 : 1.45, volume: now === "enraged" ? 1 : 0.6 });
     world.fx.shake(ROAR_SHAKE);
-    world.fx.floatText(m.x, m.y - m.radius - 18, now === "enraged" ? "ENRAGED!" : "RILED!");
+    world.fx.floatText(m.x, m.y - m.radius - 18, now === "enraged" ? "격노!" : "화남!");
     if (now === "enraged") world.fx.flash(ENRAGE_FLASH_COLOR, 0.25, 0.3);
     // The next signature move comes soon after the roar.
     this.signatureIn = Math.min(this.signatureIn, 1.2);

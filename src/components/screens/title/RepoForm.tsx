@@ -65,13 +65,13 @@ export function RepoForm({ audio, recent, onSubmit, onDemo }: Props) {
   return (
     <form onSubmit={submit} className="flex flex-col gap-2" noValidate>
       <label htmlFor="repo-input" className="font-title text-pixel-sm leading-relaxed text-ink">
-        Paste a Python repo
+        파이썬 저장소 붙여넣기
       </label>
       <div ref={rowRef} className="flex flex-wrap items-center gap-1">
         <input
           id="repo-input"
           className="px-input min-w-0 flex-1 text-[18px]"
-          placeholder="owner/repo or https://github.com/owner/repo"
+          placeholder="owner/repo 또는 https://github.com/owner/repo"
           value={text}
           spellCheck={false}
           autoComplete="off"
@@ -84,15 +84,15 @@ export function RepoForm({ audio, recent, onSubmit, onDemo }: Props) {
           }}
         />
         <PixelButton type="submit" tone="gold">
-          Generate world ▶
+          세계 만들기 ▶
         </PixelButton>
       </div>
       <p id="repo-problem" className="min-h-[1.3em] text-[15px] font-semibold text-berry" aria-live="polite">
         {problem}
       </p>
 
-      <ChipRow label="Try" values={EXAMPLE_REPOS} onPick={pickChip} />
-      {recent.length > 0 && <ChipRow label="Recent" values={recent.map(targetLabel)} onPick={pickChip} />}
+      <ChipRow label="예시" values={EXAMPLE_REPOS} onPick={pickChip} />
+      {recent.length > 0 && <ChipRow label="최근" values={recent.map(targetLabel)} onPick={pickChip} />}
 
       <div className="my-1 flex items-center gap-3 text-ink-soft" aria-hidden>
         <span className="h-1 flex-1 bg-cream-deep" />
@@ -106,9 +106,9 @@ export function RepoForm({ audio, recent, onSubmit, onDemo }: Props) {
           onDemo();
         }}
       >
-        ✦ Play the Demo Kingdom ✦
+        ✦ 데모 왕국 해 보기 ✦
       </PixelButton>
-      <p className="text-center text-sm text-ink-soft">A tiny bakery & potion shop full of bugs. Works offline.</p>
+      <p className="text-center text-sm text-ink-soft">버그로 가득한 작은 빵집 겸 포션 가게. 오프라인에서도 돼요.</p>
     </form>
   );
 }

@@ -78,7 +78,7 @@ export function startDeath(ctx: SceneContext, m: Monster): void {
     ctx.audio.sfx("crit", { pitch: 0.8 });
     ctx.shake(CRITICAL_SHAKE);
     ctx.juice.flash(CRITICAL_FLASH.color, CRITICAL_FLASH.alpha, CRITICAL_FLASH.sec);
-    ctx.floatText(m.x, m.y - m.def.size - CRITICAL_TEXT_LIFT_PX, "CRITICAL SUBDUE!", "crit");
+    ctx.floatText(m.x, m.y - m.def.size - CRITICAL_TEXT_LIFT_PX, "크리티컬 제압!", "crit");
   }
 }
 

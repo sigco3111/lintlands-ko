@@ -123,17 +123,17 @@ export const Explorer = memo(function Explorer({ entries, analysis, save, repoKe
   }
 
   return (
-    <nav className="ws-explorer" aria-label="Files">
+    <nav className="ws-explorer" aria-label="파일">
       <div className="ws-panel-title">
-        <span className="font-title">Village</span>
+        <span className="font-title">마을</span>
         <span className="ws-faint">{entries.length} files</span>
       </div>
       <input
         id="ws-filter"
         className="ws-filter"
         type="search"
-        placeholder="Filter files…"
-        aria-label="Filter files"
+        placeholder="파일 필터…"
+        aria-label="파일 필터"
         value={filter}
         spellCheck={false}
         onChange={(event) => setFilter(event.target.value)}
@@ -144,8 +144,8 @@ export const Explorer = memo(function Explorer({ entries, analysis, save, repoKe
           }
         }}
       />
-      <div ref={treeRef} role="tree" aria-label="Repository files" className="ws-tree px-scroll" onKeyDown={onTreeKey}>
-        {rows.length === 0 && <p className="ws-faint ws-tree-empty">No file matches “{clip(filter, 40)}”.</p>}
+      <div ref={treeRef} role="tree" aria-label="저장소 파일" className="ws-tree px-scroll" onKeyDown={onTreeKey}>
+        {rows.length === 0 && <p className="ws-faint ws-tree-empty">일치하는 파일 없음 “{clip(filter, 40)}”.</p>}
         {rows.map((row) => {
           const { node } = row;
           const isFile = node.kind === "file";
@@ -174,11 +174,11 @@ export const Explorer = memo(function Explorer({ entries, analysis, save, repoKe
               </span>
               <span className="ws-row-name">{clip(node.name, MAX_NAME_LENGTH)}</span>
               {edited && (
-                <span className="ws-edited" title="Edited and saved">
+                <span className="ws-edited" title="수정 후 저장됨">
                   ✎
                 </span>
               )}
-              {isDirty && <span className="ws-dirty-dot" title="Unsaved typing" />}
+              {isDirty && <span className="ws-dirty-dot" title="저장 안 된 입력" />}
               {badge && <BadgeView badge={badge} />}
             </div>
           );

@@ -51,7 +51,7 @@ const VIGNETTE = { color: "#0b0716", alpha: 0.55 };
 const EXIT_LIGHT = { radius: 30, color: "#ffe08a" };
 /** Floating dust becomes these sparkles once the dungeon is purified. */
 const PURIFIED_AMBIENT = ["#fff6a9", "#ffd36b", "#ffffff"];
-const FAINT_MESSAGE = "You fainted — the bugs didn't move. Try again!";
+const FAINT_MESSAGE = "기절했어요. 버그들은 그대로예요. 다시 해 보세요!";
 /** While the room re-forms, this many shimmer sparkles rise from random floor spots each step. */
 const SHIMMER_PER_STEP = 2;
 const SHIMMER_COLORS = ["#bffcff", "#8affff", "#ffffff"];
@@ -103,7 +103,7 @@ export class DungeonScene implements Scene {
     readonly path: string,
   ) {
     const file = game.analysis.files.find((f) => f.path === path);
-    if (!file) throw new Error(`No analyzed file for dungeon ${path}`);
+    if (!file) throw new Error(`던전 ${path}에 분석된 파일이 없어요`);
     this.room = file;
     this.dungeon = game.options.makeDungeon(file);
     const ctx = (this.ctx = new SceneContext(game, this.dungeon));
@@ -144,7 +144,7 @@ export class DungeonScene implements Scene {
   update(dt: number): void {
     const { ctx, game } = this;
     if (game.input.pressed("menu")) return game.emitPausing({ type: "menu" });
-    if (game.input.pressed("map")) game.emit({ type: "toast", text: "No maps down here — find the glowing exit to leave.", tone: "info" });
+    if (game.input.pressed("map")) game.emit({ type: "toast", text: "여기엔 지도가 없어요. 빛나는 출구를 찾아 나가세요.", tone: "info" });
     this.caption.update(dt);
     if (this.pending && !this.faint.active && !game.player.fainted) this.beginReform();
     if (this.reform) return this.updateReform(dt);
@@ -385,7 +385,7 @@ export class DungeonScene implements Scene {
 
   private exitInteractable(): Interactable {
     const { exit } = this.dungeon;
-    return { x: exit.x * 16 + 8, y: exit.y * 16 + 8, radius: 14, prompt: () => "Leave the dungeon", activate: () => this.leave() };
+    return { x: exit.x * 16 + 8, y: exit.y * 16 + 8, radius: 14, prompt: () => "던전 나가기", activate: () => this.leave() };
   }
 
   /** Stepping onto the glowing doormat leaves the dungeon. */

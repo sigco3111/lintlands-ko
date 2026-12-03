@@ -106,16 +106,16 @@ export function ResultsPanel({ ctx, stage, save, progress, health, stats, rank, 
 
   return (
     // No dimming here: the overlay already darkened the game, and its fireworks should stay bright around the panel.
-    <Modal label="Victory" onClose={ctx.close} dismissable={done} dim={false} className={size.panel}>
+    <Modal label="승리" onClose={ctx.close} dismissable={done} dim={false} className={size.panel}>
       {done && <Confetti />}
       <header className="relative text-center">
-        <h2 className="font-title text-pixel-md leading-tight text-gold [text-shadow:0_3px_0_var(--color-ink)]">THE LAND IS PURE!</h2>
+        <h2 className="font-title text-pixel-md leading-tight text-gold [text-shadow:0_3px_0_var(--color-ink)]">땅이 정화됐어요!</h2>
         <p className={cx("font-bold leading-snug", small && "text-sm")}>{subtitle}</p>
         {/* In the header's corner, on a wrapper: a px-btn positions itself, so it cannot be `absolute`. */}
         {done && onReplay && (
           <div className="anim-fade-in absolute right-0 top-0">
             <PixelButton tone="cream" small onClick={onReplay}>
-              Watch again
+              다시 보기
             </PixelButton>
           </div>
         )}
@@ -139,10 +139,10 @@ export function ResultsPanel({ ctx, stage, save, progress, health, stats, rank, 
       <footer className={cx("flex flex-wrap items-start justify-center gap-2", done ? "anim-slide-up" : "invisible")}>
         <CopyChecklistButton analysis={analysis} progress={progress} onCopied={() => audio.sfx("uiSelect")} />
         <PixelButton tone="leaf" onClick={ctx.close}>
-          Keep exploring
+          계속 탐험하기
         </PixelButton>
         <PixelButton tone="grape" onClick={ctx.exitToTitle}>
-          Try another repo
+          다른 저장소 해 보기
         </PixelButton>
       </footer>
     </Modal>

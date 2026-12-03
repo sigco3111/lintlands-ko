@@ -45,6 +45,6 @@ export function isBigRarity(rarity: Rarity): boolean {
 export function pullSummary(results: readonly WishResult[]): string {
   const fresh = results.filter((result) => result.isNew).length;
   const refund = results.reduce((sum, result) => sum + result.refund, 0);
-  const newPart = fresh === 0 ? "No new items this time." : `${fresh} new item${fresh === 1 ? "" : "s"}!`;
-  return refund > 0 ? `${newPart} Duplicates gave back +${refund} coins.` : newPart;
+  const newPart = fresh === 0 ? "이번에는 새 아이템이 없어요." : `새 아이템 ${fresh}개!`;
+  return refund > 0 ? `${newPart} 중복은 +${refund}코인으로 돌려받았어요.` : newPart;
 }

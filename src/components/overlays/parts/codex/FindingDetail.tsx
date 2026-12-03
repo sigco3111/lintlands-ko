@@ -20,10 +20,10 @@ const DETAIL_ICON_BOX = 64;
 
 /** One line about where the bug stands, and its colour. */
 const STATUS_LINE: Record<BugStatus, { text: string; className: string }> = {
-  alive: { text: "Still lurking in the code, and its monster still fights.", className: "font-bold text-berry" },
-  subdued: { text: "Subdued! Its monster waits on its glowing line: fix the line in the Workshop to finish it.", className: "font-bold text-[#2a6f8a]" },
-  fixed: { text: "Fixed in the code ✓ You rewrote this line in the Workshop, so its monster is gone for good.", className: "font-bold text-leaf-deep" },
-  sealed: { text: "Ignored with # noqa: the checker skips this line. It counts as dealt with, but the bug is still in the code.", className: "font-bold text-ink-soft" },
+  alive: { text: "아직 코드에 숨어 있고, 몬스터도 여전히 싸워요.", className: "font-bold text-berry" },
+  subdued: { text: "제압! 몬스터가 빛나는 줄에서 기다려요: 작업실에서 줄을 고쳐 끝내세요.", className: "font-bold text-[#2a6f8a]" },
+  fixed: { text: "코드에서 수정됨 ✓ 작업실에서 이 줄을 고쳐서 몬스터가 완전히 사라졌어요.", className: "font-bold text-leaf-deep" },
+  sealed: { text: "# noqa로 무시됨: 검사기가 이 줄을 건너뛰어요. 처리된 것으로 치지만 버그는 코드에 남아 있어요.", className: "font-bold text-ink-soft" },
 };
 
 interface FindingDetailProps {
@@ -62,12 +62,12 @@ export function FindingDetail({ finding, analysis, status, onFix }: FindingDetai
       <CodeSnippet lines={finding.snippet} />
 
       <section>
-        <h4 className="text-xs font-bold uppercase opacity-70">Ruff says</h4>
+        <h4 className="text-xs font-bold uppercase opacity-70">Ruff의 말</h4>
         <p>{finding.message}</p>
       </section>
       <TraitLine finding={finding} />
       <section>
-        <h4 className="text-xs font-bold uppercase opacity-70">How to fix it</h4>
+        <h4 className="text-xs font-bold uppercase opacity-70">고치는 방법</h4>
         <p>{finding.tip}</p>
       </section>
 
@@ -79,7 +79,7 @@ export function FindingDetail({ finding, analysis, status, onFix }: FindingDetai
             rel="noreferrer noopener"
             className="font-bold text-[#3b6fd1] underline underline-offset-4 hover:text-grape"
           >
-            View on GitHub (line {finding.line})
+            GitHub에서 보기 (줄 {finding.line})
           </a>
         )}
         {(status === "alive" || status === "subdued") && <WorkshopLink onClick={onFix} />}

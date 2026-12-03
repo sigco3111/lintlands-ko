@@ -114,14 +114,14 @@ export const LOOK_FAMILIES: Readonly<Record<MonsterKind, readonly LookFamily[]>>
 
 /** Each species' feature variants (ears, horns, eyes…), in the order the art paints them. */
 export const LOOK_FEATURES: Readonly<Record<MonsterKind, readonly string[]>> = {
-  dustBunny: ["perky ears", "floppy ear", "stubby ears"],
-  todoMite: ["straight antennae", "curly antennae"],
-  echoBat: ["pointy ears", "round ears", "big fangs"],
-  gremlin: ["pointy ears", "little horns"],
-  phantom: ["wide eyes", "sleepy eyes"],
-  mimic: ["white teeth", "gold tooth"],
+  dustBunny: ["쫑긋한 귀", "처진 귀", "뭉툭한 귀"],
+  todoMite: ["곧은 더듬이", "곱슬 더듬이"],
+  echoBat: ["뾰족한 귀", "둥근 귀", "큰 송곳니"],
+  gremlin: ["뾰족한 귀", "작은 뿔"],
+  phantom: ["큰 눈", "졸린 눈"],
+  mimic: ["하얀 이빨", "금니"],
   swallowToad: ["smooth", "warty"],
-  spaghetti: ["two eyes", "meatball hat"],
+  spaghetti: ["두 눈", "미트볼 모자"],
   keyThief: ["classic"],
   evalSerpent: ["classic"],
   glitchKing: ["classic"],

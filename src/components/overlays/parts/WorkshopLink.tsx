@@ -16,12 +16,12 @@ interface WorkshopLinkProps {
   title?: string;
 }
 
-export function WorkshopLink({ onClick, label = "Fix it for real", className, title }: WorkshopLinkProps) {
+export function WorkshopLink({ onClick, label = "진짜로 고치기", className, title }: WorkshopLinkProps) {
   return (
     <button
       type="button"
       onClick={onClick}
-      title={title ?? "Open the Workshop on this line of code"}
+      title={title ?? "이 코드 줄에서 작업실 열기"}
       className={cx("font-bold text-[#3b6fd1] underline underline-offset-4 hover:text-grape focus-visible:outline-3 focus-visible:outline-gold", className)}
     >
       {label} ✎

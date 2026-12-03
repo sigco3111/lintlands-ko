@@ -28,7 +28,7 @@ function goLabel(target: QuestTarget): string {
 
 export function RewardChip({ reward }: { reward: QuestReward }) {
   return (
-    <span className="qst-reward" aria-label={`Reward: ${reward.coins} coins and ${reward.xp} XP`}>
+    <span className="qst-reward" aria-label={`보상: 코인 ${reward.coins}개와 XP ${reward.xp}`}>
       {reward.coins > 0 && (
         <span className="qst-reward-coins">
           <ArtIcon icon={COIN_ICON} box={REWARD_ICON_BOX} /> +{reward.coins}
@@ -63,7 +63,7 @@ export function QuestCard({ quest, onOpenFile }: QuestCardProps) {
       <p className="qst-desc qst-wrap">{quest.description}</p>
       {steps && (
         <div className="qst-progress">
-          <PixelBar value={steps.goal === 0 ? 1 : steps.current / steps.goal} color="var(--qst-accent)" label="Quest progress" />
+          <PixelBar value={steps.goal === 0 ? 1 : steps.current / steps.goal} color="var(--qst-accent)" label="퀘스트 진행도" />
           <span>
             {steps.current} / {steps.goal}
           </span>
@@ -71,10 +71,10 @@ export function QuestCard({ quest, onOpenFile }: QuestCardProps) {
       )}
       <div className="qst-card-foot">
         {progress.done ? (
-          <span className="qst-stamp qst-stamp-in font-title">DONE!</span>
+          <span className="qst-stamp qst-stamp-in font-title">완료!</span>
         ) : (
           <PixelButton tone="sky" small className="qst-go" title={target.path} onClick={() => onOpenFile(target.path, target.line)}>
-            <span>Go to {goLabel(target)}</span>
+            <span>이동 {goLabel(target)}</span>
           </PixelButton>
         )}
       </div>

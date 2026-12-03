@@ -305,7 +305,7 @@ export class Monster implements Hittable {
     const oneShot = this.hp === this.maxHp && hit.damage >= this.hp;
     if (!oneShot || !hit.light || this.hungOn || this.maxHp <= 1) return hit.damage;
     this.hungOn = true;
-    this.world.fx.floatText(this.x, this.y - this.radius - 16, "HANGS ON!");
+    this.world.fx.floatText(this.x, this.y - this.radius - 16, "버티는 중!");
     return this.hp - 1;
   }
 

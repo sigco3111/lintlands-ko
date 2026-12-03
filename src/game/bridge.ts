@@ -112,7 +112,7 @@ export const INITIAL_HUD: HudState = {
   hp: 10,
   maxHp: 10,
   combo: 0,
-  location: "Town Square",
+  location: "마을 광장",
   prompt: null,
   dungeon: null,
   boss: null,

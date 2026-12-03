@@ -57,7 +57,7 @@ const LEGEND: readonly [string, BuildingStatus][] = [
   ["clear", "done"],
 ];
 /** Legend entry for the white outline around the house nearest the hero. */
-const NEAR_LABEL = "near you";
+const NEAR_LABEL = "근처";
 const NEAR_COLOR = "#ffffff";
 
 export type BigMapView = "village" | "treemap";
@@ -129,7 +129,7 @@ export class MapView {
     }
     this.drawDots(g, ox, oy, scale, buildings);
     if (Math.floor(time * 3) % 2 === 0) dot(g, ox + (hero.x / 16) * scale, oy + (hero.y / 16) * scale, Math.max(3, scale + 1), "#ffffff");
-    const hint = "Village map  ·  E: repo treemap  ·  M: close";
+    const hint = "마을 지도 · E: 저장소 트리맵 · M: 닫기";
     drawText(g, hint, Math.round(viewW / 2), oy - 14, { color: "#fff1b8", outline: INK, align: "center" });
     drawLairLegend(g, ox + w, oy + h + 5, buildings);
   }
@@ -153,8 +153,8 @@ export class MapView {
     if (mine && Math.floor(time * 3) % 2 === 0) outlineBox(g, snap(mine), NEAR_COLOR);
 
     const center = Math.round(viewW / 2);
-    drawText(g, "Repo treemap  ·  box size = lines of code", center, TITLE_Y, { color: "#ffffff", outline: INK, align: "center" });
-    drawText(g, "E: village map  ·  M: close", center, KEYS_Y, { color: "#fff1b8", outline: INK, align: "center" });
+    drawText(g, "저장소 트리맵 · 상자 크기 = 코드 줄 수", center, TITLE_Y, { color: "#ffffff", outline: INK, align: "center" });
+    drawText(g, "E: 마을 지도 · M: 닫기", center, KEYS_Y, { color: "#fff1b8", outline: INK, align: "center" });
     drawLegend(g, center, LEGEND_Y);
     drawLairLegend(g, area.x + area.w, KEYS_Y, buildings);
   }

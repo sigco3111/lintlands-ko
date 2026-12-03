@@ -23,46 +23,46 @@ const MS_PER_SECOND = 1000;
 const HALF_HEARTS_PER_HEART = 2;
 
 export const SLOT_LABEL: Readonly<Record<ItemSlot, string>> = {
-  weapon: "Weapon",
-  charm: "Charm",
-  hat: "Hat",
-  pet: "Pet",
-  trail: "Trail",
+  weapon: "무기",
+  charm: "부적",
+  hat: "모자",
+  pet: "펫",
+  trail: "자취",
 };
 
 export const SLOT_PLURAL: Readonly<Record<ItemSlot, string>> = {
-  weapon: "Weapons",
-  charm: "Charms",
-  hat: "Hats",
-  pet: "Pets",
-  trail: "Trails",
+  weapon: "무기",
+  charm: "부적",
+  hat: "모자",
+  pet: "펫",
+  trail: "자취",
 };
 
 /** Bag tab order. */
 export const SLOTS: readonly ItemSlot[] = ["weapon", "charm", "hat", "pet", "trail"];
 
 const ATTACK_STYLE_TEXT: Readonly<Record<AttackStyle, string>> = {
-  swing: "Wide swing in front of you",
-  thrust: "Long poke that hits a whole line",
-  projectile: "Shoots straight ahead",
-  boomerang: "Flies out and comes back",
-  slam: "Heavy smash that hits all around",
-  nova: "Bursts out in a ring around you",
+  swing: "앞쪽을 크게 휘두름",
+  thrust: "일직선 전체를 찌름",
+  projectile: "똑바로 발사",
+  boomerang: "날아갔다가 돌아옴",
+  slam: "주변 전체를 내려침",
+  nova: "주위에 고리 모양으로 폭발",
 };
 
 const PET_PERK_TEXT: Readonly<Record<PetPerk, string>> = {
-  collector: "Nudges nearby coins toward you",
-  fighter: "Pecks a nearby monster every couple of seconds",
-  healer: "Now and then drops a heart for you",
-  lucky: "Monsters drop a few extra coins",
+  collector: "근처 코인을 네 쪽으로 밀어줌",
+  fighter: "몇 초마다 근처 몬스터를 쪼음",
+  healer: "가끔 하트를 떨어뜨려 줌",
+  lucky: "몬스터가 코인을 조금 더 떨어뜨림",
 };
 
 const TRAIL_SHAPE_TEXT: Readonly<Record<TrailDef["shape"], string>> = {
-  sparkle: "sparkles",
-  petal: "petals",
-  heart: "hearts",
-  bit: "0s and 1s",
-  note: "music notes",
+  sparkle: "반짝임",
+  petal: "꽃잎",
+  heart: "하트",
+  bit: "0과 1",
+  note: "음표",
 };
 
 // ───────────────────────────── Number words ─────────────────────────────
@@ -70,13 +70,13 @@ const TRAIL_SHAPE_TEXT: Readonly<Record<TrailDef["shape"], string>> = {
 /** 1 → "0.5 heart", 2 → "1 heart", 3 → "1.5 hearts". */
 function heartsText(halfHearts: number): string {
   const hearts = halfHearts / HALF_HEARTS_PER_HEART;
-  return `${hearts} heart${hearts === 1 || hearts === 0.5 ? "" : "s"}`;
+  return `하트 ${hearts}개`;
 }
 
 /** Pixels → "1.9 tiles" (one decimal, trailing ".0" dropped). */
 function tilesText(px: number): string {
   const tiles = Math.round((px / TILE) * 10) / 10;
-  return `${tiles} tile${tiles === 1 ? "" : "s"}`;
+  return `${tiles}칸`;
 }
 
 /** 0.15 → "15%". */
@@ -92,21 +92,21 @@ function attacksPerSecond(cooldownMs: number): number {
 /** A dash cooldown multiplier in words: 0.5 → "2× as often"; one that is not a whole "N times" (0.9, from Quick Feet training) → "Ready 10% sooner". */
 function dashText(cooldownMult: number): string {
   const times = 1 / cooldownMult;
-  return Number.isInteger(times) ? `${times}× as often` : `Ready ${percent(1 - cooldownMult)} sooner`;
+  return Number.isInteger(times) ? `${times}배 더 자주` : `${percent(1 - cooldownMult)} 더 빨리 준비`;
 }
 
 // ───────────────────────────── Items ─────────────────────────────
 
 function weaponLines(weapon: WeaponDef): StatLine[] {
   const lines: StatLine[] = [
-    { label: "Style", text: ATTACK_STYLE_TEXT[weapon.style] },
-    { label: "Damage", text: heartsText(weapon.damage), hearts: weapon.damage },
-    { label: "Speed", text: `${attacksPerSecond(weapon.cooldownMs)} attacks per second` },
-    { label: "Reach", text: tilesText(weapon.range) },
+    { label: "방식", text: ATTACK_STYLE_TEXT[weapon.style] },
+    { label: "피해", text: heartsText(weapon.damage), hearts: weapon.damage },
+    { label: "속도", text: `초당 ${attacksPerSecond(weapon.cooldownMs)}회 공격` },
+    { label: "사거리", text: tilesText(weapon.range) },
   ];
-  if (weapon.pierce) lines.push({ label: "Bonus", text: "Flies through every monster in its way" });
-  if (weapon.homing) lines.push({ label: "Bonus", text: "Steers itself toward monsters" });
-  if (weapon.wave) lines.push({ label: "Bonus", text: "Every swing also sends out a wave" });
+  if (weapon.pierce) lines.push({ label: "보너스", text: "길 위의 모든 몬스터를 관통" });
+  if (weapon.homing) lines.push({ label: "보너스", text: "몬스터를 향해 스스로 방향을 틈" });
+  if (weapon.wave) lines.push({ label: "보너스", text: "휘두를 때마다 파동도 날아감" });
   return lines;
 }
 
@@ -114,21 +114,21 @@ function weaponLines(weapon: WeaponDef): StatLine[] {
 function charmEffectText(charm: CharmDef): string {
   switch (charm.effect) {
     case "speed":
-      return `+${percent(charm.value)} move speed`;
+      return `이동 속도 +${percent(charm.value)}`;
     case "magnet":
-      return `Pulls in coins from ${tilesText(charm.value)} further away`;
+      return `${tilesText(charm.value)} 더 먼 곳의 코인까지 끌어당김`;
     case "maxHp":
-      return `+${heartsText(charm.value)} of health`;
+      return `체력 +${heartsText(charm.value)}`;
     case "coins":
-      return `+${percent(charm.value)} coins from everything`;
+      return `모든 코인 획득량 +${percent(charm.value)}`;
     case "dash":
-      return `Dash ${Math.round(1 / charm.value)}× as often`;
+      return `대시 ${Math.round(1 / charm.value)}배 더 자주`;
     case "regen":
-      return `Heals half a heart every ${charm.value} seconds`;
+      return `${charm.value}초마다 하트 반 개 회복`;
     case "crit":
-      return `${percent(charm.value)} chance to deal double damage`;
+      return `${percent(charm.value)} 확률로 두 배 피해`;
     case "thorns":
-      return `Monsters that bump into you take ${heartsText(charm.value)} of damage`;
+      return `부딪힌 몬스터가 ${heartsText(charm.value)} 피해를 입음`;
   }
 }
 
@@ -138,16 +138,16 @@ export function itemStatLines(item: ItemDef): StatLine[] {
     case "weapon":
       return weaponLines(item);
     case "charm":
-      return [{ label: "Effect", text: charmEffectText(item) }];
+      return [{ label: "효과", text: charmEffectText(item) }];
     case "pet":
       return [
-        { label: "Perk", text: PET_PERK_TEXT[item.perk] },
-        { label: "Moves", text: item.flies ? "Flutters along in the air" : "Hops along behind you" },
+        { label: "특기", text: PET_PERK_TEXT[item.perk] },
+        { label: "이동", text: item.flies ? "공중을 날아 따라옴" : "뒤에서 깡충깡충 따라옴" },
       ];
     case "trail":
-      return [{ label: "Effect", text: `Leaves a trail of ${TRAIL_SHAPE_TEXT[item.shape]} as you walk` }];
+      return [{ label: "효과", text: `걸을 때마다 ${TRAIL_SHAPE_TEXT[item.shape]} 자취를 남김` }];
     case "hat":
-      return [{ label: "Effect", text: "Pure style. Shows on your hero." }];
+      return [{ label: "효과", text: "순수한 멋. 영웅에게 표시돼요." }];
   }
 }
 
@@ -166,7 +166,7 @@ export function itemHeadlineStat(item: ItemDef): string {
 export function charmSwapText(wornCharms: readonly string[], charmId: string): string | null {
   if (wornCharms.includes(charmId) || wornCharms.length < MAX_CHARMS) return null;
   const oldest = getItem(wornCharms[0]);
-  return `You can wear ${MAX_CHARMS} charms. Equipping this one takes off ${oldest?.name ?? "your oldest charm"}.`;
+  return `부적은 ${MAX_CHARMS}개까지 착용할 수 있어요. 이걸 착용하면 ${oldest?.name ?? "가장 오래된 부적"}을(를) 벗어요.`;
 }
 
 // ───────────────────────────── Player stats ─────────────────────────────
@@ -177,16 +177,16 @@ export function charmSwapText(wornCharms: readonly string[], charmId: string): s
  */
 export function playerStatLines(stats: PlayerStats): StatLine[] {
   const lines: StatLine[] = [
-    { label: "Health", text: heartsText(stats.maxHp), hearts: stats.maxHp },
-    { label: "Weapon", text: `${stats.weapon.name} · ${heartsText(stats.weapon.damage)} per hit` },
+    { label: "체력", text: heartsText(stats.maxHp), hearts: stats.maxHp },
+    { label: "무기", text: `${stats.weapon.name} · 한 번에 ${heartsText(stats.weapon.damage)}` },
   ];
-  if (stats.speedMult !== 1) lines.push({ label: "Speed", text: `+${percent(stats.speedMult - 1)} faster` });
-  if (stats.coinMult !== 1) lines.push({ label: "Coins", text: `+${percent(stats.coinMult - 1)} from everything` });
-  if (stats.magnetRadius > BASE_MAGNET_RADIUS) lines.push({ label: "Magnet", text: `Coins fly in from ${tilesText(stats.magnetRadius)}` });
-  if (stats.dashCooldownMult !== 1) lines.push({ label: "Dash", text: dashText(stats.dashCooldownMult) });
-  if (stats.regenEverySec !== null) lines.push({ label: "Regen", text: `Half a heart every ${stats.regenEverySec} s` });
-  if (stats.critChance > 0) lines.push({ label: "Crit", text: `${percent(stats.critChance)} double damage` });
-  if (stats.thorns > 0) lines.push({ label: "Thorns", text: `${heartsText(stats.thorns)} back to attackers` });
-  if (stats.petPerk) lines.push({ label: "Pet", text: PET_PERK_TEXT[stats.petPerk] });
+  if (stats.speedMult !== 1) lines.push({ label: "속도", text: `${percent(stats.speedMult - 1)} 더 빠름` });
+  if (stats.coinMult !== 1) lines.push({ label: "코인", text: `모든 코인 +${percent(stats.coinMult - 1)}` });
+  if (stats.magnetRadius > BASE_MAGNET_RADIUS) lines.push({ label: "자석", text: `${tilesText(stats.magnetRadius)} 밖에서도 코인이 날아옴` });
+  if (stats.dashCooldownMult !== 1) lines.push({ label: "대시", text: dashText(stats.dashCooldownMult) });
+  if (stats.regenEverySec !== null) lines.push({ label: "회복", text: `${stats.regenEverySec}초마다 하트 반 개` });
+  if (stats.critChance > 0) lines.push({ label: "치명타", text: `${percent(stats.critChance)} 두 배 피해` });
+  if (stats.thorns > 0) lines.push({ label: "가시", text: `공격자에게 ${heartsText(stats.thorns)} 반사` });
+  if (stats.petPerk) lines.push({ label: "펫", text: PET_PERK_TEXT[stats.petPerk] });
   return lines;
 }

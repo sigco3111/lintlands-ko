@@ -121,8 +121,8 @@ export function createEngine(options: GameOptions): { handle: GameHandle; debug:
           switchScene(next, () => {});
           dungeon = next;
         } catch (error) {
-          console.error("Lintlands: could not build the dungeon", error);
-          options.emit({ type: "toast", text: "This door is stuck… try another one!", tone: "warn" });
+          console.error("Lintlands: 던전을 만들 수 없었어요", error);
+          options.emit({ type: "toast", text: "이 문은 막혔어요… 다른 문을 써 보세요!", tone: "warn" });
         }
       });
     },
@@ -253,7 +253,7 @@ export function createEngine(options: GameOptions): { handle: GameHandle; debug:
       // Only files with findings have a dungeon.
       const file = analysis.files.find((f) => f.path === path);
       if (scene === overworld && file && file.findings.length > 0) services.enterDungeon(path);
-      else options.emit({ type: "toast", text: `No dungeon to warp to for "${path}".`, tone: "warn" });
+      else options.emit({ type: "toast", text: `"${path}"(으)로 이동할 던전이 없어요.`, tone: "warn" });
     },
   };
 

@@ -98,7 +98,7 @@ export class Rewrites {
     const sprite = currentSprite(m);
     const width = sprite.w * m.scale;
     this.bodies.push({ sprite, x: m.x, y: m.y - m.z, scale: m.scale, facingLeft: m.facingLeft, age: 0, glyphsDue: Math.min(MAX_GLYPHS, Math.ceil(width / GLYPH_EVERY_PX)), glyphsOut: 0 });
-    this.ctx.floatText(m.x, m.y - m.z - sprite.ay * m.scale - LABEL_LIFT_PX, "FIXED!", "good");
+    this.ctx.floatText(m.x, m.y - m.z - sprite.ay * m.scale - LABEL_LIFT_PX, "수정 완료!", "good");
   }
 
   update(dt: number): void {

@@ -36,7 +36,7 @@ export async function demoSource(onProgress: ProgressCallback, signal: AbortSign
     others: DEMO_OTHER_FILES.map((file) => ({ path: file.path, size: utf8Size(file.text) })),
     fetchOther: async (path) => {
       const text = otherTexts.get(path);
-      if (text === undefined) throw new Error("That file isn't part of the Demo Kingdom.");
+      if (text === undefined) throw new Error("그 파일은 데모 왕국에 없어요.");
       return text;
     },
     pacing: { perLint: DEMO_DELAYS.perLint, building: DEMO_DELAYS.building },

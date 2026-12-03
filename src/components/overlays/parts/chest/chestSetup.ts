@@ -44,14 +44,14 @@ function chestFile(file: AnalyzedFile, source: ChestRequest["source"]): Analyzed
  * without an entry are simply shown on their own.
  */
 export const HIGHLIGHT_LESSONS: Readonly<Record<string, string>> = {
-  "Every function has a docstring": "Each function says what it does, so the next reader (maybe future you) doesn't have to puzzle it out.",
-  "Well documented": "Most definitions explain themselves with a docstring. Readers say thank you.",
-  "Fully type-hinted": "Every function says what goes in and what comes out, so tools catch mix-ups before the code even runs.",
-  "Mostly type-hinted": "Most functions say what types they expect, so tools can catch mix-ups early.",
-  "Short, focused functions": "Small functions that do one thing are easier to read, test and reuse.",
-  "Helpful comments": "A few good comments explain why the code does what it does.",
-  "Neat and tidy": "No tangled logic or overlong functions for the linter to flag.",
-  "Small and tidy": "A small file with nothing to fix. Simple is good!",
-  "No bugs spotted": "Ruff checked every line and found nothing wrong.",
-  "Ruff found nothing to complain about": "Ruff checked every line and found nothing wrong.",
+  "Every function has a docstring": "함수마다 하는 일이 적혀 있어서, 다음 독자(미래의 당신일지도)가 헤맬 필요가 없어요.",
+  "Well documented": "대부분의 정의에 독스트링이 있어요. 독자들이 고마워해요.",
+  "Fully type-hinted": "함수마다 무엇이 들어가고 나오는지 적혀 있어서, 도구가 실행 전에 실수를 잡아내요.",
+  "Mostly type-hinted": "대부분의 함수가 기대하는 타입을 밝혀서, 도구가 일찍 실수를 잡을 수 있어요.",
+  "Short, focused functions": "한 가지 일만 하는 작은 함수는 읽고, 테스트하고, 재사용하기 쉬워요.",
+  "Helpful comments": "좋은 주석 몇 개가 코드가 왜 그렇게 동작하는지 설명해요.",
+  "Neat and tidy": "린터가 지적할 만큼 얽힌 로직이나 너무 긴 함수가 없어요.",
+  "Small and tidy": "고칠 게 하나도 없는 작은 파일. 단순한 게 좋아요!",
+  "No bugs spotted": "Ruff가 모든 줄을 검사했는데 잘못된 게 없었어요.",
+  "Ruff found nothing to complain about": "Ruff가 모든 줄을 검사했는데 잘못된 게 없었어요.",
 };

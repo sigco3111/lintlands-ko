@@ -36,8 +36,8 @@ export function SoundToggle({ save, audio }: Props) {
   };
 
   return (
-    <PixelButton tone="cream" small onClick={toggle} aria-pressed={!muted} title={muted ? "Turn sound on" : "Turn sound off"}>
-      {muted ? "🔇 Sound off" : "🔊 Sound on"}
+    <PixelButton tone="cream" small onClick={toggle} aria-pressed={!muted} title={muted ? "소리 켜기" : "소리 끄기"}>
+      {muted ? "🔇 소리 꺼짐" : "🔊 소리 켜짐"}
     </PixelButton>
   );
 }

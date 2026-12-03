@@ -50,7 +50,7 @@ export function CopyChecklistButton({ analysis, progress, tone = "sky", small, o
   return (
     <div className="flex flex-col items-stretch">
       <PixelButton tone={state === "copied" ? "leaf" : tone} small={small} onClick={copy} aria-live="polite">
-        {state === "copied" ? "Copied!" : "Copy to-do list (Markdown)"}
+        {state === "copied" ? "복사됨!" : "할 일 목록 복사(마크다운)"}
       </PixelButton>
       {state === "fallback" && <FallbackText text={text} />}
     </div>
@@ -66,7 +66,7 @@ function FallbackText({ text }: { text: string }) {
   }, []);
   return (
     <label className="mt-2 flex flex-col gap-1 text-xs">
-      <span>Couldn&apos;t reach the clipboard. Press Ctrl/Cmd + C to copy:</span>
+      <span>클립보드에 접근할 수 없어요. Ctrl/Cmd + C로 복사하세요:</span>
       <textarea ref={ref} readOnly value={text} rows={5} className="px-input font-mono text-xs leading-4" />
     </label>
   );

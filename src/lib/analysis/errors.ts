@@ -26,7 +26,7 @@ export class AnalyzeError extends Error {
 
 /** Thrown whenever the caller's AbortSignal fires. */
 export function abortedError(): AnalyzeError {
-  return new AnalyzeError("aborted", "Analysis cancelled.");
+  return new AnalyzeError("aborted", "분석이 취소됐어요.");
 }
 
 /** Throws the "aborted" error if the signal has fired; call between steps. */

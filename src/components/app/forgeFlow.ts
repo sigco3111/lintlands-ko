@@ -52,7 +52,7 @@ export interface ForgeOutcome {
 
 /** "Wanted bug fixed: line 12 in bakery/ · +40 coins" */
 export function bountyLine(bounty: Bounty): string {
-  return `Wanted bug fixed: line ${bounty.line} in ${bounty.folder || "Town Square"} · +${bounty.reward} coins`;
+  return `현상수배 버그 수정: ${bounty.folder || "마을 광장"} ${bounty.line}번째 줄 · +${bounty.reward}코인`;
 }
 
 /**
@@ -62,7 +62,7 @@ export function bountyLine(bounty: Bounty): string {
  */
 export function summaryLines(bountiesPaid: readonly Bounty[], leveledUp: { level: number; title: string } | null, news: readonly QuestNewsItem[]): string[] {
   const lines = bountiesPaid.map(bountyLine);
-  if (leveledUp) lines.push(`Level up! Level ${leveledUp.level}: ${leveledUp.title}`);
+  if (leveledUp) lines.push(`레벨 업! ${leveledUp.level}레벨: ${leveledUp.title}`);
   for (const item of news) {
     const line = newsLine(item);
     if (line !== null) lines.push(line);
@@ -180,8 +180,8 @@ export function addToTally(tally: VisitTally, report: ForgeReport, outcome: Pick
 
 /** A real fix is the headline; a visit that only ignored bugs says so plainly. */
 function titleFor(tally: VisitTally): string {
-  if (tally.introduced > 0) return tally.fixed + tally.sealed === 0 ? "NEW MONSTERS!" : "THE CODE CHANGED!";
-  return tally.fixed > 0 ? "FIXED FOR REAL!" : "IGNORED";
+  if (tally.introduced > 0) return tally.fixed + tally.sealed === 0 ? "새 몬스터 출현!" : "코드가 바뀌었어요!";
+  return tally.fixed > 0 ? "진짜로 고쳤어요!" : "IGNORED";
 }
 
 function plural(count: number, one: string, many: string): string {
@@ -191,9 +191,9 @@ function plural(count: number, one: string, many: string): string {
 /** The HUD banner when the Workshop closes, or null when the visit changed no monster. */
 export function returnBanner(tally: VisitTally): { title: string; subtitle: string } | null {
   const parts: string[] = [];
-  if (tally.fixed > 0) parts.push(`${plural(tally.fixed, "bug", "bugs")} fixed for real`);
+  if (tally.fixed > 0) parts.push(`버그 ${tally.fixed}개를 진짜로 수정`);
   if (tally.sealed > 0) parts.push(`${plural(tally.sealed, "bug", "bugs")} ignored`);
-  if (tally.introduced > 0) parts.push(`${plural(tally.introduced, "new monster", "new monsters")}`);
+  if (tally.introduced > 0) parts.push(`${plural(tally.introduced, "새 몬스터", "새 몬스터")}`);
   if (tally.purified.length > 0) parts.push(`${plural(tally.purified.length, "dungeon", "dungeons")} purified`);
   if (parts.length === 0) return null;
   const title = titleFor(tally);

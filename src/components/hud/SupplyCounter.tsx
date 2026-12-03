@@ -28,7 +28,7 @@ export function SupplyCounter({ save }: { save: Store<SaveData> }) {
 
   return (
     <div className="flex items-center font-bold" style={{ ...PLATE_STYLE, gap: ap(4), fontSize: HUD_SMALL_FONT_SIZE }}>
-      <span className="flex items-center" style={{ gap: ap(2), opacity: potions > 0 ? 1 : 0.55 }} role="img" aria-label={`${potions} Health Potions, press ${POTION_KEY} to drink one`}>
+      <span className="flex items-center" style={{ gap: ap(2), opacity: potions > 0 ? 1 : 0.55 }} role="img" aria-label={`체력 물약 ${potions}개, ${POTION_KEY}를 눌러 마시기`}>
         <ArtSprite sprite={supplyHudIcon("potion")} />
         <span className="tabular-nums">{potions}</span>
         <span className="bg-cream text-ink" style={{ padding: `0 ${ap(1.5)}` }}>
@@ -36,7 +36,7 @@ export function SupplyCounter({ save }: { save: Store<SaveData> }) {
         </span>
       </span>
       {feathers > 0 && (
-        <span className="flex items-center" style={{ gap: ap(2) }} role="img" aria-label={`${feathers} Phoenix Feather`}>
+        <span className="flex items-center" style={{ gap: ap(2) }} role="img" aria-label={`불사조 깃털 ${feathers}개`}>
           <ArtSprite sprite={supplyHudIcon("feather")} />
           <span className="tabular-nums">{feathers}</span>
         </span>

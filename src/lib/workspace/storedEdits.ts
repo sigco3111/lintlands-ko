@@ -51,7 +51,7 @@ export function createEditStore(storage: EditStorage | null = browserStorage()):
   function warnOnce(error?: unknown): void {
     if (warned) return;
     warned = true;
-    console.warn("Lintlands: your edits can't be stored in this browser, so they last until the tab closes.", error ?? "");
+    console.warn("Lintlands: 이 브라우저에 편집 내용을 저장할 수 없어서 탭을 닫으면 사라져요.", error ?? "");
   }
 
   return {
@@ -75,12 +75,12 @@ export function createEditStore(storage: EditStorage | null = browserStorage()):
       else if (text.length <= MAX_STORED_FILE_CHARS) repo.set(path, text);
       else {
         repo.delete(path); // never leave an older version behind to come back on reload
-        warnOnce(`${path} is too long to store.`);
+        warnOnce(`${path}은(는) 너무 길어서 저장할 수 없어요.`);
       }
       // Re-inserting puts this repo last: the Map's order is least → most recently edited.
       all.delete(repoKey);
       if (repo.size > 0) all.set(repoKey, repo);
-      if (!fitInBudget(all)) warnOnce("Too many edits to store.");
+      if (!fitInBudget(all)) warnOnce("저장하기에는 편집이 너무 많아요.");
       try {
         storage.setItem(EDITS_STORAGE_KEY, JSON.stringify(Object.fromEntries([...all].map(([key, files]) => [key, Object.fromEntries(files)]))));
       } catch (error) {

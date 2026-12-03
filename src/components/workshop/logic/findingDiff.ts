@@ -115,9 +115,9 @@ export function forgePreview(saved: readonly MatchableFinding[], live: readonly 
 
 /** "ready to forge: 2 fixes · 1 new", or a calmer line when the bugs did not change. */
 export function forgePreviewText(preview: ForgePreview, dirty: boolean): string {
-  if (!dirty) return "All saved";
+  if (!dirty) return "모두 저장됨";
   const parts: string[] = [];
   if (preview.fixes > 0) parts.push(`${preview.fixes} ${preview.fixes === 1 ? "fix" : "fixes"}`);
   if (preview.fresh > 0) parts.push(`${preview.fresh} new`);
-  return parts.length === 0 ? "Unsaved changes" : `Ready to save: ${parts.join(" · ")}`;
+  return parts.length === 0 ? "저장하지 않은 변경" : `저장 준비 완료: ${parts.join(" · ")}`;
 }

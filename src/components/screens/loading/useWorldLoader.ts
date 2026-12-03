@@ -35,14 +35,14 @@ export function overallProgress(progress: AnalyzeProgress | null): number {
   return start + (end - start) * within;
 }
 
-const UNKNOWN_ERROR_MESSAGE = "Something went wrong while building your world. Want to try again?";
+const UNKNOWN_ERROR_MESSAGE = "세계를 만드는 중에 문제가 생겼어요. 다시 해 볼까요?";
 
 /** Any thrown value → a FlowError the title screen can show. */
 function toFlowError(error: unknown, target: WorldTarget): FlowError {
   if (error instanceof AnalyzeError) {
     return { code: error.code, message: error.message, retryAfterSec: error.retryAfterSec, target };
   }
-  console.error("Lintlands: building the world failed", error);
+  console.error("린트랜드: 세계 만들기에 실패했어요", error);
   return { code: "unknown", message: UNKNOWN_ERROR_MESSAGE, target };
 }
 

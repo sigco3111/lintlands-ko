@@ -29,8 +29,8 @@ interface GradeTabProps {
 }
 
 export function GradeTab({ python, quality, outline, bugCount, text, onJump }: GradeTabProps) {
-  if (!python) return <p className="ws-sheet-note">Grades are for Python files.</p>;
-  if (!quality || !outline) return <p className="ws-sheet-note">Weighing the code…</p>;
+  if (!python) return <p className="ws-sheet-note">등급은 Python 파일에만 있어요.</p>;
+  if (!quality || !outline) return <p className="ws-sheet-note">코드의 무게를 재는 중…</p>;
 
   const tips = gradeTips(quality, outline, bugCount, countCodeLines(text));
   const next = nextGrade(quality.score);
@@ -42,16 +42,16 @@ export function GradeTab({ python, quality, outline, bugCount, text, onJump }: G
         <GradeBadge grade={quality.grade} size="md" withWord />
         <div className="min-w-0 flex-1">
           <p>
-            Score <strong>{quality.score}</strong> / 100
+            점수 <strong>{quality.score}</strong> / 100
           </p>
-          <PixelBar value={quality.score / 100} color="var(--color-gold)" label="Grade score" className="ws-score-bar" />
-          <p className="ws-faint">{next ? `${next.needed} more for ${next.grade}` : "Top grade!"}</p>
+          <PixelBar value={quality.score / 100} color="var(--color-gold)" label="등급 점수" className="ws-score-bar" />
+          <p className="ws-faint">{next ? `${next.grade}까지 ${next.needed} 더` : "최고 등급!"}</p>
         </div>
       </div>
 
-      <h4 className="ws-sheet-heading">Raise it</h4>
+      <h4 className="ws-sheet-heading">올리기</h4>
       {tips.length === 0 ? (
-        <p className="ws-sheet-note">Nothing left to add. Polished!</p>
+        <p className="ws-sheet-note">더 추가할 게 없어요. 완벽히 다듬어졌어요!</p>
       ) : (
         <ul className="ws-tips">
           {tips.map((tip) => (
@@ -72,23 +72,23 @@ export function GradeTab({ python, quality, outline, bugCount, text, onJump }: G
         </ul>
       )}
 
-      <h4 className="ws-sheet-heading">Functions</h4>
+      <h4 className="ws-sheet-heading">함수</h4>
       {definitions.length === 0 ? (
-        <p className="ws-sheet-note">No functions or classes yet.</p>
+        <p className="ws-sheet-note">아직 함수나 클래스가 없어요.</p>
       ) : (
         <ul className="ws-outline">
           {definitions.map((definition) => {
             const lit = definition.docstring !== null;
             return (
               <li key={`${definition.line}:${definition.name}`}>
-                <button type="button" className="ws-outline-row" onClick={() => onJump(definition.line)} title={lit ? (definition.docstring ?? "") : "No docstring yet"}>
-                  <span className={`ws-lantern${lit ? " ws-lantern-lit" : ""}`} aria-label={lit ? "documented" : "no docstring"} />
+                <button type="button" className="ws-outline-row" onClick={() => onJump(definition.line)} title={lit ? (definition.docstring ?? "") : "아직 독스트링 없음"}>
+                  <span className={`ws-lantern${lit ? " ws-lantern-lit" : ""}`} aria-label={lit ? "documented" : "독스트링 없음"} />
                   <span className="ws-outline-name">
                     {definition.kind === "class" ? "class " : "def "}
                     {clip(definition.name, MAX_NAME_LENGTH)}
                   </span>
                   {definition.kind !== "class" && (
-                    <span className="ws-branches" title="Branches (if / for / while / except …)">
+                    <span className="ws-branches" title="분기(if / for / while / except …)">
                       {definition.branches} {definition.branches === 1 ? "branch" : "branches"}
                     </span>
                   )}

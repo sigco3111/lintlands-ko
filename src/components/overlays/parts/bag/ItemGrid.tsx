@@ -46,7 +46,7 @@ export function ItemGrid({ items, owned, isWorn, selectedId, onSelect, onActivat
       {items.map((item) => {
         const found = owned.has(item.id);
         const selected = item.id === selectedId;
-        const name = found ? item.name : `Unknown ${RARITY_INFO[item.rarity].label.toLowerCase()} item`;
+        const name = found ? item.name : `알 수 없는 ${RARITY_INFO[item.rarity].label} 아이템`;
         return (
           <li key={item.id}>
             <button
@@ -54,7 +54,7 @@ export function ItemGrid({ items, owned, isWorn, selectedId, onSelect, onActivat
               data-item={item.id}
               aria-pressed={selected}
               aria-label={name}
-              title={found ? item.name : `${RARITY_INFO[item.rarity].label} · Not found yet`}
+              title={found ? item.name : `${RARITY_INFO[item.rarity].label} · 아직 못 찾음`}
               onClick={() => (selected ? onActivate(item) : onSelect(item))}
               className={cx(
                 "block cursor-pointer outline-offset-4 transition-transform duration-75 hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-gold",

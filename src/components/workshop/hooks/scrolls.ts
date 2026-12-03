@@ -28,7 +28,7 @@ interface ScrollOptions {
   done: () => void;
 }
 
-const STALE_TEXT = "The code just changed: wait a moment for a fresh check";
+const STALE_TEXT = "코드가 방금 바뀌었어요. 새로 검사하도록 잠시 기다리세요";
 
 export function scrollActions({ editor, active, live, audio, say, done }: ScrollOptions) {
   /** The editor and the live check agree on the text: edits from the check can be applied. */
@@ -40,7 +40,7 @@ export function scrollActions({ editor, active, live, audio, say, done }: Scroll
     ready.applyEdits(fix.edits);
     done();
     audio.sfx("equip");
-    say("Auto-fix applied. Save to make it real");
+    say("자동 수정이 적용됐어요. 저장해야 확정돼요");
   }
 
   function sealPlan(target: LiveFinding): SealPlan {
@@ -55,7 +55,7 @@ export function scrollActions({ editor, active, live, audio, say, done }: Scroll
     ready.applyEdits([plan.edit]);
     done();
     audio.sfx("uiSelect");
-    say("Ignored with # noqa. Save to make it count (no reward: a real fix pays)");
+    say("# noqa로 무시됨. 저장해야 반영돼요(보상 없음: 진짜 수정만 보상을 줘요)");
   }
 
   return { applyFix, sealPlan, applySeal };

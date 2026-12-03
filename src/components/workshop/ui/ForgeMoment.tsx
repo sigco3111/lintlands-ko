@@ -35,7 +35,7 @@ const MONSTER_BOX = 32;
 
 function GradeFlip({ from, to }: { from: Grade; to: Grade }) {
   return (
-    <span className="ws-grade-flip" aria-label={`Grade ${from} to ${to}`}>
+    <span className="ws-grade-flip" aria-label={`등급 ${from}에서 ${to}로`}>
       <span className="ws-grade-chip ws-grade-old" style={{ background: GRADE_INFO[from].color }}>
         {from}
       </span>
@@ -56,11 +56,11 @@ export function ForgeMomentCard({ shown, onDone }: { shown: ShownMoment; onDone:
   const xp = moment.rewards?.xp ?? 0;
 
   return (
-    <aside className="ws-moment px-panel anim-slide-up" aria-label="Save results">
+    <aside className="ws-moment px-panel anim-slide-up" aria-label="결과 저장">
       <header className="ws-moment-head">
-        <span className="font-title ws-moment-title">{shown.reverted ? "Reverted" : "Saved!"}</span>
+        <span className="font-title ws-moment-title">{shown.reverted ? "되돌림" : "저장됨!"}</span>
         <span className="ws-moment-path">{clip(moment.paths.join(", "), MAX_LINE_LENGTH)}</span>
-        <button type="button" className="ws-x" aria-label="Dismiss" onClick={onDone}>
+        <button type="button" className="ws-x" aria-label="닫기" onClick={onDone}>
           ×
         </button>
       </header>
@@ -79,7 +79,7 @@ export function ForgeMomentCard({ shown, onDone }: { shown: ShownMoment; onDone:
                 <strong>{monster.name} banished!</strong>
                 <span className="ws-faint-ink">
                   {" "}
-                  {clip(monster.title, MAX_LINE_LENGTH)} · line {monster.line}
+                  {clip(monster.title, MAX_LINE_LENGTH)} · 줄 {monster.line}
                 </span>
               </span>
               {monster.coins !== null && (
@@ -101,18 +101,18 @@ export function ForgeMomentCard({ shown, onDone }: { shown: ShownMoment; onDone:
           {sealedText(monster)}
         </p>
       ))}
-      {moment.sealed.length > MAX_LISTED && <p className="ws-sealed">…and {moment.sealed.length - MAX_LISTED} more ignored</p>}
+      {moment.sealed.length > MAX_LISTED && <p className="ws-sealed">…and {moment.sealed.length - MAX_LISTED} 개 더 무시됨</p>}
 
       {moment.creptIn.slice(0, MAX_LISTED).map((monster) => (
         <p key={monster.id} className="ws-crept">
           <MonsterThumb kind={monster.monster} size={20} look={lookFromId(monster.id, monster.monster)} /> {creptInText(monster, shown.reverted)}
         </p>
       ))}
-      {moment.creptIn.length > MAX_LISTED && <p className="ws-crept">…and {moment.creptIn.length - MAX_LISTED} more new bugs (no harm done)</p>}
+      {moment.creptIn.length > MAX_LISTED && <p className="ws-crept">…and {moment.creptIn.length - MAX_LISTED} 개의 새 버그 더(피해 없음)</p>}
 
       {moment.grades.map((grade) => (
         <p key={grade.path} className="ws-moment-grade">
-          Grade <GradeFlip from={grade.from} to={grade.to} />
+          등급 <GradeFlip from={grade.from} to={grade.to} />
           {moment.grades.length > 1 && <span className="ws-faint-ink"> {clip(grade.path, MAX_LINE_LENGTH)}</span>}
         </p>
       ))}
@@ -143,8 +143,8 @@ export function PurifiedBanner({ shown, onDone }: { shown: ShownMoment; onDone: 
   return (
     <div className="ws-purified" role="status">
       <div className="ws-purified-inner">
-        <span className="font-title ws-purified-title">{paths.length > 1 ? `${paths.length} FILES PURIFIED!` : "FILE PURIFIED!"}</span>
-        <span className="ws-purified-ribbon">{clip(paths.join(", "), MAX_LINE_LENGTH)} is purified: its prize chest waits</span>
+        <span className="font-title ws-purified-title">{paths.length > 1 ? `파일 ${paths.length}개 정화!` : "파일 정화!"}</span>
+        <span className="ws-purified-ribbon">{clip(paths.join(", "), MAX_LINE_LENGTH)} 이(가) 정화됐어요: 상품 상자가 기다려요</span>
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <span key={i} className={`ws-sparkle ws-sparkle-${i}`} aria-hidden="true">
             <PixelSprite sprite={uiIcon("sparkle", i)} scale={3} />

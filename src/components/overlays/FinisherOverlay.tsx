@@ -55,9 +55,9 @@ const STARS: readonly [string, string, string][] = [
 type Phase = "asking" | "right" | "wrong";
 
 const HEADER: Record<Phase, { title: string; className: string }> = {
-  asking: { title: "FINISH IT WITH A FIX!", className: "bg-berry text-cream" },
-  right: { title: "CRITICAL SUBDUE!", className: "bg-gold text-ink" },
-  wrong: { title: "SUBDUED ANYWAY!", className: "bg-sky text-ink" },
+  asking: { title: "수정으로 끝내세요!", className: "bg-berry text-cream" },
+  right: { title: "크리티컬 제압!", className: "bg-gold text-ink" },
+  wrong: { title: "그래도 제압!", className: "bg-sky text-ink" },
 };
 
 export default function FinisherOverlay({ request, ctx }: OverlayProps<"finisher">) {
@@ -70,7 +70,7 @@ export default function FinisherOverlay({ request, ctx }: OverlayProps<"finisher
   const frame = useTicker(FRAME_MS);
   useTimeout(() => setCanDismiss(true), RESULT_GRACE_MS, picked !== null);
   const phase: Phase = picked === null ? "asking" : options[picked].correct ? "right" : "wrong";
-  const bonus = `×${CRITICAL_FIX_COIN_MULTIPLIER} coins and +${criticalFixBonusXp(finding.monster)} XP`;
+  const bonus = `코인 ×${CRITICAL_FIX_COIN_MULTIPLIER}, XP +${criticalFixBonusXp(finding.monster)}`;
 
   // A sting when the question pops up (the ref stops React's dev-mode double effect from playing it twice).
   const played = useRef(false);
@@ -114,13 +114,13 @@ export default function FinisherOverlay({ request, ctx }: OverlayProps<"finisher
   }
 
   const verdict: Record<Phase, string> = {
-    asking: `Pick the real fix for a critical hit: ${bonus}!`,
-    right: `That's exactly how you'd fix it in the real code. Bonus: ${bonus}! Now do it for real: stand on its glowing line and press E.`,
-    wrong: `No harm done! The green one is the real fix. The ${monster.name} is subdued all the same: fix its line to finish it.`,
+    asking: `크리티컬을 위한 진짜 수정을 고르세요: ${bonus}!`,
+    right: `실제 코드에서도 바로 그렇게 고쳐요. 보너스: ${bonus}! 이제 진짜로 해 볼까요: 빛나는 줄 위에 서서 E를 누르세요.`,
+    wrong: `괜찮아요! 초록색이 진짜 수정이에요. ${monster.name}은(는) 어쨌든 제압됐어요: 줄을 고쳐서 끝내세요.`,
   };
 
   return (
-    <Modal label="Finish it with a fix" onClose={finish} className="flex w-full max-w-[920px] flex-col overflow-hidden p-0">
+    <Modal label="수정으로 끝내기" onClose={finish} className="flex w-full max-w-[920px] flex-col overflow-hidden p-0">
       {phase === "right" && <Confetti />}
       <header className={cx("flex items-center gap-3 px-4 py-2", HEADER[phase].className)}>
         <div className="relative flex shrink-0 items-center justify-center" style={{ width: MONSTER_BOX, height: MONSTER_BOX }}>
@@ -142,14 +142,14 @@ export default function FinisherOverlay({ request, ctx }: OverlayProps<"finisher
       <div className="px-scroll grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-4 p-4">
         <section className="flex min-w-0 flex-col gap-2">
           <p>
-            <span className="text-xs font-bold uppercase opacity-70">Ruff says </span>
+            <span className="text-xs font-bold uppercase opacity-70">Ruff의 말 </span>
             {finding.message}
           </p>
           <TraitLine finding={finding} className="text-sm" />
           <CodeSnippet lines={finding.snippet} />
         </section>
         <section className="flex min-w-0 flex-col gap-1">
-          <h3 className="font-bold">Which fix really squashes this bug?</h3>
+          <h3 className="font-bold">어떤 수정이 이 버그를 진짜로 잡을까요?</h3>
           <ol className="flex flex-col">
             {options.map((option, index) => (
               <li key={option.text}>
@@ -164,14 +164,14 @@ export default function FinisherOverlay({ request, ctx }: OverlayProps<"finisher
         <p className="min-w-0 flex-1 text-sm font-bold">{verdict[phase]}</p>
         {phase === "asking" ? (
           <>
-            <WorkshopLink className="text-sm" onClick={fixForReal} title="Spare it, and fix its bug in the Workshop instead" />
+            <WorkshopLink className="text-sm" onClick={fixForReal} title="봐주고 대신 작업실에서 버그를 고치세요" />
             <PixelButton tone="cream" small onClick={finish}>
-              Just subdue it <KeyCap>Esc</KeyCap>
+              그냥 제압하기 <KeyCap>Esc</KeyCap>
             </PixelButton>
           </>
         ) : (
           <PixelButton tone="gold" onClick={finish}>
-            Subdue it! <KeyCap>Space</KeyCap>
+            제압! <KeyCap>스페이스</KeyCap>
           </PixelButton>
         )}
       </footer>

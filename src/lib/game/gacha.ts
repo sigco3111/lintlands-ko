@@ -219,12 +219,10 @@ export const GACHA_ODDS_TEXT: readonly string[] = [
   gachaOdds()
     .map((row) => `${row.label} ${row.percent}%`)
     .join(" · "),
-  `An Epic or better is guaranteed at least once every ${EPIC_PITY} wishes.`,
-  `A Legendary is guaranteed at least once every ${LEGENDARY_PITY} wishes.`,
-  `Duplicates turn back into coins (${gachaOdds()
-    .map((row) => row.dupeRefund)
-    .join(" / ")}).`,
-  `${WISH_BUNDLE_SIZE} wishes cost ${WISH_TEN_COST} coins instead of ${WISH_BUNDLE_SIZE * WISH_COST}.`,
+  `소원 ${EPIC_PITY}번마다 최소 한 번은 영웅 이상이 보장돼요.`,
+  `소원 ${LEGENDARY_PITY}번마다 최소 한 번은 전설이 보장돼요.`,
+  `중복은 코인으로 돌려받아요(${gachaOdds() .map((row) => row.dupeRefund) .join(" / ")}).`,
+  `소원 ${WISH_BUNDLE_SIZE}번은 ${WISH_BUNDLE_SIZE * WISH_COST}코인 대신 ${WISH_TEN_COST}코인이에요.`,
 ];
 
 /**

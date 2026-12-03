@@ -20,8 +20,8 @@ export function PanelHeader({ title, subtitle, actions, onClose }: PanelHeaderPr
         {subtitle && <div className="mt-1 truncate text-sm opacity-80">{subtitle}</div>}
       </div>
       {actions}
-      <PixelButton tone="cream" small onClick={onClose} aria-label="Close">
-        Close <KeyCap>Esc</KeyCap>
+      <PixelButton tone="cream" small onClick={onClose} aria-label="닫기">
+        닫기 <KeyCap>Esc</KeyCap>
       </PixelButton>
     </header>
   );

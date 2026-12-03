@@ -89,24 +89,24 @@ export function BugCard({ findings, anchor, fixReady, onUseFix, sealPlan, onUseS
         <div className="min-w-0 flex-1">
           <p className="font-title ws-bug-card-name">{monster.name}</p>
           <p className="ws-bug-card-severity" style={{ color: severity.color }}>
-            {severity.label} · line {finding.line}
+            {severity.label} · 줄 {finding.line}
           </p>
           <h3 className="ws-bug-card-title">
             {finding.title} <code>{finding.code}</code>
           </h3>
         </div>
-        <button type="button" className="ws-x" aria-label="Close" onClick={onClose}>
+        <button type="button" className="ws-x" aria-label="닫기" onClick={onClose}>
           ×
         </button>
       </header>
 
       <section>
-        <h4 className="ws-card-label">Ruff says</h4>
+        <h4 className="ws-card-label">Ruff의 말</h4>
         <p>{clip(finding.message, MAX_MESSAGE_LENGTH)}</p>
       </section>
       <TraitLine finding={finding} className="ws-card-trait" />
       <section className="ws-card-tip">
-        <h4 className="ws-card-label">How to fix it</h4>
+        <h4 className="ws-card-label">고치는 방법</h4>
         <p>{finding.tip}</p>
       </section>
 
@@ -115,39 +115,39 @@ export function BugCard({ findings, anchor, fixReady, onUseFix, sealPlan, onUseS
           <div className="ws-scroll-buttons">
             {quickFix && (
               <PixelButton tone={quickFix.safe ? "gold" : "rose"} small disabled={!fixReady || guarded} onClick={() => onUseFix(quickFix)} data-autofocus>
-                Auto-fix <KeyCap>Enter</KeyCap>
+                Auto-fix <KeyCap>엔터</KeyCap>
               </PixelButton>
             )}
             {seal.ok && (
-              <PixelButton tone="cream" small disabled={!fixReady || guarded} onClick={() => onUseSeal(live)} title={`Adds "${sealComment(finding.code)}" to line ${seal.line}, so the checker skips this bug`}>
-                Ignore this bug
+              <PixelButton tone="cream" small disabled={!fixReady || guarded} onClick={() => onUseSeal(live)} title={`${seal.line}번째 줄에 "${sealComment(finding.code)}"를 추가해 검사기가 이 버그를 건너뛰게 해요`}>
+                이 버그 무시하기
               </PixelButton>
             )}
           </div>
           {guarded && (
             <p className="ws-unsafe" role="note">
-              ⚔ Its monster still stands guard. Beat it in the dungeon first: then this bug can be fixed.
+              ⚔ 몬스터가 아직 지키고 있어요. 먼저 던전에서 물리치세요. 그다음에 이 버그를 고칠 수 있어요.
             </p>
           )}
           {quickFix ? (
             <p className="ws-fix-title">
               {clip(quickFix.title, MAX_MESSAGE_LENGTH)}
-              {!quickFix.safe && <span className="ws-unsafe"> · unsafe: may change what the code does, read it after</span>}
+              {!quickFix.safe && <span className="ws-unsafe"> · 안전하지 않음: 코드 동작이 바뀔 수 있으니 적용 후 확인하세요</span>}
             </p>
           ) : (
-            <p className="ws-faint-ink">No auto-fix for this one: fix it by hand, then Save.</p>
+            <p className="ws-faint-ink">이 버그는 자동 수정이 없어요. 직접 고친 뒤 저장하세요.</p>
           )}
           <SealNote plan={seal} code={finding.code} />
         </div>
         {findings.length > 1 && (
-          <div className="ws-pager" aria-label="More bugs on this line">
-            <button type="button" className="ws-x" aria-label="Previous bug" onClick={() => setIndex((i) => (i - 1 + findings.length) % findings.length)}>
+          <div className="ws-pager" aria-label="이 줄의 다른 버그">
+            <button type="button" className="ws-x" aria-label="이전 버그" onClick={() => setIndex((i) => (i - 1 + findings.length) % findings.length)}>
               ‹
             </button>
             <span>
               {index + 1} / {findings.length}
             </span>
-            <button type="button" className="ws-x" aria-label="Next bug" onClick={() => setIndex((i) => (i + 1) % findings.length)}>
+            <button type="button" className="ws-x" aria-label="다음 버그" onClick={() => setIndex((i) => (i + 1) % findings.length)}>
               ›
             </button>
           </div>
@@ -166,7 +166,7 @@ function SealNote({ plan, code }: { plan: SealPlan; code: string }) {
   if (!plan.ok) return <p className="ws-seal-note">{plan.reason}</p>;
   return (
     <p className="ws-seal-note">
-      Ignore: adds <code>{sealComment(code)}</code>, so the checker skips this line. The monster leaves, but the bug stays in the code: no reward.
+      무시하기: 추가돼요 <code>{sealComment(code)}</code>, 그래서 검사기가 이 줄을 건너뛰어요. 몬스터는 떠나지만 버그는 코드에 남아요: 보상 없음.
     </p>
   );
 }

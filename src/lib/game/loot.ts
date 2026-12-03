@@ -61,7 +61,7 @@ export const DUNGEON_CHESTS: Readonly<Record<Severity, ChestTier>> = {
 export const DUNGEON_COINS_PER_FINDING = 4;
 
 /** Shown as the reason for a clean file's chest when the analysis gave no highlights. */
-const FALLBACK_CLEAN_REASON = "Ruff found nothing to complain about";
+const FALLBACK_CLEAN_REASON = "Ruff가 지적할 것이 없어요";
 
 /** How dangerous each severity is: a higher number is a tougher monster. */
 const DANGER_LEVEL: Readonly<Record<Severity, number>> = { minion: 0, elite: 1, boss: 2 };
@@ -128,17 +128,17 @@ function withArticle(word: string): string {
 }
 
 function rewardPhrase(item: ItemDef | null): string {
-  return item ? `${withArticle(RARITY_INFO[item.rarity].label.toLowerCase())} reward` : "A pouch of coins";
+  return item ? `${withArticle(RARITY_INFO[item.rarity].label.toLowerCase())} reward` : "코인 주머니";
 }
 
 function dungeonReasons(file: AnalyzedFile): string[] {
   const count = file.findings.length;
-  const reasons = [`Dealt with ${count} bug${count === 1 ? "" : "s"} in this file`];
+  const reasons = [`이 파일의 버그 ${count}개를 처리했어요`];
   const toughest = file.findings.reduce<AnalyzedFile["findings"][number] | null>(
     (best, finding) => (!best || DANGER_LEVEL[finding.severity] > DANGER_LEVEL[best.severity] ? finding : best),
     null,
   );
-  if (toughest) reasons.push(`Toughest foe: ${MONSTERS[toughest.monster]?.name ?? toughest.title}`);
+  if (toughest) reasons.push(`가장 강한 적: ${MONSTERS[toughest.monster]?.name ?? toughest.title}`);
   return reasons;
 }
 
@@ -162,8 +162,8 @@ export function rollChest(input: ChestInput, rng: Rng): ChestLoot {
   const refund = item && !isNew ? RARITY_INFO[item.rarity].dupeRefund : 0;
 
   const headline = isClean
-    ? `Grade ${grade} code! ${rewardPhrase(item)} for ${file.path}`
-    : `Dungeon purified! ${rewardPhrase(item)} for cleaning up ${file.path}`;
+    ? `등급 ${grade} 코드! ${file.path}에 대한 ${rewardPhrase(item)}`
+    : `던전 정화 완료! ${file.path}를 정리한 ${rewardPhrase(item)}`;
   const highlights = file.quality.highlights.length > 0 ? [...file.quality.highlights] : [FALLBACK_CLEAN_REASON];
 
   return {

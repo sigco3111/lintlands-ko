@@ -98,7 +98,7 @@ export function chooseBounties(analysis: RepoAnalysis): Bounty[] {
 
 /** "the creature hiding at line 42, somewhere in potions/" */
 export function bountyClue(bounty: Pick<Bounty, "folder" | "line">): string {
-  return `the creature hiding at line ${bounty.line}, somewhere in ${bounty.folder || "Town Square"}`;
+  return `${bounty.folder || "마을 광장"}의 ${bounty.line}번째 줄 어딘가에 숨은 생물`;
 }
 
 /** True once the notice is closed: its monster captured (paid or not, see the file comment) or its bug sealed. */

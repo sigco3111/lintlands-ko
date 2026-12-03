@@ -59,7 +59,7 @@ export function WellScene({ theme, mood, glowRarity }: WellSceneProps) {
         </span>
       ))}
       <div className={cx("relative", spinning && FX.rumble)}>
-        <PixelSprite sprite={wellSprite(theme, frame)} scale={WELL_SCALE} label="The Wishing Well" />
+        <PixelSprite sprite={wellSprite(theme, frame)} scale={WELL_SCALE} label="소원 우물" />
         {mood === "tossing" && (
           <span className={FX.coinArc}>
             <PixelSprite sprite={uiIcon("coin")} scale={COIN_SCALE} />

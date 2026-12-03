@@ -96,23 +96,23 @@ function count(n: number, one: string, many = `${one}s`): string {
 /** What the caption says while the room shimmers ("" when nothing in the room changed). */
 export function reformCaption(path: string, fixedCount: number, ignoredCount = 0): string {
   const name = baseName(path);
-  if (fixedCount > 0) return `${count(fixedCount, "bug")} fixed in ${name}: the code is rewritten!`;
-  if (ignoredCount > 0) return `${count(ignoredCount, "bug")} ignored in ${name}.`;
+  if (fixedCount > 0) return `${name}의 버그 ${fixedCount}개를 고쳤어요: 코드가 다시 쓰였어요!`;
+  if (ignoredCount > 0) return `${name}의 버그 ${ignoredCount}개를 무시했어요.`;
   return "";
 }
 
 /** The caption once a purified dungeon has nothing left to give. */
-export const WALK_OUT_CAPTION = "Nothing left to fix here: back to the village!";
+export const WALK_OUT_CAPTION = "여기서 고칠 게 더 없어요: 마을로 돌아가요!";
 
 /** The caption when the room was done and more bugs of the file come out of the code (the rebuild). */
 export function nextWaveCaption(path: string): string {
-  return `This room is done: more bugs crawl out of ${baseName(path)}!`;
+  return `이 방은 끝났어요: ${baseName(path)}에서 버그가 더 기어 나와요!`;
 }
 
 /** The caption when the hero stands in the rebuilt dungeon: monsters to fight, or else lines to fix. */
 export function rebuiltCaption(fighting: number, toFix: number): string {
-  if (fighting > 0) return `${count(fighting, "more monster")} to fight here.`;
-  return `${count(toFix, "more line")} to fix here.`;
+  if (fighting > 0) return `여기서 싸울 몬스터가 ${fighting}마리 더 있어요.`;
+  return `여기서 고칠 줄이 ${toFix}개 더 있어요.`;
 }
 
 /**
@@ -120,6 +120,6 @@ export function rebuiltCaption(fighting: number, toFix: number): string {
  * in it, and how many bugs of the file wait for later (`waiting`).
  */
 export function settledCaption(fighting: number, toFix: number, waiting = 0): string {
-  const here = fighting > 0 ? `${count(fighting, "monster")} still to fight here.` : `${count(toFix, "glowing line")} left to fix here.`;
-  return waiting > 0 ? `${here} ${count(waiting, "more bug")} will come out later.` : here;
+  const here = fighting > 0 ? `여기서 싸울 몬스터가 ${fighting}마리 남았어요.` : `여기서 고칠 빛나는 줄이 ${toFix}개 남았어요.`;
+  return waiting > 0 ? `${here} 버그 ${waiting}개가 나중에 나와요.` : here;
 }

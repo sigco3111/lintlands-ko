@@ -61,7 +61,7 @@ function NewBadge({ small }: { small: boolean }) {
         small ? "-left-2 -top-2 px-1 text-xs" : "-left-3 -top-3 px-2 py-0.5 text-sm",
       )}
     >
-      NEW!
+      신규!
     </span>
   );
 }
@@ -70,10 +70,10 @@ function NewBadge({ small }: { small: boolean }) {
 function DuplicateNote({ refund, small }: { refund: number; small: boolean }) {
   if (small) {
     return (
-      <span title={`Already owned: +${refund} coins`} className="absolute -right-2 -top-2 bg-gold px-1 text-xs font-bold text-ink shadow-[0_0_0_2px_var(--color-ink)]">
+      <span title={`이미 보유: +${refund}코인`} className="absolute -right-2 -top-2 bg-gold px-1 text-xs font-bold text-ink shadow-[0_0_0_2px_var(--color-ink)]">
         +{refund}
       </span>
     );
   }
-  return <p className="bg-gold/40 px-2 text-sm font-bold">Already owned → +{refund} coins</p>;
+  return <p className="bg-gold/40 px-2 text-sm font-bold">이미 보유 → +{refund} coins</p>;
 }

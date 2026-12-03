@@ -44,10 +44,10 @@ export default function BugCardOverlay({ request, ctx }: OverlayProps<"bugCard">
   }
 
   return (
-    <Modal label="Boss subdued" onClose={ctx.close} className="flex h-full max-h-[560px] w-full max-w-[880px] flex-col overflow-hidden p-0">
+    <Modal label="보스 제압함" onClose={ctx.close} className="flex h-full max-h-[560px] w-full max-w-[880px] flex-col overflow-hidden p-0">
       <div className="bg-berry px-4 py-2 text-center text-cream">
-        <h2 className="font-title text-pixel-md">BOSS SUBDUED!</h2>
-        <p className="text-sm font-bold">Fix its line in the code to defeat it for good.</p>
+        <h2 className="font-title text-pixel-md">보스 제압!</h2>
+        <p className="text-sm font-bold">코드의 해당 줄을 고쳐야 완전히 쓰러져요.</p>
       </div>
 
       <div className="px-scroll grid min-h-0 flex-1 grid-cols-[200px_minmax(0,1fr)] gap-5 p-4">
@@ -63,7 +63,7 @@ export default function BugCardOverlay({ request, ctx }: OverlayProps<"bugCard">
         <div className="flex min-w-0 flex-col gap-3">
           <div>
             <p className="text-sm font-bold uppercase" style={{ color: SEVERITY_INFO[finding.severity].color }}>
-              It was really…
+              사실 그건…
             </p>
             <h3 className="text-xl font-bold leading-tight">
               {finding.title} <code className="font-mono text-base">{finding.code}</code>
@@ -73,12 +73,12 @@ export default function BugCardOverlay({ request, ctx }: OverlayProps<"bugCard">
             </p>
           </div>
           <section>
-            <h4 className="text-xs font-bold uppercase opacity-70">Ruff says</h4>
+            <h4 className="text-xs font-bold uppercase opacity-70">Ruff의 말</h4>
             <p>{finding.message}</p>
           </section>
           <TraitLine finding={finding} />
           <section className="bg-leaf/25 p-2">
-            <h4 className="text-xs font-bold uppercase">How to fix it in real life</h4>
+            <h4 className="text-xs font-bold uppercase">실제로는 이렇게 고쳐요</h4>
             <p>{finding.tip}</p>
           </section>
           <CodeSnippet lines={finding.snippet} />
@@ -88,10 +88,10 @@ export default function BugCardOverlay({ request, ctx }: OverlayProps<"bugCard">
       <footer className="flex items-center justify-end gap-2 px-4 pb-4">
         <WorkshopLink className="mr-auto" onClick={() => ctx.openWorkshop({ path: finding.path, line: finding.line })} />
         <PixelButton tone="sky" onClick={viewInCodex}>
-          View in Codex
+          도감에서 보기
         </PixelButton>
         <PixelButton tone="gold" onClick={ctx.close}>
-          Onward! <KeyCap>Space</KeyCap>
+          앞으로! <KeyCap>스페이스</KeyCap>
         </PixelButton>
       </footer>
     </Modal>

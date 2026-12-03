@@ -49,7 +49,7 @@ export function lairLabelText(shortName: string, lair: Pick<Lair, "kind" | "find
 
 /** The door prompt of a lair: "Enter config.py — the Key Thief lurks inside!" */
 export function lairDoorPrompt(shortName: string, lair: Pick<Lair, "kind" | "finding">): string {
-  return `Enter ${shortName} — the ${lairWho(lair)} lurks inside!`;
+  return `${shortName} 들어가기: ${lairWho(lair)}이(가) 안에 숨어 있어요!`;
 }
 
 /**
@@ -118,7 +118,7 @@ export function withLairLine(lines: readonly string[], lairLine: string): string
 
 /** Lair legend entries: the map mark, a little space, the word. */
 const LEGEND_LABELS: readonly { kind: LairKind; label: string }[] = [
-  { kind: "boss", label: "boss lair" },
+  { kind: "boss", label: "보스 소굴" },
   { kind: "champion", label: "champion" },
 ];
 const LEGEND_MARK_W = 9;

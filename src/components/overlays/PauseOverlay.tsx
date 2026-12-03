@@ -13,22 +13,22 @@ import type { OverlayProps, OverlayRequest } from "./types";
 
 /** What each key does, for the cheat-sheet. Matches the engine's key bindings. */
 const CONTROLS: readonly { action: string; keys: readonly string[] }[] = [
-  { action: "Move", keys: ["WASD", "Arrows"] },
-  { action: "Attack", keys: ["Space", "J", "Click"] },
-  { action: "Dash", keys: ["Shift", "K"] },
-  { action: "Drink a Health Potion", keys: ["Q"] },
-  { action: "Interact / fix a glowing line", keys: ["E", "Enter"] },
-  { action: "Bag", keys: ["I", "B"] },
-  { action: "Codex", keys: ["C"] },
-  { action: "Workshop", keys: ["F"] },
-  { action: "Map", keys: ["M"] },
-  { action: "Menu", keys: ["Esc", "Tab"] },
+  { action: "이동", keys: ["WASD", "방향키"] },
+  { action: "공격", keys: ["스페이스", "J", "클릭"] },
+  { action: "대시", keys: ["쉬프트", "K"] },
+  { action: "체력 물약 마시기", keys: ["Q"] },
+  { action: "상호작용 / 빛나는 줄 고치기", keys: ["E", "엔터"] },
+  { action: "가방", keys: ["I", "B"] },
+  { action: "도감", keys: ["C"] },
+  { action: "작업실", keys: ["F"] },
+  { action: "지도", keys: ["M"] },
+  { action: "메뉴", keys: ["Esc", "Tab"] },
 ];
 
 const SHORTCUTS: readonly { label: string; request: OverlayRequest; tone: "sky" | "grape" | "rose" }[] = [
-  { label: "Bag", request: { kind: "bag" }, tone: "sky" },
-  { label: "Codex", request: { kind: "codex" }, tone: "grape" },
-  { label: "Wardrobe", request: { kind: "wardrobe" }, tone: "rose" },
+  { label: "가방", request: { kind: "bag" }, tone: "sky" },
+  { label: "도감", request: { kind: "codex" }, tone: "grape" },
+  { label: "옷장", request: { kind: "wardrobe" }, tone: "rose" },
 ];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -76,15 +76,15 @@ export default function PauseOverlay({ ctx }: OverlayProps<"pause">) {
   };
 
   return (
-    <Modal label="Paused" onClose={resume} className="w-[min(720px,100%)] overflow-y-auto p-5">
+    <Modal label="일시정지" onClose={resume} className="w-[min(720px,100%)] overflow-y-auto p-5">
       <div className="mb-3 flex items-center justify-between gap-4">
-        <h2 className="font-title text-pixel-md leading-relaxed">Paused</h2>
-        <PixelButton onClick={resume}>Resume ▶</PixelButton>
+        <h2 className="font-title text-pixel-md leading-relaxed">일시정지</h2>
+        <PixelButton onClick={resume}>계속하기 ▶</PixelButton>
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-4">
-          <Section title="Go to">
+          <Section title="이동">
             <div className="flex flex-wrap">
               {SHORTCUTS.map((shortcut) => (
                 <PixelButton
@@ -105,27 +105,27 @@ export default function PauseOverlay({ ctx }: OverlayProps<"pause">) {
                   ctx.openWorkshop();
                 }}
               >
-                Workshop
+                작업실
               </PixelButton>
             </div>
           </Section>
 
-          <Section title="Settings">
-            <VolumeSlider label="Sound" value={settings.sfx} onChange={(sfx) => updateSettings({ sfx })} onRelease={() => ctx.audio.sfx("coin")} />
-            <VolumeSlider label="Music" value={settings.music} onChange={(music) => updateSettings({ music })} />
+          <Section title="설정">
+            <VolumeSlider label="효과음" value={settings.sfx} onChange={(sfx) => updateSettings({ sfx })} onRelease={() => ctx.audio.sfx("coin")} />
+            <VolumeSlider label="음악" value={settings.music} onChange={(music) => updateSettings({ music })} />
             <label className="flex cursor-pointer items-center gap-2 font-semibold">
               <input type="checkbox" className="h-5 w-5 accent-grape" checked={settings.screenShake} onChange={(event) => updateSettings({ screenShake: event.target.checked })} />
-              Screen shake
+              화면 흔들림
             </label>
           </Section>
 
           <div className="mt-auto border-t-4 border-cream-deep pt-3">
             {confirmLeave ? (
               <div className="anim-pop flex flex-col gap-1">
-                <p className="font-semibold">Leave this world? Your progress is saved.</p>
+                <p className="font-semibold">이 세계를 떠날까요? 진행 상황은 저장돼요.</p>
                 <div className="flex flex-wrap">
                   <PixelButton tone="cream" onClick={() => setConfirmLeave(false)}>
-                    Stay
+                    머물기
                   </PixelButton>
                   <PixelButton
                     tone="berry"
@@ -134,19 +134,19 @@ export default function PauseOverlay({ ctx }: OverlayProps<"pause">) {
                       ctx.exitToTitle();
                     }}
                   >
-                    Leave world
+                    세계 떠나기
                   </PixelButton>
                 </div>
               </div>
             ) : (
               <PixelButton tone="berry" onClick={() => setConfirmLeave(true)}>
-                Leave world…
+                세계 떠나기…
               </PixelButton>
             )}
           </div>
         </div>
 
-        <Section title="Controls">
+        <Section title="조작법">
           <dl className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-[15px]">
             {CONTROLS.map((control) => (
               <div key={control.action} className="contents">

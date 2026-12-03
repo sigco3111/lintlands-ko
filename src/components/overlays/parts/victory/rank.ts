@@ -27,10 +27,10 @@ export const BRONZE_SCORE = 45;
 
 /** The title that goes with each medal. */
 export const RANK_TITLES: Readonly<Record<RankTier, string>> = {
-  gold: "Grand Purifier",
-  silver: "Master Mender",
-  bronze: "Bug Wrangler",
-  paper: "Apprentice Tidier",
+  gold: "위대한 정화자",
+  silver: "마스터 치유사",
+  bronze: "버그 조련사",
+  paper: "견습 정리사",
 };
 
 export interface VictoryRank {
@@ -82,5 +82,5 @@ export function victoryRank(
 /** How the score adds up: "82/100: real fixes 49/60, chests 17/20, right fixes 16/20". */
 export function rankBreakdown(rank: VictoryRank): string {
   const { fixes, chests, picks } = rank.points;
-  return `${rank.score}/100: real fixes ${fixes}/${RANK_POINTS.fixes}, chests ${chests}/${RANK_POINTS.chests}, right fixes ${picks}/${RANK_POINTS.picks}`;
+  return `${rank.score}/100: 진짜 수정 ${fixes}/${RANK_POINTS.fixes}, 상자 ${chests}/${RANK_POINTS.chests}, 올바른 수정 ${picks}/${RANK_POINTS.picks}`;
 }

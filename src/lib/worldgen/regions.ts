@@ -105,12 +105,12 @@ export function planRegions(files: readonly AnalyzedFile[]): RegionPlan[] {
   const merged = tooMany ? dirs.slice(MAX_DIR_REGIONS - 1) : [];
 
   const plans: RegionPlan[] = [
-    makePlan(TOWN_REGION_ID, "Town Square", "", byDir.get("") ?? [], true, []),
+    makePlan(TOWN_REGION_ID, "마을 광장", "", byDir.get("") ?? [], true, []),
     ...kept.map((dir) => makePlan(`dir:${dir}`, `${dir}/`, dir, byDir.get(dir)!, false, [])),
   ];
   if (merged.length > 0) {
     const mergedFiles = merged.flatMap((dir) => byDir.get(dir)!);
-    plans.push(makePlan(OUTSKIRTS_REGION_ID, "Outskirts", "*", mergedFiles, false, merged));
+    plans.push(makePlan(OUTSKIRTS_REGION_ID, "변두리", "*", mergedFiles, false, merged));
   }
   return plans;
 }
@@ -139,7 +139,7 @@ export function signText(plan: RegionPlan): string {
   const fileCount = plan.files.length;
   const cursed = plan.files.filter((f) => f.findings.length > 0).length;
   const files = `${fileCount} ${fileCount === 1 ? "file" : "files"}`;
-  const curse = cursed === 0 ? "all clean" : `${cursed} cursed`;
+  const curse = cursed === 0 ? "모두 깨끗함" : `${cursed} cursed`;
   return `${regionLabel(plan)} — ${files}, ${curse}`;
 }
 
@@ -147,7 +147,7 @@ function regionLabel(plan: RegionPlan): string {
   if (plan.mergedDirs.length === 0) return plan.name;
   const shown = plan.mergedDirs.slice(0, 2).map((d) => `${d}/`);
   const more = plan.mergedDirs.length - shown.length;
-  return `Outskirts (${shown.join(", ")}${more > 0 ? ` +${more} more` : ""})`;
+  return `변두리(${shown.join(", ")}${more > 0 ? ` 외 ${more}곳` : ""})`;
 }
 
 /** Locale-independent string comparison, so sorting is identical in every browser. */

@@ -23,7 +23,7 @@ export function EngravingTag({ engraving, tone, className }: EngravingTagProps) 
       title={engravingText(engraving)}
       className={cx("break-words text-center text-sm italic leading-snug", tone === "dark" ? "text-gold" : "text-ink-soft", className)}
     >
-      Forged in{" "}
+      단련된 곳{" "}
       {engraving.name && (
         <>
           <code className={cx("font-mono font-bold not-italic", tone === "dark" ? "text-cream" : "text-ink")}>{engraving.name}</code>

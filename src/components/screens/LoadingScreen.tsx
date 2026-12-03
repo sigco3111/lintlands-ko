@@ -62,14 +62,14 @@ export function LoadingScreen({ target, services, onEnter, onError, onCancel }: 
     <main className="flex h-full w-full flex-col items-center gap-3 overflow-y-auto bg-night px-4 py-3">
       <header className="flex w-full max-w-[960px] items-center justify-between gap-4">
         <PixelButton tone="cream" small onClick={cancel}>
-          ◀ Cancel
+          ◀ 취소
         </PixelButton>
         <h1 className="truncate text-center font-title text-pixel-sm leading-loose text-cream">
-          Building <span className="text-gold">{targetLabel(target)}</span>
+          짓는 중 <span className="text-gold">{targetLabel(target)}</span>
         </h1>
         <p className="flex shrink-0 items-center gap-2 font-bold text-gold" aria-live="polite">
           <SpriteView sprite={uiSprite("coin")} scale={2} />
-          bonus coins: {bonusCoins}
+          보너스 코인: {bonusCoins}
           <span className="text-cream/60">/ {MAX_LOADING_BONUS}</span>
         </p>
       </header>
@@ -89,8 +89,8 @@ export function LoadingScreen({ target, services, onEnter, onError, onCancel }: 
         <WorldReadyCard analysis={state.loaded.analysis} bonusCoins={bonusCoins} onEnter={() => enterWorld(state.loaded)} />
       ) : (
         <section className="flex w-full max-w-[720px] flex-col gap-3 pt-1">
-          <PixelBar value={overallProgress(state.progress)} label="Analysis progress" color="var(--color-gold)" />
-          <p className="text-center font-semibold text-cream">{state.progress?.label ?? "Waking up the kingdom…"}</p>
+          <PixelBar value={overallProgress(state.progress)} label="분석 진행 상황" color="var(--color-gold)" />
+          <p className="text-center font-semibold text-cream">{state.progress?.label ?? "왕국을 깨우는 중…"}</p>
           <TipLine />
         </section>
       )}

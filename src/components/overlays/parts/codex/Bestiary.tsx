@@ -64,11 +64,11 @@ function BestiaryCard({ kind, tally, frame, met }: { kind: MonsterKind; tally: M
         {rules.length > 0 && (
           <p className="text-sm opacity-80">
             Here: {rules.slice(0, MAX_RULES_SHOWN).join(", ")}
-            {rules.length > MAX_RULES_SHOWN && ` …and ${rules.length - MAX_RULES_SHOWN} more`}
+            {rules.length > MAX_RULES_SHOWN && `…외 ${rules.length - MAX_RULES_SHOWN}개 더`}
           </p>
         )}
         <p className="mt-1 font-bold">
-          {present ? bestiaryCount(tally) : "Not found in this repo"}
+          {present ? bestiaryCount(tally) : "이 저장소에서는 발견되지 않음"}
         </p>
         <VariantShelf kind={kind} met={met} />
       </div>
@@ -78,6 +78,6 @@ function BestiaryCard({ kind, tally, frame, met }: { kind: MonsterKind; tally: M
 
 /** "Dealt with 2 / 5 in this repo · 1 subdued": a species is beaten for good only when its bugs leave the code (fixed or sealed). */
 function bestiaryCount(tally: MonsterTally): string {
-  const waiting = tally.subdued > 0 ? ` · ${tally.subdued} subdued` : "";
-  return `Dealt with ${tally.dealtWith} / ${tally.total} in this repo${waiting}`;
+  const waiting = tally.subdued > 0 ? `· 제압 ${tally.subdued}` : "";
+  return `이 저장소에서 ${tally.dealtWith} / ${tally.total} 처리함${waiting}`;
 }

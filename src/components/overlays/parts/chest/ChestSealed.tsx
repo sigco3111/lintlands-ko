@@ -40,7 +40,7 @@ export function ChestSealed({ opening, rarity, onOpen }: ChestSealedProps) {
         type="button"
         onClick={onOpen}
         disabled={opening}
-        aria-label="Open the chest"
+        aria-label="상자 열기"
         className="relative flex h-40 w-48 cursor-pointer items-end justify-center pb-4 focus-visible:outline-3 focus-visible:outline-gold disabled:cursor-default"
       >
         <span className={FX.glow} style={glow} />
@@ -48,7 +48,7 @@ export function ChestSealed({ opening, rarity, onOpen }: ChestSealedProps) {
         <PixelSprite sprite={sprite} scale={CHEST_SCALE} className={opening ? FX.hop : FX.wobble} />
       </button>
       <p className={opening ? "invisible" : "anim-bob font-bold text-cream"}>
-        Press <KeyCap>Space</KeyCap> to open!
+         <KeyCap>스페이스</KeyCap> 를 눌러 열기!
       </p>
     </div>
   );

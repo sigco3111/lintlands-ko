@@ -192,7 +192,7 @@ export class Pickups {
     if (p.kind === "heart") {
       ctx.game.player.heal(HEART_HEAL);
       ctx.audio.sfx("heart");
-      ctx.floatText(p.x, p.y - 14, "+1 heart", "heal");
+      ctx.floatText(p.x, p.y - 14, "하트 +1", "heal");
       return;
     }
     const value = (p.kind === "bigCoin" ? BIG_COIN_VALUE : 1) * ctx.stats.coinMult + this.valueCarry;

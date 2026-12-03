@@ -54,7 +54,7 @@ export function TitleScreen({ services, error, onStart, onEditHero, onDismissErr
             <div className="anim-slide-up flex flex-col gap-3" style={{ animationDelay: "80ms" }}>
               <HeroCard save={save} audio={audio} onEdit={onEditHero} />
               <PixelPanel tone="dark" className="px-3 pb-3 pt-2">
-                <h2 className="mb-1 font-bold text-cream">Scenery</h2>
+                <h2 className="mb-1 font-bold text-cream">배경</h2>
                 <ThemePicker value={theme} onChange={(id) => save.set((s) => setTheme(s, id))} audio={audio} previewScale={2} columns={3} />
               </PixelPanel>
             </div>
@@ -62,8 +62,8 @@ export function TitleScreen({ services, error, onStart, onEditHero, onDismissErr
         </div>
 
         <footer className="flex flex-wrap items-center justify-center gap-3 text-sm text-cream/85">
-          <span className="bg-night/70 px-2 py-0.5">Python files only · public repos · your code is analysed in your own browser with Ruff</span>
-          <span className="bg-night/70 px-2 py-0.5">In the world, the Workshop (F) lets you fix the code itself too.</span>
+          <span className="bg-night/70 px-2 py-0.5">Python 파일만 · 공개 저장소 · 코드는 당신의 브라우저에서 Ruff로 분석돼요</span>
+          <span className="bg-night/70 px-2 py-0.5">세계 안에서 작업실(F)로 코드 자체도 고칠 수 있어요.</span>
           <SoundToggle save={save} audio={audio} />
         </footer>
       </div>

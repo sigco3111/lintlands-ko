@@ -35,7 +35,7 @@ export function ItemDetail({ item, found, worn, wornCharms, engraving, onToggle 
         <ItemIcon item={item} scale={DETAIL_ICON_SCALE} found={false} />
         <RarityStars rarity={item.rarity} />
         <h3 className="font-title text-pixel-sm">???</h3>
-        <p className="text-sm">Not found yet. Open treasure chests or make a wish at the Wishing Well to find it!</p>
+        <p className="text-sm">아직 찾지 못했어요. 보물 상자를 열거나 소원 우물에서 소원을 빌어 찾아보세요!</p>
       </div>
     );
   }
@@ -62,13 +62,13 @@ export function ItemDetail({ item, found, worn, wornCharms, engraving, onToggle 
           <strong>
             {wornCharms.length} / {MAX_CHARMS}
           </strong>{" "}
-          charms equipped.{swapNote && ` ${swapNote}`}
+          개 장착 중.{swapNote && ` ${swapNote}`}
         </p>
       )}
-      {isWeapon && worn && <p className="text-sm">You always hold one weapon. Pick another one to swap.</p>}
+      {isWeapon && worn && <p className="text-sm">무기는 항상 하나를 들고 있어요. 다른 걸 고르면 교체돼요.</p>}
 
       <PixelButton tone={worn ? "cream" : "leaf"} onClick={onToggle} disabled={isWeapon && worn} className="self-center">
-        {worn ? (isWeapon ? "Equipped" : "Unequip") : "Equip"} {!(isWeapon && worn) && <KeyCap>E</KeyCap>}
+        {worn ? (isWeapon ? "장착 중" : "해제") : "장착"} {!(isWeapon && worn) && <KeyCap>E</KeyCap>}
       </PixelButton>
     </div>
   );

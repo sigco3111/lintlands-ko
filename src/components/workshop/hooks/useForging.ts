@@ -93,11 +93,11 @@ export function useForging({ workspace, session, editor, audio, onForged, initia
         moments.push(describeForge(report, onForged?.(report, text)));
       }
       const label = paths.length === 1 ? fileName(paths[0]) : `${paths.length} files`;
-      present(false, mergeMoments(moments), `Saved ${label} ✓`);
+      present(false, mergeMoments(moments), `${label} 저장됨 ✓`);
     } catch (error) {
       audio.sfx("error");
       // Nothing was saved (a forge is all or nothing): the typing stays unforged, and the workspace's message says why.
-      say(error instanceof Error ? error.message : "Saving failed, so nothing was changed.", "warn");
+      say(error instanceof Error ? error.message : "저장에 실패해서 아무것도 바뀌지 않았어요.", "warn");
     } finally {
       setBusy(false);
     }
@@ -115,7 +115,7 @@ export function useForging({ workspace, session, editor, audio, onForged, initia
       present(true, describeForge(report, onForged?.(report, original)), `Reverted ${fileName(path)}`);
     } catch (error) {
       audio.sfx("error");
-      say(error instanceof Error ? error.message : "The revert failed, so nothing changed.", "warn");
+      say(error instanceof Error ? error.message : "되돌리기에 실패해서 아무것도 바뀌지 않았어요.", "warn");
     } finally {
       setBusy(false);
     }

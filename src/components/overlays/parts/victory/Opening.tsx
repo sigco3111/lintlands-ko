@@ -46,13 +46,13 @@ export function Opening({ stage, subtitle, small, shake, children }: OpeningProp
   }, []);
 
   return (
-    <div ref={sceneRef} role="dialog" aria-label="Victory" tabIndex={-1} className={cx("absolute inset-0 z-40 overflow-hidden outline-none", shake && VFX.quake)}>
+    <div ref={sceneRef} role="dialog" aria-label="승리" tabIndex={-1} className={cx("absolute inset-0 z-40 overflow-hidden outline-none", shake && VFX.quake)}>
       <span aria-hidden="true" className={VFX.flash} />
       <div className={cx(VFX.title, "px-4 text-center")} style={{ top: TITLE_TOP[stage] }}>
         {stage === "moment" && <span aria-hidden="true" className={FX.rays} style={small ? RAYS_SMALL : RAYS_ROOMY} />}
         {/* 48 px is the next crisp size of the pixel font after text-pixel-lg (it is drawn on an 8 px grid). */}
         <h2 className={cx("font-title relative text-gold [text-shadow:0_4px_0_var(--color-wood-deep)]", VFX.slam, small ? "text-pixel-lg" : "text-[48px]")}>
-          THE LAND IS PURE!
+          땅이 정화됐어요!
         </h2>
         <p className="anim-fade-in ink-outline relative mt-2 font-bold text-cream" style={{ animationDelay: `${SUBTITLE_DELAY_MS}ms` }}>
           {subtitle}

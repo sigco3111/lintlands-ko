@@ -23,10 +23,10 @@ const MAX_PATH_CHARS = 40;
 
 /** How each state reads on the board, and its colour. */
 const STATE_WORDS: Readonly<Record<FindingState, { label: string; className: string }>> = {
-  alive: { label: "Lurking", className: "text-berry" },
-  subdued: { label: "Subdued", className: "text-[#2a6f8a]" },
-  fixed: { label: "Fixed", className: "text-leaf-deep" },
-  sealed: { label: "Ignored", className: "text-ink-soft" },
+  alive: { label: "숨어 있음", className: "text-berry" },
+  subdued: { label: "제압함", className: "text-[#2a6f8a]" },
+  fixed: { label: "수정함", className: "text-leaf-deep" },
+  sealed: { label: "무시함", className: "text-ink-soft" },
 };
 
 interface BoardLairsProps {
@@ -37,14 +37,14 @@ interface BoardLairsProps {
 
 export function BoardLairs({ lairs, analysis, onFix }: BoardLairsProps) {
   if (lairs.length === 0) {
-    return <p className="text-sm">No boss lairs here: no boss, and no dungeon big enough to crown a champion. Enjoy the peace!</p>;
+    return <p className="text-sm">이곳에는 보스 소굴이 없어요. 보스도 없고 챔피언을 낼 만큼 큰 던전도 없어요. 평화를 즐기세요!</p>;
   }
   const lurking = lairs.filter((lair) => lair.state === "alive").length;
   const outlineOf = (path: string): FileOutline | undefined => analysis.files.find((f) => f.path === path)?.outline;
   return (
     <div>
       <p className="mb-2 text-sm">
-        {lurking === 0 ? "Every boss and champion has been beaten!" : `${lurking} of ${lairs.length} still lurking. Look for the banners by the houses.`}
+        {lurking === 0 ? "모든 보스와 챔피언을 물리쳤어요!" : `${lairs.length}곳 중 ${lurking}곳이 아직 숨어 있어요. 집 옆의 깃발을 찾아보세요.`}
       </p>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
         {lairs.map((lair) => (

@@ -19,7 +19,7 @@ const PORTRAIT_SCALE = 2;
 export function PresetStrip({ name, onPick, compact = false }: Props) {
   return (
     <div className="flex flex-col gap-1">
-      <h3 className="font-label text-xs text-ink-soft">Quick start</h3>
+      <h3 className="font-label text-xs text-ink-soft">빠른 시작</h3>
       <div className="flex flex-wrap gap-1.5">
         {PRESETS.map((preset) => {
           const look = presetLook(preset, name);
@@ -28,7 +28,7 @@ export function PresetStrip({ name, onPick, compact = false }: Props) {
               key={preset.title}
               type="button"
               title={preset.title}
-              aria-label={`Quick start: ${preset.title}`}
+              aria-label={`빠른 시작: ${preset.title}`}
               onClick={() => onPick(look)}
               className="flex flex-col items-center gap-0.5 p-0.5 outline-none hover:-translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-grape"
               style={PORTRAIT_STYLE}

@@ -18,6 +18,6 @@ export interface DungeonCounter {
 
 export function dungeonCounter(dungeon: Pick<NonNullable<HudState["dungeon"]>, "remaining" | "toFix">): DungeonCounter {
   if (dungeon.toFix === 0) return { tone: "purified", icon: "checkmark", text: "purified!" };
-  if (dungeon.remaining === 0) return { tone: "quiet", icon: "zzz", text: `quiet · fix ${dungeon.toFix}` };
-  return { tone: "fighting", icon: "skull", text: `fight ${dungeon.remaining} · fix ${dungeon.toFix}` };
+  if (dungeon.remaining === 0) return { tone: "quiet", icon: "zzz", text: `조용함 · 수정 ${dungeon.toFix}` };
+  return { tone: "fighting", icon: "skull", text: `전투 ${dungeon.remaining} · 수정 ${dungeon.toFix}` };
 }

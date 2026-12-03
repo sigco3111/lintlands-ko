@@ -8,14 +8,14 @@ export type LanguageId = "python" | "markdown" | "json" | "javascript" | "typesc
 /** Shown in the status bar. */
 export const LANGUAGE_LABELS: Readonly<Record<LanguageId, string>> = {
   python: "Python",
-  markdown: "Markdown",
+  markdown: "마크다운",
   json: "JSON",
   javascript: "JavaScript",
   typescript: "TypeScript",
   html: "HTML",
   css: "CSS",
   yaml: "YAML",
-  plain: "Plain text",
+  plain: "일반 텍스트",
 };
 
 /** File extension (lower case, without the dot) → language. */

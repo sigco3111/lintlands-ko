@@ -15,8 +15,8 @@ export type ChoiceState = "open" | "right" | "picked-wrong" | "other";
 
 const LOOK: Record<ChoiceState, { tone: ButtonTone; badge: string | null; dim: boolean }> = {
   open: { tone: "cream", badge: null, dim: false },
-  right: { tone: "leaf", badge: "Real fix", dim: false },
-  "picked-wrong": { tone: "rose", badge: "Your pick", dim: false },
+  right: { tone: "leaf", badge: "진짜 수정", dim: false },
+  "picked-wrong": { tone: "rose", badge: "내 선택", dim: false },
   other: { tone: "cream", badge: null, dim: true },
 };
 

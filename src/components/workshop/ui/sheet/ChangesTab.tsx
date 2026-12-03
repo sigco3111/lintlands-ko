@@ -28,7 +28,7 @@ export function ChangesTab({ changes, dirtyCount, busy, onOpen, onDiff, onRevert
   return (
     <div className="ws-changes">
       {changes.length === 0 ? (
-        <p className="ws-sheet-note">No saved changes yet. Edit a file and press Save: it shows up here.</p>
+        <p className="ws-sheet-note">아직 저장된 변경이 없어요. 파일을 편집하고 저장하면 여기에 나타나요.</p>
       ) : (
         <ul className="ws-change-list">
           {changes.map((change) => (
@@ -41,10 +41,10 @@ export function ChangesTab({ changes, dirtyCount, busy, onOpen, onDiff, onRevert
               </span>
               <span className="ws-change-actions">
                 <PixelButton tone="cream" small onClick={() => onDiff(change.path)}>
-                  Diff
+                  차이
                 </PixelButton>
                 <PixelButton tone="rose" small disabled={busy} onClick={() => onRevert(change.path)}>
-                  Revert
+                  되돌리기
                 </PixelButton>
               </span>
             </li>
@@ -53,18 +53,18 @@ export function ChangesTab({ changes, dirtyCount, busy, onOpen, onDiff, onRevert
       )}
       {dirtyCount > 0 && (
         <p className="ws-sheet-note">
-          {dirtyCount} {dirtyCount === 1 ? "file has" : "files have"} unsaved typing, not part of the export until saved.
+          {dirtyCount} {dirtyCount === 1 ? "file has" : "files have"} 개의 저장 안 된 입력은 저장하기 전에는 내보내기에 포함되지 않아요.
         </p>
       )}
       <div className="ws-export">
         <PixelButton tone="sky" small disabled={changes.length === 0} onClick={onDownloadPatch}>
-          Download patch
+          패치 다운로드
         </PixelButton>
         <PixelButton tone="sky" small disabled={changes.length === 0} onClick={onDownloadZip}>
-          Download zip
+          zip 다운로드
         </PixelButton>
       </div>
-      <p className="ws-sheet-note ws-faint">Edits live in this browser only. Nothing is sent to GitHub.</p>
+      <p className="ws-sheet-note ws-faint">편집 내용은 이 브라우저에만 있어요. GitHub로는 아무것도 전송되지 않아요.</p>
     </div>
   );
 }

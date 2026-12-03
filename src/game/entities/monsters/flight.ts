@@ -68,6 +68,6 @@ export class ShyFlight {
     m.shiver = m.dizzy = false;
     m.stretch = 0.3;
     world.fx.dust(m.x, m.y, 2);
-    world.fx.floatText(m.x, m.y - m.def.size, "Eek!", "info");
+    world.fx.floatText(m.x, m.y - m.def.size, "으악!", "info");
   }
 }

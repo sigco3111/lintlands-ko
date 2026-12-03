@@ -144,10 +144,10 @@ export default function GachaOverlay({ ctx }: OverlayProps<"gacha">) {
   const wasSingle = results.length === 1;
 
   return (
-    <Modal label="The Wishing Well" onClose={busy ? skip : ctx.close} className={PANEL_LARGE}>
+    <Modal label="소원 우물" onClose={busy ? skip : ctx.close} className={PANEL_LARGE}>
       <PanelHeader
-        title="The Wishing Well"
-        subtitle="Toss in a coin and make a wish!"
+        title="소원 우물"
+        subtitle="코인을 던지고 소원을 빌어 보세요!"
         actions={<CoinBalance coins={coins} />}
         onClose={busy ? skip : ctx.close}
       />
@@ -166,7 +166,7 @@ export default function GachaOverlay({ ctx }: OverlayProps<"gacha">) {
               <WishButton count={1} disabled={busy} shaking={refused === 1} onWish={makeWishes} onShakeEnd={() => setRefused(null)} />
               <WishButton count={WISH_BUNDLE_SIZE} disabled={busy} shaking={refused === WISH_BUNDLE_SIZE} onWish={makeWishes} onShakeEnd={() => setRefused(null)} />
             </div>
-            <p className={cx("text-center text-sm font-bold text-berry", !showHint && "invisible")}>Squash bugs or whack bushes to earn coins!</p>
+            <p className={cx("text-center text-sm font-bold text-berry", !showHint && "invisible")}>버그를 잡거나 덤불을 때려 코인을 모으세요!</p>
           </div>
           <div className="px-scroll min-h-0 pr-1">
             <OddsPanel gacha={panel.gacha} owned={panel.owned} />
@@ -176,31 +176,31 @@ export default function GachaOverlay({ ctx }: OverlayProps<"gacha">) {
 
       {showingResults && (
         <footer className="flex flex-wrap items-center justify-end gap-2">
-          <p className="mr-auto font-bold">{phase.name === "done" ? pullSummary(results) : "The well is answering…"}</p>
+          <p className="mr-auto font-bold">{phase.name === "done" ? pullSummary(results) : "우물이 대답하는 중…"}</p>
           {phase.name === "revealing" && (
             <PixelButton tone="cream" onClick={skip}>
-              Skip <KeyCap>Space</KeyCap>
+              건너뛰기 <KeyCap>스페이스</KeyCap>
             </PixelButton>
           )}
           {phase.name === "done" && (
             <>
               {(wasSingle ? affordOne : affordTen) ? (
                 <PixelButton tone="gold" onClick={() => makeWishes(wasSingle ? 1 : WISH_BUNDLE_SIZE)}>
-                  {wasSingle ? `Wish again · ${WISH_COST}` : `10 more · ${WISH_TEN_COST}`}
+                  {wasSingle ? `한 번 더 · ${WISH_COST}` : `10번 더 · ${WISH_TEN_COST}`}
                 </PixelButton>
               ) : affordOne ? (
                 // Not enough for another ten, but a single wish is still possible.
                 <PixelButton tone="gold" onClick={() => makeWishes(1)}>
-                  {`One more wish · ${WISH_COST}`}
+                  {`소원 한 번 더 · ${WISH_COST}`}
                 </PixelButton>
               ) : (
-                <p className="text-sm">Out of coins for now. Squash bugs to earn more!</p>
+                <p className="text-sm">지금은 코인이 없어요. 버그를 잡아 더 모으세요!</p>
               )}
               <PixelButton tone="cream" onClick={backToWell}>
-                Back to the well
+                우물로 돌아가기
               </PixelButton>
               <PixelButton tone="leaf" onClick={ctx.close}>
-                Done
+                완료
               </PixelButton>
             </>
           )}
@@ -229,7 +229,7 @@ function WishButton({ count, disabled, shaking, onWish, onShakeEnd }: WishButton
       onAnimationEnd={onShakeEnd}
       onClick={() => onWish(count)}
     >
-      {single ? "Make a wish" : "10 wishes"} · <PixelSprite sprite={uiIcon("coin")} scale={2} /> {single ? WISH_COST : WISH_TEN_COST}
+      {single ? "소원 빌기" : "10 wishes"} · <PixelSprite sprite={uiIcon("coin")} scale={2} /> {single ? WISH_COST : WISH_TEN_COST}
     </PixelButton>
   );
 }

@@ -21,9 +21,9 @@ interface FileSheetProps {
 }
 
 const BUILT_IN: readonly { id: SheetTabId; label: string }[] = [
-  { id: "bugs", label: "Bugs" },
-  { id: "grade", label: "Grade" },
-  { id: "changes", label: "Changes" },
+  { id: "bugs", label: "버그" },
+  { id: "grade", label: "등급" },
+  { id: "changes", label: "변경 사항" },
 ];
 
 export function FileSheet({ panels, badges, extraTabs, context }: FileSheetProps) {
@@ -43,8 +43,8 @@ export function FileSheet({ panels, badges, extraTabs, context }: FileSheetProps
   }
 
   return (
-    <aside className="ws-sheet" aria-label="File sheet">
-      <div className="ws-sheet-tabs" role="tablist" aria-label="File sheet" onKeyDown={onKeyDown}>
+    <aside className="ws-sheet" aria-label="파일 시트">
+      <div className="ws-sheet-tabs" role="tablist" aria-label="파일 시트" onKeyDown={onKeyDown}>
         {tabs.map((tab) => {
           const count = badges[tab.id as SheetTabId];
           return (

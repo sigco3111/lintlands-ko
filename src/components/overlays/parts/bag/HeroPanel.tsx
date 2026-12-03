@@ -30,31 +30,31 @@ export function HeroPanel({ save }: { save: SaveData }) {
   // Every slot in a fixed order, so empty ones show as dashed boxes.
   const charmSlots = Array.from({ length: MAX_CHARMS }, (_, index) => equipped.charms[index] ?? null);
   const loadout: { label: string; id: string | null }[] = [
-    { label: "Weapon", id: equipped.weapon },
-    { label: "Hat", id: equipped.hat },
-    { label: "Pet", id: equipped.pet },
-    { label: "Trail", id: equipped.trail },
-    ...charmSlots.map((id) => ({ label: "Charm", id })),
+    { label: "무기", id: equipped.weapon },
+    { label: "모자", id: equipped.hat },
+    { label: "펫", id: equipped.pet },
+    { label: "자취", id: equipped.trail },
+    ...charmSlots.map((id) => ({ label: "부적", id })),
   ];
 
   return (
     <div className="px-scroll flex min-h-0 flex-col gap-3 pr-1">
       <div className="px-panel dark flex h-28 shrink-0 items-end justify-center gap-1 pb-2">
-        <PixelSprite sprite={heroSprite(look, equipped.hat, "down", step)} scale={HERO_SCALE} label={`${look.name}, your hero`} />
-        {equipped.pet && <PixelSprite sprite={petFrame(equipped.pet, step)} scale={PET_SCALE} label="Your pet" />}
+        <PixelSprite sprite={heroSprite(look, equipped.hat, "down", step)} scale={HERO_SCALE} label={`${look.name}, 당신의 영웅`} />
+        {equipped.pet && <PixelSprite sprite={petFrame(equipped.pet, step)} scale={PET_SCALE} label="당신의 펫" />}
       </div>
 
       <div>
         <p className="font-bold leading-tight">{look.name}</p>
         <p className="text-sm">
-          Level {level.level} · {level.title}
+          레벨 {level.level} · {level.title}
         </p>
-        <PixelBar value={level.ratio} color="var(--color-sky)" className="mt-2 h-3" label="Experience" />
-        <p className="mt-1 text-sm opacity-75">{level.isMax ? "Max level!" : `${level.intoLevel} / ${level.forNext} XP to the next level`}</p>
+        <PixelBar value={level.ratio} color="var(--color-sky)" className="mt-2 h-3" label="경험치" />
+        <p className="mt-1 text-sm opacity-75">{level.isMax ? "최고 레벨!" : `다음 레벨까지 ${level.intoLevel} / ${level.forNext} XP`}</p>
       </div>
 
       <div>
-        <h3 className="mb-2 font-label text-xs">Wearing</h3>
+        <h3 className="mb-2 font-label text-xs">착용 중</h3>
         <ul className="flex flex-wrap gap-3 p-1">
           {loadout.map((slot, index) => {
             const item = slot.id ? getItem(slot.id) : undefined;
@@ -72,7 +72,7 @@ export function HeroPanel({ save }: { save: SaveData }) {
       </div>
 
       <div>
-        <h3 className="mb-1 font-label text-xs">Stats</h3>
+        <h3 className="mb-1 font-label text-xs">능력치</h3>
         <StatList lines={playerStatLines(playerStats(save))} />
       </div>
     </div>

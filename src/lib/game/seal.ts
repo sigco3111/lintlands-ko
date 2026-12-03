@@ -44,11 +44,11 @@ export function sealComment(code: string): string {
 /** What the seal scroll would do: one edit, or why it can't. */
 export type SealPlan = { ok: true; edit: TextEdit; line: number } | { ok: false; reason: string };
 
-export const CANT_SEAL_SYNTAX = "A syntax error can't be ignored: Python can't read the file at all, so it has to be fixed by hand.";
-export const ALREADY_SEALED = "This line already has a # noqa for this rule. Save to make it count.";
-const CANT_SEAL_HERE = "This line can't take a # noqa comment. Fix it by hand instead.";
+export const CANT_SEAL_SYNTAX = "문법 오류는 무시할 수 없어요: Python이 파일을 아예 읽지 못하니 직접 고쳐야 해요.";
+export const ALREADY_SEALED = "이 줄에는 이미 이 규칙의 # noqa가 있어요. 저장하면 반영돼요.";
+const CANT_SEAL_HERE = "이 줄에는 # noqa 주석을 달 수 없어요. 대신 직접 고치세요.";
 /** Shown while the live check is still catching up with the typing. */
-export const CANT_SEAL_STALE = "Checking the code… Ignore is ready in a moment.";
+export const CANT_SEAL_STALE = "코드를 확인하는 중… 곧 무시할 수 있어요.";
 
 // ───────────────────────────── Scanning lines ─────────────────────────────
 

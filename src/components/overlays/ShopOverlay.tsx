@@ -55,8 +55,8 @@ import { shopSprite } from "./parts/sprites";
 import type { OverlayProps } from "./types";
 
 // These lines sit under the title, so they are kept short enough for the smallest game window.
-const WELCOME = "Welcome! Purify a dungeon and the shelf changes for free.";
-const TOO_POOR = "Not enough coins. Squash bugs to earn more!";
+const WELCOME = "어서 와요! 던전을 정화하면 진열대가 공짜로 바뀌어요.";
+const TOO_POOR = "코인이 부족해요. 버그를 잡아 더 모으세요!";
 
 export default function ShopOverlay({ ctx }: OverlayProps<"shop">) {
   const { audio } = ctx;
@@ -86,44 +86,44 @@ export default function ShopOverlay({ ctx }: OverlayProps<"shop">) {
   const restockBlocked = restockRefusal(save);
 
   return (
-    <Modal label="The Market Stall" onClose={ctx.close} className={PANEL_LARGE}>
-      <PanelHeader title="The Market Stall" subtitle={<span aria-live="polite">{note}</span>} actions={<CoinBalance coins={save.coins} />} onClose={ctx.close} />
+    <Modal label="장터 가판대" onClose={ctx.close} className={PANEL_LARGE}>
+      <PanelHeader title="장터 가판대" subtitle={<span aria-live="polite">{note}</span>} actions={<CoinBalance coins={save.coins} />} onClose={ctx.close} />
 
       <div className="grid min-h-0 flex-1 grid-cols-2 gap-4">
         {/* Left: supplies and training */}
         <div className="px-scroll flex min-h-0 flex-col gap-1 pr-1">
-          <ShelfTitle>Supplies</ShelfTitle>
+          <ShelfTitle>보급품</ShelfTitle>
           {SUPPLIES.map((supply) => {
             const button = `supply:${supply.id}`;
             return (
-              <ShelfRow key={supply.id} icon={shopSprite(supply.id)} name={supply.name} detail={supply.blurb} status={`Bag ${supplyCount(save, supply.id)}/${supply.carryLimit}`}>
+              <ShelfRow key={supply.id} icon={shopSprite(supply.id)} name={supply.name} detail={supply.blurb} status={`가방 ${supplyCount(save, supply.id)}/${supply.carryLimit}`}>
                 <BuyButton
                   price={supply.cost}
                   refusal={supplyRefusal(save, supply.id)}
-                  blockedLabel="Bag full"
-                  label={`Buy a ${supply.name}`}
+                  blockedLabel="가방 가득 참"
+                  label={`${supply.name} 사기`}
                   shaking={refused === button}
                   onShakeEnd={() => setRefused(null)}
-                  onBuy={() => settle(button, buySupply(save, supply.id), `Bought a ${supply.name}.`, "coin")}
+                  onBuy={() => settle(button, buySupply(save, supply.id), `${supply.name}을(를) 샀어요.`, "coin")}
                 />
               </ShelfRow>
             );
           })}
 
-          <ShelfTitle>Training</ShelfTitle>
+          <ShelfTitle>훈련</ShelfTitle>
           {TRAININGS.map((training) => {
             const button = `training:${training.id}`;
             const tier = trainingTier(save, training.id);
             return (
-              <ShelfRow key={training.id} icon={shopSprite(training.id)} name={training.name} detail={`${training.perTier} per tier`} status={<TierPips tier={tier} />}>
+              <ShelfRow key={training.id} icon={shopSprite(training.id)} name={training.name} detail={`단계당 ${training.perTier}`} status={<TierPips tier={tier} />}>
                 <BuyButton
                   price={trainingCost(save, training.id) ?? 0}
                   refusal={trainingRefusal(save, training.id)}
-                  blockedLabel="Mastered"
+                  blockedLabel="마스터"
                   label={`Train ${training.name}`}
                   shaking={refused === button}
                   onShakeEnd={() => setRefused(null)}
-                  onBuy={() => settle(button, buyTraining(save, training.id), `${training.name} is now tier ${tier + 1}: ${training.perTier}.`, "equip")}
+                  onBuy={() => settle(button, buyTraining(save, training.id), `${training.name}이(가) ${tier + 1}단계가 됐어요: ${training.perTier}.`, "equip")}
                 />
               </ShelfRow>
             );
@@ -133,21 +133,21 @@ export default function ShopOverlay({ ctx }: OverlayProps<"shop">) {
         {/* Right: today's stock */}
         <div className="flex min-h-0 flex-col gap-2">
           <div className="flex items-center gap-2">
-            <ShelfTitle>Today&apos;s stock</ShelfTitle>
+            <ShelfTitle>오늘의 상품</ShelfTitle>
             <span className="ml-auto" />
             <BuyButton
               price={RESTOCK_COST}
               refusal={restockBlocked}
-              blockedLabel="Nothing new"
-              label="Restock the shelf"
-              prefix="Restock"
+              blockedLabel="새 물건 없음"
+              label="진열대 새로 채우기"
+              prefix="새로 채우기"
               shaking={refused === "restock"}
               onShakeEnd={() => setRefused(null)}
-              onBuy={() => settle("restock", restock(save), "The shelf has new things on it.", "uiMove")}
+              onBuy={() => settle("restock", restock(save), "진열대에 새 물건이 올라왔어요.", "uiMove")}
             />
           </div>
           {stock.length === 0 ? (
-            <p className="m-auto max-w-[260px] text-center font-bold">You own everything the stall could ever sell. Come back for potions!</p>
+            <p className="m-auto max-w-[260px] text-center font-bold">가판대에서 파는 모든 것을 가지고 있어요. 물약이 필요하면 다시 오세요!</p>
           ) : (
             <div className="px-scroll flex min-h-0 flex-1 flex-col gap-2.5 p-1">
               {stock.map((entry) => {
@@ -157,11 +157,11 @@ export default function ShopOverlay({ ctx }: OverlayProps<"shop">) {
                     <BuyButton
                       price={entry.price}
                       refusal={stockRefusal(save, entry.item.id)}
-                      blockedLabel="Sold"
+                      blockedLabel="품절"
                       label={`Buy ${entry.item.name}`}
                       shaking={refused === button}
                       onShakeEnd={() => setRefused(null)}
-                      onBuy={() => settle(button, buyStockItem(save, entry.item.id), `${entry.item.name} is yours! Equip it from your Bag (I).`, REVEAL_SFX[entry.item.rarity])}
+                      onBuy={() => settle(button, buyStockItem(save, entry.item.id), `${entry.item.name}은(는) 이제 당신 거예요! 가방(I)에서 장착하세요.`, REVEAL_SFX[entry.item.rarity])}
                     />
                   </StockCard>
                 );

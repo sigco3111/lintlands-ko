@@ -45,8 +45,8 @@ export function ChestLoot({ loot, coins, clean }: ChestLootProps) {
         ) : (
           <div className={`${FX.cardPop} relative flex flex-col items-center gap-3`}>
             <span aria-hidden="true" className={FX.rays} style={POUCH_RAYS} />
-            <PixelSprite sprite={uiIcon("coinBig")} scale={POUCH_SCALE} className="relative" label="A pouch of coins" />
-            <p className="relative font-extrabold text-cream">A pouch of coins!</p>
+            <PixelSprite sprite={uiIcon("coinBig")} scale={POUCH_SCALE} className="relative" label="코인 주머니" />
+            <p className="relative font-extrabold text-cream">코인 주머니!</p>
           </div>
         )}
       </div>
@@ -58,7 +58,7 @@ export function ChestLoot({ loot, coins, clean }: ChestLootProps) {
           <span className="font-bold">coins</span>
         </p>
         <div className="anim-slide-up flex min-h-0 flex-col gap-2 [animation-delay:350ms]">
-          <h3 className="font-label text-xs leading-normal">{clean ? "Why this code earned it" : "What you did"}</h3>
+          <h3 className="font-label text-xs leading-normal">{clean ? "이 코드가 보상을 받은 이유" : "당신이 한 일"}</h3>
           <ul className="px-scroll flex min-h-0 flex-col gap-2 pr-1">
             {loot.reasons.map((reason) => (
               <li key={reason} className="flex gap-2 bg-leaf/20 p-2">

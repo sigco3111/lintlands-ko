@@ -116,8 +116,8 @@ export function LookEditor({ look, hatId, ownedHatIds, onLookChange, onHatChange
       <div className="flex items-center gap-2">
         {/* `key` restarts the field's draft whenever the saved name changes elsewhere. */}
         <NameField key={look.name} name={look.name} onCommit={(name) => change({ name })} />
-        <PixelButton tone="cream" small disabled={!history.canUndo} onClick={undo} aria-keyshortcuts="Control+Z Meta+Z" title="Undo the last change (Ctrl+Z)">
-          ↶ Undo
+        <PixelButton tone="cream" small disabled={!history.canUndo} onClick={undo} aria-keyshortcuts="Control+Z Meta+Z" title="마지막 변경 되돌리기(Ctrl+Z)">
+          ↶ 되돌리기
         </PixelButton>
       </div>
 
@@ -139,10 +139,10 @@ export function LookEditor({ look, hatId, ownedHatIds, onLookChange, onHatChange
 
       <div className="flex flex-wrap items-center gap-2 border-t-4 border-cream-deep pt-2">
         <PixelButton tone="grape" onClick={surprise}>
-          🎲 Surprise me
+          🎲 아무렇게나
         </PixelButton>
         <PixelButton tone="sky" small onClick={shuffle}>
-          Shuffle {section.label.toLowerCase()}
+          섞기 {section.label.toLowerCase()}
         </PixelButton>
         <div className="ml-auto">{footer}</div>
       </div>
@@ -159,19 +159,19 @@ interface HatGroupProps {
 
 /** The hats the player owns, previewed on the hero. More come from chests and the wishing well. */
 function HatGroup({ look, hatId, hatOptions, onPick }: HatGroupProps) {
-  const names = hatOptions.map((id) => (id ? (getItem(id)?.name ?? id) : "No hat"));
+  const names = hatOptions.map((id) => (id ? (getItem(id)?.name ?? id) : "모자 없음"));
   const selected = Math.max(0, hatOptions.indexOf(hatId));
   return (
-    <GroupFrame label="Hat" choiceName={names[selected]} position={selected} count={names.length}>
+    <GroupFrame label="모자" choiceName={names[selected]} position={selected} count={names.length}>
       <SwatchGrid
-        label="Hat"
+        label="모자"
         names={names}
         selected={selected}
         onPick={(position) => onPick(hatOptions[position])}
         variant="tile"
         renderSwatch={(position) => <HeroSwatch look={look} hatId={hatOptions[position]} crop="head" scale={SWATCH_SCALE.head} />}
       />
-      {hatOptions.length <= HATS.length && <p className="text-sm text-ink-soft">More hats hide in treasure chests and the wishing well.</p>}
+      {hatOptions.length <= HATS.length && <p className="text-sm text-ink-soft">보물 상자와 소원 우물에 더 많은 모자가 숨어 있어요.</p>}
     </GroupFrame>
   );
 }
@@ -192,7 +192,7 @@ function NameField({ name, onCommit }: { name: string; onCommit: (name: string) 
 
   return (
     <label className="flex min-w-0 flex-1 items-center gap-2">
-      <span className="font-label text-xs text-ink-soft">Name</span>
+      <span className="font-label text-xs text-ink-soft">이름</span>
       <input
         className="px-input min-w-0 flex-1"
         value={draft}

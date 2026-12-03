@@ -20,7 +20,7 @@ export function AchievementGallery({ earned }: { earned: readonly string[] }) {
   return (
     <section>
       <button type="button" className="qst-gallery-toggle" aria-expanded={open} onClick={() => setOpen((wasOpen) => !wasOpen)}>
-        <span>Achievements</span>
+        <span>업적</span>
         <span className="qst-head-count">
           {count} / {ACHIEVEMENTS.length}
         </span>

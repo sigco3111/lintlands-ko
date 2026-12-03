@@ -10,7 +10,7 @@ const MARK_BOX = 20;
 export function DoneMark({ done }: { done: boolean }) {
   return (
     <span className="inline-flex shrink-0 items-center justify-center" style={{ width: MARK_BOX, height: MARK_BOX }}>
-      {done && <PixelSprite sprite={uiIcon("checkmark")} scale={MARK_SCALE} label="Dealt with" />}
+      {done && <PixelSprite sprite={uiIcon("checkmark")} scale={MARK_SCALE} label="처리됨" />}
     </span>
   );
 }

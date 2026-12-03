@@ -46,12 +46,12 @@ export interface ModifierDef {
 }
 
 export const MODIFIERS: Readonly<Record<ModifierId, ModifierDef>> = {
-  swift: { id: "swift", label: "Swift", blurb: "Quick on its feet, but goes down sooner.", hp: 0.7, speed: 1.3, size: 1, reach: 1, notice: 1, fleesWhenHurt: false },
-  sturdy: { id: "sturdy", label: "Sturdy", blurb: "Takes more hits, but plods along slowly.", hp: 1.4, speed: 0.75, size: 1, reach: 1, notice: 1, fleesWhenHurt: false },
-  shy: { id: "shy", label: "Shy", blurb: "Only notices you up close, and runs off for a moment when badly hurt.", hp: 1, speed: 1, size: 1, reach: 1, notice: 0.6, fleesWhenHurt: true },
-  bold: { id: "bold", label: "Bold", blurb: "Spots you from further away, but folds sooner.", hp: 0.8, speed: 1.1, size: 1, reach: 1, notice: 1.4, fleesWhenHurt: false },
-  tiny: { id: "tiny", label: "Tiny", blurb: "Small: hard to hit and short of reach, so it has a little more health.", hp: 1.3, speed: 1.1, size: 0.75, reach: 0.75, notice: 1, fleesWhenHurt: false },
-  giant: { id: "giant", label: "Giant", blurb: "Big: easy to hit and long of reach, so it has less health.", hp: 0.7, speed: 0.85, size: 1.3, reach: 1.25, notice: 1, fleesWhenHurt: false },
+  swift: { id: "swift", label: "날쌤", blurb: "발은 빠르지만 더 빨리 쓰러져요.", hp: 0.7, speed: 1.3, size: 1, reach: 1, notice: 1, fleesWhenHurt: false },
+  sturdy: { id: "sturdy", label: "튼튼함", blurb: "더 많이 맞아도 버티지만 느릿느릿 움직여요.", hp: 1.4, speed: 0.75, size: 1, reach: 1, notice: 1, fleesWhenHurt: false },
+  shy: { id: "shy", label: "수줍음", blurb: "가까이서만 알아채고, 크게 다치면 잠깐 도망쳐요.", hp: 1, speed: 1, size: 1, reach: 1, notice: 0.6, fleesWhenHurt: true },
+  bold: { id: "bold", label: "대담함", blurb: "멀리서도 알아채지만 더 빨리 무너져요.", hp: 0.8, speed: 1.1, size: 1, reach: 1, notice: 1.4, fleesWhenHurt: false },
+  tiny: { id: "tiny", label: "아주 작음", blurb: "작아서 맞히기 어렵고 사거리도 짧지만, 체력이 조금 더 많아요.", hp: 1.3, speed: 1.1, size: 0.75, reach: 0.75, notice: 1, fleesWhenHurt: false },
+  giant: { id: "giant", label: "거대함", blurb: "커서 맞히기 쉽고 사거리도 길지만, 체력이 더 적어요.", hp: 0.7, speed: 0.85, size: 1.3, reach: 1.25, notice: 1, fleesWhenHurt: false },
 };
 
 export const MODIFIER_IDS = Object.keys(MODIFIERS) as ModifierId[];

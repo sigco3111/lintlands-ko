@@ -90,7 +90,7 @@ export function Parade({ parade, save, small, onArrive }: ParadeProps) {
         ))}
       </div>
       {parade.hiddenCount > 0 && groupsShown === parade.groups.length && (
-        <p className="anim-fade-in ink-outline text-sm font-bold text-cream">…and {parade.hiddenCount} more friends</p>
+        <p className="anim-fade-in ink-outline text-sm font-bold text-cream">…and {parade.hiddenCount} 명의 친구 더</p>
       )}
     </div>
   );

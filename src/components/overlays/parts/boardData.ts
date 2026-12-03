@@ -9,7 +9,7 @@ import type { AnalyzedFile, Grade, MonsterKind, RepoAnalysis, RepoProgress, Seve
 const TOP_COUNT = 3;
 
 /** Name of the region for files in the repo's root folder (matches the world's town). */
-const ROOT_REGION = "Town Square";
+const ROOT_REGION = "마을 광장";
 
 /** Files that downloaded and were analysed (failed downloads count for nothing). */
 function okFiles(analysis: RepoAnalysis): AnalyzedFile[] {

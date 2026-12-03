@@ -26,13 +26,13 @@ export function OddsPanel({ gacha, owned }: OddsPanelProps) {
   return (
     <div className="flex flex-col gap-4 text-sm">
       <section>
-        <Heading>Odds per wish</Heading>
+        <Heading>소원당 확률</Heading>
         <table className="w-full">
           <thead>
             <tr className="text-left text-xs uppercase opacity-70">
-              <th className="font-bold">Rarity</th>
-              <th className="text-right font-bold">Chance</th>
-              <th className="text-right font-bold">If duplicate</th>
+              <th className="font-bold">등급</th>
+              <th className="text-right font-bold">확률</th>
+              <th className="text-right font-bold">중복이면</th>
             </tr>
           </thead>
           <tbody>
@@ -51,20 +51,20 @@ export function OddsPanel({ gacha, owned }: OddsPanelProps) {
       </section>
 
       <section className="flex flex-col gap-1">
-        <Heading>Guarantees</Heading>
+        <Heading>보장</Heading>
         <p>
-          Epic or better within <strong>{pity.epicIn}</strong> wish{pity.epicIn === 1 ? "" : "es"}
+          영웅 이상 보장: <strong>{pity.epicIn}</strong> wish{pity.epicIn === 1 ? "" : "es"}
         </p>
-        <PixelBar value={1 - (pity.epicIn - 1) / EPIC_PITY} color="var(--color-epic)" className="h-2" label="Epic guarantee progress" />
+        <PixelBar value={1 - (pity.epicIn - 1) / EPIC_PITY} color="var(--color-epic)" className="h-2" label="영웅 보장 진행도" />
         <p className="mt-2">
-          Legendary within <strong>{pity.legendaryIn}</strong> wish{pity.legendaryIn === 1 ? "" : "es"}
+          전설 보장: <strong>{pity.legendaryIn}</strong> wish{pity.legendaryIn === 1 ? "" : "es"}
         </p>
-        <PixelBar value={1 - (pity.legendaryIn - 1) / LEGENDARY_PITY} color="var(--color-legendary)" className="h-2" label="Legendary guarantee progress" />
+        <PixelBar value={1 - (pity.legendaryIn - 1) / LEGENDARY_PITY} color="var(--color-legendary)" className="h-2" label="전설 보장 진행도" />
       </section>
 
       <section className="flex flex-col gap-1">
         <Heading>
-          Collection {collection.owned} / {collection.total}
+          수집 {collection.owned} / {collection.total}
         </Heading>
         {collection.byRarity.map((row) => (
           <div key={row.rarity} className="grid grid-cols-[80px_minmax(0,1fr)_44px] items-center gap-2">

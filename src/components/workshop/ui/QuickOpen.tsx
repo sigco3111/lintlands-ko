@@ -38,11 +38,11 @@ export function QuickOpen({ entries, onOpen, onClose }: QuickOpenProps) {
   }
 
   return (
-    <Popup label="Open a file" onClose={onClose} place="top" className="ws-quick-open">
+    <Popup label="파일 열기" onClose={onClose} place="top" className="ws-quick-open">
       <input
         className="px-input ws-quick-input"
-        placeholder="Type a file name…"
-        aria-label="File name"
+        placeholder="파일 이름 입력…"
+        aria-label="파일 이름"
         aria-controls="ws-quick-list"
         aria-activedescendant={hits[current] ? `ws-quick-${current}` : undefined}
         value={query}
@@ -54,8 +54,8 @@ export function QuickOpen({ entries, onOpen, onClose }: QuickOpenProps) {
         }}
         onKeyDown={onKeyDown}
       />
-      <ul id="ws-quick-list" role="listbox" aria-label="Matching files" className="ws-quick-list px-scroll">
-        {hits.length === 0 && <li className="ws-faint-ink">No file matches.</li>}
+      <ul id="ws-quick-list" role="listbox" aria-label="일치하는 파일" className="ws-quick-list px-scroll">
+        {hits.length === 0 && <li className="ws-faint-ink">일치하는 파일이 없어요.</li>}
         {hits.map((path, i) => (
           <li
             key={path}

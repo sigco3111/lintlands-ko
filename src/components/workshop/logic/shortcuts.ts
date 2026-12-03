@@ -36,13 +36,13 @@ export const SHORTCUTS: readonly Shortcut[] = [
   { command: "forgeAll", code: "KeyS", mod: true, shift: true, label: "S" },
   { command: "quickOpen", code: "KeyP", mod: true, label: "P" },
   { command: "search", code: "KeyF", mod: true, label: "F" },
-  { command: "bugCard", code: "Period", mod: true, label: "." },
+  { command: "bugCard", code: "마침표", mod: true, label: "." },
   { command: "nextBug", code: "F8", label: "F8" },
   { command: "previousBug", code: "F8", shift: true, label: "F8" },
   { command: "polish", code: "KeyF", shift: true, alt: true, label: "F" },
   { command: "nextRegion", code: "F6", label: "F6" },
   { command: "previousRegion", code: "F6", shift: true, label: "F6" },
-  { command: "back", code: "Escape", label: "Esc" },
+  { command: "back", code: "이스케이프", label: "Esc" },
 ];
 
 /** The fields of a KeyboardEvent the matcher reads (easy to fake in tests). */

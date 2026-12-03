@@ -58,7 +58,7 @@ function drawIntro(ctx: CanvasRenderingContext2D, time: number): void {
   const wordStart = ready ? 0 : READY_SECONDS;
   const scale = time - wordStart < 0.08 ? INTRO_POP_SCALE : INTRO_SCALE;
   const fadeOut = ready ? 1 : Math.min(1, (INTRO_SECONDS - time) / 0.2);
-  drawText(ctx, ready ? "READY?" : "CATCH!", GAME_W / 2, INTRO_Y, {
+  drawText(ctx, ready ? "준비?" : "잡아라!", GAME_W / 2, INTRO_Y, {
     color: ready ? TEXT_COLORS.normal : TEXT_COLORS.golden,
     outline: OUTLINE,
     align: "center",

@@ -32,10 +32,10 @@ export function GradeStamp({ card, shown, stamp, shake, className }: GradeStampP
       <GradeBadge grade={card.grade} size="md" className={cx("shrink-0", shown && stamp && VFX.stamp)} />
       <div className="min-w-0 text-sm leading-snug">
         <p className="font-bold">
-          Repo report card: {card.grade} ({GRADE_INFO[card.grade].word})
+          저장소 성적표: {card.grade} ({GRADE_INFO[card.grade].word})
         </p>
         <p>
-          The average code-quality grade of all {card.fileCount} files: {card.points} (S = 4, A = 3, B = 2, C = 1).
+          전체 파일의 평균 코드 품질 등급: {card.fileCount} files: {card.points} (S = 4, A = 3, B = 2, C = 1).
         </p>
       </div>
     </div>

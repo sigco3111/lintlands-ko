@@ -28,16 +28,16 @@ import type { AnalyzedFile, Finding, RepoAnalysis, RepoProgress } from "@/lib/ty
 const SHORT_SHA_LENGTH = 7;
 
 const FOOTER =
-  "_Exported from Lintlands. A ticked box means the bug is gone from the code: fixed, or ignored with `# noqa` where it says so. A monster subdued in the game is still a bug in the code until you fix it for real!_";
+  "_Lintlands에서 내보냄. 체크된 상자는 코드에서 버그가 사라졌다는 뜻이에요: 수정했거나, 표시된 경우 `# noqa`로 무시했어요. 게임에서 제압한 몬스터의 버그는 아직 코드에 남아 있어요._";
 /** Added when some bugs were fixed or sealed in the Workshop: where the edits themselves are. */
-const PATCH_NOTE = "Your fixes live in Lintlands' Workshop: download them as a patch (or a zip) from its Changes tab.";
+const PATCH_NOTE = "수정 내용은 Lintlands의 작업실에 있어요: 변경 사항 탭에서 패치(또는 zip)로 내려받으세요.";
 
 /** What follows a finding on its line, by state; alive bugs get nothing. */
 const STATE_MARK: Readonly<Record<FindingState, string>> = {
   alive: "",
-  subdued: " — _subdued in the game: now fix it in the code_",
-  fixed: " — _fixed in the code_",
-  sealed: " — _ignored with `# noqa`_",
+  subdued: "— _게임에서 제압함: 이제 코드에서 고치세요_",
+  fixed: "— _코드에서 수정함_",
+  sealed: "— _`# noqa`로 무시함_",
 };
 
 /**
@@ -86,7 +86,7 @@ function fileSection(file: AnalyzedFile, progress: RepoProgress): string[] {
   const gone = goneFindings(file);
   const lines = [`## ${codeSpan(file.path)} (${gone.length}/${file.findings.length + gone.length})`, ""];
   for (const finding of [...file.findings, ...gone]) lines.push(findingLine(finding, findingState(file, finding, progress)));
-  if (file.overflow > 0) lines.push(`- +${file.overflow} more smaller finding${file.overflow === 1 ? "" : "s"} not shown`);
+  if (file.overflow > 0) lines.push(`- 작은 발견 +${file.overflow}개는 표시하지 않음`);
   lines.push("");
   return lines;
 }
@@ -95,9 +95,9 @@ function fileSection(file: AnalyzedFile, progress: RepoProgress): string[] {
 function tally(analysis: RepoAnalysis, progress: RepoProgress): string {
   const health = repoHealth(analysis, progress);
   const dealt = health.fixed + health.sealed;
-  const how = [`${health.fixed} fixed in the code`, ...(health.sealed > 0 ? [`${health.sealed} ignored`] : [])].join(", ");
-  const waiting = health.subdued > 0 ? ` · ${health.subdued} subdued in the game, waiting for a fix` : "";
-  return `**${dealt} of ${health.total}** bugs dealt with in Lintlands (${Math.round(health.ratio * 100)}%): ${how}${waiting}`;
+  const how = [`코드에서 ${health.fixed}개 수정`, ...(health.sealed > 0 ? [`${health.sealed} ignored`] : [])].join(", ");
+  const waiting = health.subdued > 0 ? `· 게임에서 ${health.subdued}개 제압, 수정 대기 중` : "";
+  return `Lintlands에서 버그 **${health.total}개 중 ${dealt}개**를 처리했어요(${Math.round(health.ratio * 100)}%): ${how}${waiting}`;
 }
 
 /**
@@ -113,14 +113,14 @@ export function buildChecklist(analysis: RepoAnalysis, progress: RepoProgress): 
   const edited = files.some((file) => goneFindings(file).length > 0);
 
   const { owner, repo, ref, sha } = analysis.repo;
-  const lines = [`# Bug checklist: ${owner}/${repo}`, ""];
+  const lines = [`# 버그 체크리스트: ${owner}/${repo}`, ""];
 
   if (files.length === 0) {
-    lines.push(`Commit \`${sha.slice(0, SHORT_SHA_LENGTH)}\` on ${codeSpan(ref)}`, "");
-    lines.push("No findings: Ruff found nothing to fix in this repo. Spotless!", "");
+    lines.push(`\`${sha.slice(0, SHORT_SHA_LENGTH)}\` 커밋, 브랜치 ${codeSpan(ref)}`, "");
+    lines.push("발견 없음: Ruff가 이 저장소에서 고칠 것을 찾지 못했어요. 깔끔해요!", "");
   } else {
-    lines.push(`Commit \`${sha.slice(0, SHORT_SHA_LENGTH)}\` on ${codeSpan(ref)} · ${tally(analysis, progress)} · ${plural(files.length, "file")}`, "");
-    if (hidden > 0) lines.push(`Plus ${plural(hidden, "smaller finding")} not listed below.`, "");
+    lines.push(`\`${sha.slice(0, SHORT_SHA_LENGTH)}\` 커밋, 브랜치 ${codeSpan(ref)} · ${tally(analysis, progress)} · 파일 ${files.length}개`, "");
+    if (hidden > 0) lines.push(`아래에 나열되지 않은 작은 발견이 ${hidden}개 더 있어요.`, "");
     if (edited) lines.push(PATCH_NOTE, "");
     for (const file of files) lines.push(...fileSection(file, progress));
   }

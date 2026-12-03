@@ -25,7 +25,7 @@ const CHAR_MS = 28;
 /** A "talk" blip every this many characters (every character would be a buzz). */
 const BLIP_EVERY = 3;
 /** Keys that complete / advance the dialogue. */
-const ADVANCE_KEYS = new Set([" ", "Enter", "e", "E"]);
+const ADVANCE_KEYS = new Set([" ", "엔터", "e", "E"]);
 /** The Workshop's key: on a dialog with an "edit" button, it presses that button. */
 const EDIT_KEYS = new Set(["f", "F"]);
 /** Portraits are this many art pixels square. */
@@ -37,7 +37,7 @@ const OBJECT_SPEAKERS: ReadonlyMap<string, PropKind> = new Map([
   ["signpost", "sign"],
   ["plaque", "plaque"],
   ["board", "board"],
-  ["notice board", "board"],
+  ["게시판", "board"],
 ]);
 
 function objectKind(speaker: string): PropKind | undefined {

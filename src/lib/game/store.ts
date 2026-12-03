@@ -68,7 +68,7 @@ export const MAX_PAID_FIXES = 2000;
 
 /** Longest hero name, in characters (it is drawn above the player's head). */
 export const MAX_NAME_LENGTH = 16;
-export const DEFAULT_NAME = "Hero";
+export const DEFAULT_NAME = "영웅";
 
 const DEFAULT_THEME: ThemeId = "meadow";
 
@@ -473,7 +473,7 @@ function writeSave(storage: SaveStorage, save: SaveData): void {
     // Quota exceeded or storage disabled: keep playing in memory, warn once.
     if (!warnedAboutStorage) {
       warnedAboutStorage = true;
-      console.warn("Lintlands: could not save progress to localStorage.", error);
+      console.warn("Lintlands: 진행 상황을 localStorage에 저장하지 못했어요.", error);
     }
   }
 }

@@ -118,7 +118,7 @@ export class SwallowTrait implements Trait {
   /** Everything it swallowed comes back up, harmless, and it has to sit down for a moment. */
   private burp(m: Monster, world: MonsterWorld): void {
     const mouthX = m.x + (m.facingLeft ? -MOUTH_DX : MOUTH_DX);
-    world.fx.floatText(m.x, m.y - m.def.size - MOUTH_DY, "BURP!", "crit");
+    world.fx.floatText(m.x, m.y - m.def.size - MOUTH_DY, "꺼억!", "crit");
     world.fx.bubbles(mouthX, m.y - MOUTH_DY, BURP_BUBBLES);
     world.fx.spitOut(mouthX, m.y - MOUTH_DY, this.swallowed[0], this.swallowed.length);
     world.fx.sfx("splash", { pitch: 0.45 });

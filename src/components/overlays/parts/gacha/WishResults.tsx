@@ -58,7 +58,7 @@ function FaceUp({ result }: { result: WishResult }) {
 function FaceDown() {
   return (
     <div
-      aria-label="Not revealed yet"
+      aria-label="아직 공개 안 됨"
       className={`flex w-[128px] ${GRID_CARD_HEIGHT} items-center justify-center bg-grape text-cream`}
       style={{
         boxShadow: "0 -4px 0 0 var(--color-ink), 0 4px 0 0 var(--color-ink), -4px 0 0 0 var(--color-ink), 4px 0 0 0 var(--color-ink), inset 0 0 0 6px #6a3fd1",

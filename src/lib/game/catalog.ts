@@ -359,17 +359,17 @@ export const EYE_COLORS: readonly ColorOption[] = [
   { name: "회색", hex: "#6f8296" }, { name: "보라", hex: "#8a52e0", fantasy: true }, { name: "호박색", hex: "#d4881a", fantasy: true }, { name: "루비", hex: "#d0344a", fantasy: true },
 ];
 
-export const MOUTHS = ["미소", "활짝", "벌린 입", "히죽", "메롱", "무표정"];
+export const MOUTHS = ["Smile", "Grin", "Open", "Smirk", "Tongue", "Flat"];
 
 /** Marks on the skin. Separate from eyewear, so glasses and blush can be worn together. */
-export const FACE_DETAILS = ["없음", "볼터치", "주근깨", "점", "흉터", "페이스 페인트", "반창고"];
+export const FACE_DETAILS = ["None", "Blush", "Freckles", "Beauty mark", "Scar", "Face paint", "Bandage"];
 
-export const EYEWEAR = ["없음", "안경", "동그란 안경", "선글라스", "안대", "모노클"];
+export const EYEWEAR = ["None", "Glasses", "Round specs", "Shades", "Eye patch", "Monocle"];
 
-export const FACIAL_HAIR = ["없음", "콧수염", "염소수염", "짧은 수염", "수염"];
+export const FACIAL_HAIR = ["None", "Mustache", "Goatee", "Short beard", "Beard"];
 
 /** Worn on the back: drawn behind the hero, or over the back when seen from behind. */
-export const BACK_ITEMS = ["없음", "망토", "배낭", "날개", "화살통", "꼬리"];
+export const BACK_ITEMS = ["None", "Cape", "Backpack", "Wings", "Quiver", "Tail"];
 
 /**
  * Before face details and eyewear were separate, one "accessory" index held

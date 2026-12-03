@@ -67,15 +67,15 @@ export interface SettleResult {
 export function newsLine(item: QuestNewsItem): string | null {
   switch (item.type) {
     case "quest":
-      return `Quest complete: ${item.quest.title}`;
+      return `퀘스트 완료: ${item.quest.title}`;
     case "streak":
-      return item.streak >= 2 ? `Clean save ×${item.streak}! +${item.reward.coins} bonus coins` : null;
+      return item.streak >= 2 ? `깔끔한 저장 ×${item.streak}! 보너스 코인 +${item.reward.coins}` : null;
     case "streakLost":
-      return `Streak of ${item.streak} reset: a new bug appeared (no other penalty)`;
+      return `연속 ${item.streak} 초기화: 새 버그가 나타났어요(다른 불이익 없음)`;
     case "achievement":
-      return `Achievement unlocked: ${item.achievement.title}`;
+      return `업적 달성: ${item.achievement.title}`;
     case "levelUp":
-      return `Level up! Level ${item.level}: ${item.title}`;
+      return `레벨 업! ${item.level}레벨: ${item.title}`;
   }
 }
 

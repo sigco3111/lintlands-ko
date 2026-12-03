@@ -72,13 +72,13 @@ class DownloadCatcher extends Component<CatcherProps, { failed: boolean }> {
     if (!this.state.failed) return this.props.children;
     return (
       <Curtain>
-        <p>The Workshop could not be downloaded. Check your connection.</p>
+        <p>작업실을 내려받지 못했어요. 연결을 확인하세요.</p>
         <div className="flex gap-2">
           <PixelButton tone="gold" onClick={this.props.onRetry} autoFocus>
-            Try again
+            다시 시도
           </PixelButton>
           <PixelButton tone="rose" onClick={this.props.onClose}>
-            Back to the world
+            세계로 돌아가기
           </PixelButton>
         </div>
       </Curtain>
@@ -100,7 +100,7 @@ export function Workshop(props: WorkshopProps) {
       <Suspense
         fallback={
           <Curtain>
-            <p className="font-title text-pixel-sm">Opening the Workshop…</p>
+            <p className="font-title text-pixel-sm">작업실 여는 중…</p>
           </Curtain>
         }
       >

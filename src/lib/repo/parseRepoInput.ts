@@ -15,8 +15,8 @@
 
 export type ParsedRepoInput = { ok: true; owner: string; repo: string; ref?: string } | { ok: false; message: string };
 
-export const BAD_INPUT_MESSAGE = "Try `owner/repo` or a github.com URL.";
-const NOT_GITHUB_MESSAGE = "Lintlands only visits GitHub repos. Try `owner/repo` or a github.com URL.";
+export const BAD_INPUT_MESSAGE = "`owner/repo` 또는 github.com 주소를 써 보세요.";
+const NOT_GITHUB_MESSAGE = "린트랜드는 GitHub 저장소만 방문해요. `owner/repo` 또는 github.com 주소를 써 보세요.";
 
 /** GitHub usernames: letters, digits and single hyphens, max 39 characters. */
 const OWNER_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;

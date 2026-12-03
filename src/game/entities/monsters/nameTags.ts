@@ -20,7 +20,7 @@ const ABOVE_HEAD_PX = 13;
 const BADGE_ROOM_PX = 10;
 const TAG_COLORS: Record<Severity, string> = { minion: "#efe6ff", elite: "#ffd9a8", boss: "#ffb3c7" };
 const CHAMPION_TAG_COLOR = "#ffd36b";
-const CHAMPION_WORD = "Champion";
+const CHAMPION_WORD = "챔피언";
 const OUTLINE = "#2b1d34";
 
 /** "Unused import · L12" */

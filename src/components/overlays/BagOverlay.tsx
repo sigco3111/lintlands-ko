@@ -86,9 +86,9 @@ export default function BagOverlay({ ctx }: OverlayProps<"bag">) {
   });
 
   return (
-    <Modal label="Bag" onClose={ctx.close} className={PANEL_LARGE}>
-      <PanelHeader title="Your Bag" subtitle="Gear up! Changes apply right away." onClose={ctx.close} />
-      <Tabs label="Item slots" tabs={tabs} active={slot} onChange={changeTab} />
+    <Modal label="가방" onClose={ctx.close} className={PANEL_LARGE}>
+      <PanelHeader title="내 가방" subtitle="장비를 갖추세요! 변경은 바로 적용돼요." onClose={ctx.close} />
+      <Tabs label="아이템 칸" tabs={tabs} active={slot} onChange={changeTab} />
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(180px,1fr)_minmax(0,2fr)_minmax(216px,1fr)] gap-4">
         <HeroPanel save={save} />
         <div className="px-scroll min-h-0">

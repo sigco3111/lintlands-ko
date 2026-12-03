@@ -115,7 +115,7 @@ export function createWorkspace(parts: WorkspaceParts): Workspace {
       return inspectText(file, text, () => diagnostics);
     } catch (error) {
       if (error instanceof LinterUnavailableError) throw error;
-      console.warn(`Lintlands: Ruff could not lint the new text of ${file.path}`, error);
+      console.warn(`Lintlands: Ruff가 ${file.path}의 새 텍스트를 린트하지 못했어요`, error);
       throw new Error(MESSAGES.notLinted);
     }
   }

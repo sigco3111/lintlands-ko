@@ -48,8 +48,8 @@ const KIND_ORDER = Object.keys(MONSTERS) as MonsterKind[];
 
 /** Plurals that are not just "+ s". */
 const IRREGULAR_PLURALS: Partial<Record<MonsterKind, string>> = {
-  dustBunny: "Dust Bunnies",
-  keyThief: "Key Thieves",
+  dustBunny: "먼지토끼",
+  keyThief: "열쇠도둑",
 };
 
 /** "1 Gremlin", "3 Gremlins", "2 Dust Bunnies". */

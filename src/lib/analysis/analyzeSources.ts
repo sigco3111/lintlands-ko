@@ -49,7 +49,7 @@ export function analyzeSources(meta: AnalysisMeta, files: readonly SourceFile[],
 export function assembleAnalysis(meta: AnalysisMeta, files: AnalyzedFile[], lintFailures: number): RepoAnalysis {
   const warnings = [...meta.warnings];
   if (lintFailures > 0) {
-    warnings.push(`${plural(lintFailures, "file")} couldn't be analyzed and appear as ruins.`);
+    warnings.push(`파일 ${lintFailures}개를 분석하지 못해 폐허로 표시돼요.`);
   }
 
   return {

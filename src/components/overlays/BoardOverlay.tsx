@@ -39,12 +39,12 @@ export default function BoardOverlay({ ctx }: OverlayProps<"board">) {
   const biggestSeverity = Math.max(1, ...SEVERITIES.map((severity) => stats.bySeverity[severity]));
 
   return (
-    <Modal label="Notice board" tone="wood" onClose={ctx.close} className={PANEL_LARGE}>
-      <PanelHeader title="Notice Board" subtitle={`${repo.owner}/${repo.repo} · ${analysis.stars} stars`} onClose={ctx.close} />
+    <Modal label="게시판" tone="wood" onClose={ctx.close} className={PANEL_LARGE}>
+      <PanelHeader title="게시판" subtitle={`${repo.owner}/${repo.repo} · 별 ${analysis.stars}개`} onClose={ctx.close} />
 
       <div className="px-scroll grid min-h-0 flex-1 grid-cols-2 content-start gap-3 pr-1">
         {bounties.length > 0 && (
-          <Note title="Wanted — bounties" wide>
+          <Note title="현상수배: 포상금" wide>
             <BountyNotices
               bounties={bounties}
               progress={progress}
@@ -56,31 +56,31 @@ export default function BoardOverlay({ ctx }: OverlayProps<"board">) {
           </Note>
         )}
 
-        <Note title="Boss lairs" wide>
+        <Note title="보스 소굴" wide>
           <BoardLairs lairs={repoLairs(analysis, progress)} analysis={analysis} onFix={(lair) => ctx.openWorkshop({ path: lair.path, line: lair.finding.line })} />
         </Note>
 
-        <Note title="About this repo">
-          <p className="font-bold">{analysis.description ?? "No description on GitHub."}</p>
+        <Note title="이 저장소에 대해">
+          <p className="font-bold">{analysis.description ?? "GitHub에 설명이 없어요."}</p>
           {analysis.readme && <p className="mt-1 break-words text-sm italic">“{analysis.readme}”</p>}
           <p className="mt-1 text-sm">
-            Branch <code className="font-mono">{repo.ref}</code>, commit <code className="font-mono">{repo.sha.slice(0, SHORT_SHA)}</code>
-            {analysis.demo && " · the built-in demo kingdom"}
+            브랜치 <code className="font-mono">{repo.ref}</code>, 커밋 <code className="font-mono">{repo.sha.slice(0, SHORT_SHA)}</code>
+            {analysis.demo && "· 내장 데모 왕국"}
           </p>
         </Note>
 
-        <Note title="By the numbers">
+        <Note title="숫자로 보기">
           <div className="grid grid-cols-3 gap-2 text-center">
-            <Stat value={stats.fileCount} label="Python files" />
+            <Stat value={stats.fileCount} label="Python 파일" />
             <Stat value={stats.lineCount} label="lines" />
-            <Stat value={stats.findingCount} label="bugs found" />
-            <Stat value={stats.cleanFiles} label="clean files" />
-            <Stat value={stats.buggyFiles} label="cursed files" />
+            <Stat value={stats.findingCount} label="발견된 버그" />
+            <Stat value={stats.cleanFiles} label="깨끗한 파일" />
+            <Stat value={stats.buggyFiles} label="저주받은 파일" />
             <Stat value={regions.length} label="regions" />
           </div>
         </Note>
 
-        <Note title="Monsters by severity">
+        <Note title="심각도별 몬스터">
           <ul className="flex flex-col gap-2">
             {SEVERITIES.map((severity) => (
               <li key={severity} className="grid grid-cols-[64px_104px_minmax(0,1fr)_28px] items-center gap-2 text-sm">
@@ -99,14 +99,14 @@ export default function BoardOverlay({ ctx }: OverlayProps<"board">) {
           </ul>
         </Note>
 
-        <Note title="Regions">
+        <Note title="지역">
           <table className="w-full text-sm">
             <thead>
               <tr className="text-left text-xs uppercase opacity-70">
-                <th className="font-bold">Region</th>
-                <th className="font-bold">Files</th>
-                <th className="font-bold">Bugs</th>
-                <th className="w-1/3 font-bold">Fixed</th>
+                <th className="font-bold">지역</th>
+                <th className="font-bold">파일</th>
+                <th className="font-bold">버그</th>
+                <th className="w-1/3 font-bold">수정</th>
               </tr>
             </thead>
             <tbody>
@@ -117,7 +117,7 @@ export default function BoardOverlay({ ctx }: OverlayProps<"board">) {
                   <td className="tabular-nums">{row.bugs}</td>
                   <td className="py-1">
                     {row.bugs + row.fixed + row.sealed === 0 ? (
-                      <span className="text-xs font-bold text-leaf-deep">Spotless!</span>
+                      <span className="text-xs font-bold text-leaf-deep">깔끔해요!</span>
                     ) : (
                       <PixelBar value={(row.fixed + row.sealed) / (row.bugs + row.fixed + row.sealed)} className="h-2" label={regionLabel(row)} />
                     )}
@@ -128,16 +128,16 @@ export default function BoardOverlay({ ctx }: OverlayProps<"board">) {
           </table>
         </Note>
 
-        <Note title="Tidiest scrolls">
-          <FileList files={tidiestFiles(analysis)} empty="No file is completely bug-free yet." render={(file) => <TidyFile file={file} />} />
+        <Note title="가장 깔끔한 두루마리">
+          <FileList files={tidiestFiles(analysis)} empty="버그 하나 없는 파일이 아직 없어요." render={(file) => <TidyFile file={file} />} />
         </Note>
 
-        <Note title="Most cursed">
-          <FileList files={mostCursedFiles(analysis)} empty="No curses anywhere. Spotless!" render={(file) => <CursedFile file={file} />} />
+        <Note title="가장 저주받은 파일">
+          <FileList files={mostCursedFiles(analysis)} empty="저주가 어디에도 없어요. 깔끔해요!" render={(file) => <CursedFile file={file} />} />
         </Note>
 
         {analysis.warnings.length > 0 && (
-          <Note title="Notices" wide>
+          <Note title="공지" wide>
             <ul className="list-inside list-disc text-sm">
               {analysis.warnings.map((warning) => (
                 <li key={warning}>{warning}</li>
@@ -146,14 +146,9 @@ export default function BoardOverlay({ ctx }: OverlayProps<"board">) {
           </Note>
         )}
 
-        <Note title="How this world was made" wide>
+        <Note title="이 세계가 만들어진 방법" wide>
           <p className="text-sm leading-relaxed">
-            Lintlands only reads a repo&apos;s Python files. They were downloaded from GitHub and checked right here in your
-            browser by Ruff, a real Python linter. Every top-level folder became a region and every file a building. Each
-            problem Ruff found became one monster in that file&apos;s dungeon; the more serious the problem, the tougher the
-            monster. Files with no findings became treasure houses, and their chest is better the higher the file&apos;s
-            quality grade (S to C), which comes from docstrings, type hints, helpful comments and how short and simple the
-            functions are.
+            린트랜드는 저장소의 Python 파일만 읽어요. GitHub에서 내려받아 진짜 Python 린터인 Ruff로 바로 이 브라우저에서 검사했어요. 최상위 폴더 하나하나가 한 지역이 돼요.
           </p>
         </Note>
       </div>
@@ -163,8 +158,8 @@ export default function BoardOverlay({ ctx }: OverlayProps<"board">) {
 
 /** "2 fixed, 1 ignored and 3 subdued, of 9": the region bar's label. */
 function regionLabel(row: RegionRow): string {
-  const sealed = row.sealed > 0 ? `, ${row.sealed} ignored` : "";
-  return `${row.fixed} fixed${sealed} and ${row.subdued} subdued, of ${row.bugs + row.fixed + row.sealed}`;
+  const sealed = row.sealed > 0 ? `, 무시 ${row.sealed}` : "";
+  return `수정 ${row.fixed}${sealed}, 제압 ${row.subdued} / 전체 ${row.bugs + row.fixed + row.sealed}`;
 }
 
 /** A cream paper note pinned to the board. */
@@ -210,7 +205,7 @@ function TidyFile({ file }: { file: AnalyzedFile }) {
       <GradeBadge grade={file.quality.grade} size="sm" />
       <div className="min-w-0">
         <p className="truncate font-bold">{file.path}</p>
-        <p className="text-sm">{file.quality.highlights.join(" · ") || "Nothing for Ruff to complain about"}</p>
+        <p className="text-sm">{file.quality.highlights.join(" · ") || "Ruff가 지적할 것이 없어요"}</p>
       </div>
     </div>
   );

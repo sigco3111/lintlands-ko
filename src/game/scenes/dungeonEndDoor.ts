@@ -85,11 +85,11 @@ const SEEN_SEC = 0.4;
 const ARROW_POINTS = Math.PI / 2;
 
 /** What the shut door says when bumped or tried. */
-export const SHUT_LINE = "The way out opens when the dungeon is quiet.";
+export const SHUT_LINE = "던전이 조용해지면 출구가 열려요.";
 /** What the door says when it opens out of sight… */
-export const OPENED_LINE = "The end door is open: follow the arrow!";
+export const OPENED_LINE = "끝 문이 열렸어요: 화살표를 따라가세요!";
 /** …or, with the entrance's doormat nearer to the hero, without an arrow. */
-export const OPENED_NEAR_ENTRANCE_LINE = "The end door in the last room is open too.";
+export const OPENED_NEAR_ENTRANCE_LINE = "마지막 방의 끝 문도 열렸어요.";
 
 // ───────────────────────────── rules ─────────────────────────────
 
@@ -280,7 +280,7 @@ export class EndDoor {
       x: (this.door.x - 1) * TILE_PX + TILE_PX / 2,
       y: this.door.y * TILE_PX + TILE_PX / 2,
       radius: 14,
-      prompt: () => (isBarred(this.clock.state) ? "Try the end door" : "Leave through the end door"),
+      prompt: () => (isBarred(this.clock.state) ? "끝 문 써 보기" : "끝 문으로 나가기"),
       activate: () => (isBarred(this.clock.state) ? this.rattle() : this.hooks.leave()),
     };
   }

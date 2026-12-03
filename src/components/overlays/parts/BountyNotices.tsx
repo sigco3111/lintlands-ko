@@ -55,7 +55,7 @@ function WantedPoster({ bounty, state, onFix }: { bounty: Bounty; state: BountyS
       <code className="w-full break-all bg-ink px-1 py-0.5 text-left font-mono text-xs leading-snug text-cream">{bounty.code}</code>
       <p className="mt-auto flex items-center gap-1 text-xs font-bold">
         <PixelSprite sprite={uiIcon("coin")} scale={2} />
-        Capture reward: {bounty.reward} coins
+        포획 보상: {bounty.reward} coins
       </p>
       {!claimed && <WorkshopLink className="text-sm" onClick={onFix} />}
       {state !== "open" && (
